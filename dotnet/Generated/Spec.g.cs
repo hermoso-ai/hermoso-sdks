@@ -5,9 +5,9 @@ namespace Hermoso.Sdk;
 public static class Spec
 {
     /// <summary>sha256 of the OpenAPI document this client was generated from (sdks/openapi.json).</summary>
-    public const string SPEC_SHA256 = "0a6cd2b803262db6727df557b82269b79103ccbd116d93be3dfcfa91a10a96c8";
+    public const string SPEC_SHA256 = "3a0797ee9fc23c08f6c3e7e306ffb522f1270dbbafc59164b5868b137a160ed2";
     /// <summary>The dated /v1 contract version that document describes.</summary>
     public const string CONTRACT_VERSION = "2026-08-26";
     /// <summary>This SDK's release.</summary>
-    public const string VERSION = "0.1.6";
+    public const string VERSION = "0.1.7";
 }

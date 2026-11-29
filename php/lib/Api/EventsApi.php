@@ -4268,15 +4268,16 @@ class EventsApi
      *
      * @param  \Hermoso\Model\ConversionEventsSend $conversion_events_send conversion_events_send (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendConversionEvents'] to see the possible values for this operation
      *
      * @throws \Hermoso\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Hermoso\Model\ConversionSendResult|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error
      */
-    public function sendConversionEvents($conversion_events_send, $x_hermoso_user = null, string $contentType = self::contentTypes['sendConversionEvents'][0])
+    public function sendConversionEvents($conversion_events_send, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['sendConversionEvents'][0])
     {
-        list($response) = $this->sendConversionEventsWithHttpInfo($conversion_events_send, $x_hermoso_user, $contentType);
+        list($response) = $this->sendConversionEventsWithHttpInfo($conversion_events_send, $x_hermoso_user, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -4287,15 +4288,16 @@ class EventsApi
      *
      * @param  \Hermoso\Model\ConversionEventsSend $conversion_events_send (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendConversionEvents'] to see the possible values for this operation
      *
      * @throws \Hermoso\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Hermoso\Model\ConversionSendResult|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function sendConversionEventsWithHttpInfo($conversion_events_send, $x_hermoso_user = null, string $contentType = self::contentTypes['sendConversionEvents'][0])
+    public function sendConversionEventsWithHttpInfo($conversion_events_send, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['sendConversionEvents'][0])
     {
-        $request = $this->sendConversionEventsRequest($conversion_events_send, $x_hermoso_user, $contentType);
+        $request = $this->sendConversionEventsRequest($conversion_events_send, $x_hermoso_user, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4430,14 +4432,15 @@ class EventsApi
      *
      * @param  \Hermoso\Model\ConversionEventsSend $conversion_events_send (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendConversionEvents'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sendConversionEventsAsync($conversion_events_send, $x_hermoso_user = null, string $contentType = self::contentTypes['sendConversionEvents'][0])
+    public function sendConversionEventsAsync($conversion_events_send, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['sendConversionEvents'][0])
     {
-        return $this->sendConversionEventsAsyncWithHttpInfo($conversion_events_send, $x_hermoso_user, $contentType)
+        return $this->sendConversionEventsAsyncWithHttpInfo($conversion_events_send, $x_hermoso_user, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4452,15 +4455,16 @@ class EventsApi
      *
      * @param  \Hermoso\Model\ConversionEventsSend $conversion_events_send (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendConversionEvents'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sendConversionEventsAsyncWithHttpInfo($conversion_events_send, $x_hermoso_user = null, string $contentType = self::contentTypes['sendConversionEvents'][0])
+    public function sendConversionEventsAsyncWithHttpInfo($conversion_events_send, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['sendConversionEvents'][0])
     {
         $returnType = '\Hermoso\Model\ConversionSendResult';
-        $request = $this->sendConversionEventsRequest($conversion_events_send, $x_hermoso_user, $contentType);
+        $request = $this->sendConversionEventsRequest($conversion_events_send, $x_hermoso_user, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4511,12 +4515,13 @@ class EventsApi
      *
      * @param  \Hermoso\Model\ConversionEventsSend $conversion_events_send (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['sendConversionEvents'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function sendConversionEventsRequest($conversion_events_send, $x_hermoso_user = null, string $contentType = self::contentTypes['sendConversionEvents'][0])
+    public function sendConversionEventsRequest($conversion_events_send, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['sendConversionEvents'][0])
     {
 
         // verify the required parameter 'conversion_events_send' is set
@@ -4525,6 +4530,7 @@ class EventsApi
                 'Missing the required parameter $conversion_events_send when calling sendConversionEvents'
             );
         }
+
 
 
 
@@ -4539,6 +4545,10 @@ class EventsApi
         // header params
         if ($x_hermoso_user !== null) {
             $headerParams['X-Hermoso-User'] = ObjectSerializer::toHeaderValue($x_hermoso_user);
+        }
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
         }
 
 

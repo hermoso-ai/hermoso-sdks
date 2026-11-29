@@ -19,10 +19,14 @@ def _get_kwargs(
     *,
     body: WorkspaceCheckoutLinkCreate,
     x_hermoso_user: str | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_hermoso_user, Unset):
         headers["X-Hermoso-User"] = x_hermoso_user
+
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
     _kwargs: dict[str, Any] = {
         "method": "post",
@@ -90,6 +94,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: WorkspaceCheckoutLinkCreate,
     x_hermoso_user: str | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
 ) -> Response[Error | WorkspaceCheckoutLink]:
     """A payment link that funds a workspace
 
@@ -100,6 +105,7 @@ def sync_detailed(
     Args:
         workspace_id (str):
         x_hermoso_user (str | Unset):
+        idempotency_key (str | Unset):
         body (WorkspaceCheckoutLinkCreate):
 
     Raises:
@@ -114,6 +120,7 @@ def sync_detailed(
         workspace_id=workspace_id,
         body=body,
         x_hermoso_user=x_hermoso_user,
+        idempotency_key=idempotency_key,
     )
 
     response = client.get_httpx_client().request(
@@ -129,6 +136,7 @@ def sync(
     client: AuthenticatedClient,
     body: WorkspaceCheckoutLinkCreate,
     x_hermoso_user: str | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
 ) -> Error | WorkspaceCheckoutLink | None:
     """A payment link that funds a workspace
 
@@ -139,6 +147,7 @@ def sync(
     Args:
         workspace_id (str):
         x_hermoso_user (str | Unset):
+        idempotency_key (str | Unset):
         body (WorkspaceCheckoutLinkCreate):
 
     Raises:
@@ -154,6 +163,7 @@ def sync(
         client=client,
         body=body,
         x_hermoso_user=x_hermoso_user,
+        idempotency_key=idempotency_key,
     ).parsed
 
 
@@ -163,6 +173,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: WorkspaceCheckoutLinkCreate,
     x_hermoso_user: str | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
 ) -> Response[Error | WorkspaceCheckoutLink]:
     """A payment link that funds a workspace
 
@@ -173,6 +184,7 @@ async def asyncio_detailed(
     Args:
         workspace_id (str):
         x_hermoso_user (str | Unset):
+        idempotency_key (str | Unset):
         body (WorkspaceCheckoutLinkCreate):
 
     Raises:
@@ -187,6 +199,7 @@ async def asyncio_detailed(
         workspace_id=workspace_id,
         body=body,
         x_hermoso_user=x_hermoso_user,
+        idempotency_key=idempotency_key,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -200,6 +213,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: WorkspaceCheckoutLinkCreate,
     x_hermoso_user: str | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
 ) -> Error | WorkspaceCheckoutLink | None:
     """A payment link that funds a workspace
 
@@ -210,6 +224,7 @@ async def asyncio(
     Args:
         workspace_id (str):
         x_hermoso_user (str | Unset):
+        idempotency_key (str | Unset):
         body (WorkspaceCheckoutLinkCreate):
 
     Raises:
@@ -226,5 +241,6 @@ async def asyncio(
             client=client,
             body=body,
             x_hermoso_user=x_hermoso_user,
+            idempotency_key=idempotency_key,
         )
     ).parsed

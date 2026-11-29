@@ -50,3 +50,7 @@ call. Generated operations throw `Hermoso\ApiException`; the helpers throw `Herm
 Docs: [hermoso.ai/docs/sdks](https://hermoso.ai/docs/sdks/) · OpenAPI:
 [app.hermoso.ai/openapi.json](https://app.hermoso.ai/openapi.json). MIT licensed. Generated with
 [OpenAPI Generator](https://openapi-generator.tech) (Guzzle 7); `lib/` is regenerated, never edited by hand.
+
+## Upgrading from 0.1.6 to 0.1.7
+
+`createWorkspace`, `createWorkspaceCheckoutLink`, `createBoostAutomation`, `installAutomationTemplate`, `activateAutomation` and `sendConversionEvents` take a new optional `$idempotency_key` **after** `$x_hermoso_user`, so every API argument you already pass keeps its place. Only `$contentType`, which the generator always puts last, moves one place. This also applies to their `WithHttpInfo`, `Async`, `AsyncWithHttpInfo` and `Request` versions. If you pass `$contentType` by position, use a named argument (`contentType: ...`).

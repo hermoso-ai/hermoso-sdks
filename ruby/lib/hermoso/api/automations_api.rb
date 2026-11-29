@@ -25,6 +25,7 @@ module Hermoso
     # @param automation_activate [AutomationActivate] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result.
+    # @option opts [String] :idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
     # @return [Automation]
     def activate_automation(automation_id, automation_activate, opts = {})
       data, _status_code, _headers = activate_automation_with_http_info(automation_id, automation_activate, opts)
@@ -37,6 +38,7 @@ module Hermoso
     # @param automation_activate [AutomationActivate] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result.
+    # @option opts [String] :idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
     # @return [Array<(Automation, Integer, Hash)>] Automation data, response status code and response headers
     def activate_automation_with_http_info(automation_id, automation_activate, opts = {})
       if @api_client.config.debugging
@@ -66,6 +68,7 @@ module Hermoso
           header_params['Content-Type'] = content_type
       end
       header_params[:'X-Hermoso-User'] = opts[:'x_hermoso_user'] if !opts[:'x_hermoso_user'].nil?
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -172,6 +175,7 @@ module Hermoso
     # @param boost_automation_create [BoostAutomationCreate] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result.
+    # @option opts [String] :idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
     # @return [Automation]
     def create_boost_automation(boost_automation_create, opts = {})
       data, _status_code, _headers = create_boost_automation_with_http_info(boost_automation_create, opts)
@@ -183,6 +187,7 @@ module Hermoso
     # @param boost_automation_create [BoostAutomationCreate] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result.
+    # @option opts [String] :idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
     # @return [Array<(Automation, Integer, Hash)>] Automation data, response status code and response headers
     def create_boost_automation_with_http_info(boost_automation_create, opts = {})
       if @api_client.config.debugging
@@ -208,6 +213,7 @@ module Hermoso
           header_params['Content-Type'] = content_type
       end
       header_params[:'X-Hermoso-User'] = opts[:'x_hermoso_user'] if !opts[:'x_hermoso_user'].nil?
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -505,6 +511,7 @@ module Hermoso
     # @param automation_template_install [AutomationTemplateInstall] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result.
+    # @option opts [String] :idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
     # @return [AutomationInstall]
     def install_automation_template(template_id, automation_template_install, opts = {})
       data, _status_code, _headers = install_automation_template_with_http_info(template_id, automation_template_install, opts)
@@ -517,6 +524,7 @@ module Hermoso
     # @param automation_template_install [AutomationTemplateInstall] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result.
+    # @option opts [String] :idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
     # @return [Array<(AutomationInstall, Integer, Hash)>] AutomationInstall data, response status code and response headers
     def install_automation_template_with_http_info(template_id, automation_template_install, opts = {})
       if @api_client.config.debugging
@@ -546,6 +554,7 @@ module Hermoso
           header_params['Content-Type'] = content_type
       end
       header_params[:'X-Hermoso-User'] = opts[:'x_hermoso_user'] if !opts[:'x_hermoso_user'].nil?
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

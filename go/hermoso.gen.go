@@ -4658,7 +4658,7 @@ type UpdateAccountGroupParams struct {
 
 // GetContactEmailParams defines parameters for GetContactEmail.
 type GetContactEmailParams struct {
-	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 
 	// XHermosoUser Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
@@ -4914,6 +4914,9 @@ type ListAutomationsParams struct {
 type CreateBoostAutomationParams struct {
 	// XHermosoUser Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
 	XHermosoUser *string `json:"X-Hermoso-User,omitempty"`
+
+	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // GetAutomationControlsParams defines parameters for GetAutomationControls.
@@ -4956,6 +4959,9 @@ type InstallSharedAutomationTemplateParams struct {
 type InstallAutomationTemplateParams struct {
 	// XHermosoUser Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
 	XHermosoUser *string `json:"X-Hermoso-User,omitempty"`
+
+	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // DeleteAutomationParams defines parameters for DeleteAutomation.
@@ -4982,6 +4988,9 @@ type UpdateAutomationParams struct {
 type ActivateAutomationParams struct {
 	// XHermosoUser Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
 	XHermosoUser *string `json:"X-Hermoso-User,omitempty"`
+
+	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // PauseAutomationParams defines parameters for PauseAutomation.
@@ -5069,7 +5078,7 @@ type ListCampaignResultsParams struct {
 
 // UploadCampaignResultsParams defines parameters for UploadCampaignResults.
 type UploadCampaignResultsParams struct {
-	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 
 	// XHermosoUser Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
@@ -5135,7 +5144,7 @@ type QuoteCloneParams struct {
 
 // CreateConnectLinkParams defines parameters for CreateConnectLink.
 type CreateConnectLinkParams struct {
-	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 
 	// XHermosoUser Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
@@ -5304,7 +5313,7 @@ type CreateEditParams struct {
 	// XHermosoCallbackUrl An https:// URL to POST the outcome to, for a platform that cannot poll (for example Zapier `z.generateCallbackUrl()`). When the call queued a job, Hermoso POSTs the job resource — exactly what `GET /v1/jobs/{id}` answers — once the job is `done` or `error`, with headers `Hermoso-Event: job.done | job.error` and `Hermoso-Delivery` (also sent as `Idempotency-Key`; drop a repeat). A 2xx ends delivery; a 4xx other than 408, 425 and 429 is final; anything else is retried for about 16 hours. When the call finished inside the request, its response body is POSTed too (`Hermoso-Event: tool.result`). The response header `Hermoso-Callback` says what happened: `registered`, `sent`, `limit-reached` or `not-registered`. Nothing about what runs or what it costs changes: the URL is attached after the job is queued. A refusal is the HTTP error and nothing is POSTed. Must be https on a public host name; a replay with the same `Idempotency-Key` and a new URL adds that URL to the same job.
 	XHermosoCallbackUrl *string `json:"X-Hermoso-Callback-Url,omitempty"`
 
-	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 
 	// XHermosoUser Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
@@ -5348,6 +5357,9 @@ type ListConversionEventsParams struct {
 type SendConversionEventsParams struct {
 	// XHermosoUser Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
 	XHermosoUser *string `json:"X-Hermoso-User,omitempty"`
+
+	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // GetConversionAccuracyParams defines parameters for GetConversionAccuracy.
@@ -5450,7 +5462,7 @@ type CreateGenerationParams struct {
 	// XHermosoCallbackUrl An https:// URL to POST the outcome to, for a platform that cannot poll (for example Zapier `z.generateCallbackUrl()`). When the call queued a job, Hermoso POSTs the job resource — exactly what `GET /v1/jobs/{id}` answers — once the job is `done` or `error`, with headers `Hermoso-Event: job.done | job.error` and `Hermoso-Delivery` (also sent as `Idempotency-Key`; drop a repeat). A 2xx ends delivery; a 4xx other than 408, 425 and 429 is final; anything else is retried for about 16 hours. When the call finished inside the request, its response body is POSTed too (`Hermoso-Event: tool.result`). The response header `Hermoso-Callback` says what happened: `registered`, `sent`, `limit-reached` or `not-registered`. Nothing about what runs or what it costs changes: the URL is attached after the job is queued. A refusal is the HTTP error and nothing is POSTed. Must be https on a public host name; a replay with the same `Idempotency-Key` and a new URL adds that URL to the same job.
 	XHermosoCallbackUrl *string `json:"X-Hermoso-Callback-Url,omitempty"`
 
-	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 
 	// XHermosoUser Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
@@ -5582,7 +5594,7 @@ type CreateMediaParams struct {
 	// Url A public https URL to fetch instead of sending bytes. The same as a JSON body `{"url": "…"}`.
 	Url *string `form:"url,omitempty" json:"url,omitempty"`
 
-	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 
 	// XHermosoUser Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
@@ -5693,7 +5705,7 @@ type ListPostsParams struct {
 
 // CreatePostParams defines parameters for CreatePost.
 type CreatePostParams struct {
-	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 
 	// XHermosoUser Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
@@ -5726,7 +5738,7 @@ type CreateRecastParams struct {
 	// XHermosoCallbackUrl An https:// URL to POST the outcome to, for a platform that cannot poll (for example Zapier `z.generateCallbackUrl()`). When the call queued a job, Hermoso POSTs the job resource — exactly what `GET /v1/jobs/{id}` answers — once the job is `done` or `error`, with headers `Hermoso-Event: job.done | job.error` and `Hermoso-Delivery` (also sent as `Idempotency-Key`; drop a repeat). A 2xx ends delivery; a 4xx other than 408, 425 and 429 is final; anything else is retried for about 16 hours. When the call finished inside the request, its response body is POSTed too (`Hermoso-Event: tool.result`). The response header `Hermoso-Callback` says what happened: `registered`, `sent`, `limit-reached` or `not-registered`. Nothing about what runs or what it costs changes: the URL is attached after the job is queued. A refusal is the HTTP error and nothing is POSTed. Must be https on a public host name; a replay with the same `Idempotency-Key` and a new URL adds that URL to the same job.
 	XHermosoCallbackUrl *string `json:"X-Hermoso-Callback-Url,omitempty"`
 
-	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 
 	// XHermosoUser Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
@@ -5839,7 +5851,7 @@ type CallToolParams struct {
 	// XHermosoCallbackUrl An https:// URL to POST the outcome to, for a platform that cannot poll (for example Zapier `z.generateCallbackUrl()`). When the call queued a job, Hermoso POSTs the job resource — exactly what `GET /v1/jobs/{id}` answers — once the job is `done` or `error`, with headers `Hermoso-Event: job.done | job.error` and `Hermoso-Delivery` (also sent as `Idempotency-Key`; drop a repeat). A 2xx ends delivery; a 4xx other than 408, 425 and 429 is final; anything else is retried for about 16 hours. When the call finished inside the request, its response body is POSTed too (`Hermoso-Event: tool.result`). The response header `Hermoso-Callback` says what happened: `registered`, `sent`, `limit-reached` or `not-registered`. Nothing about what runs or what it costs changes: the URL is attached after the job is queued. A refusal is the HTTP error and nothing is POSTed. Must be https on a public host name; a replay with the same `Idempotency-Key` and a new URL adds that URL to the same job.
 	XHermosoCallbackUrl *string `json:"X-Hermoso-Callback-Url,omitempty"`
 
-	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
 	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 
 	// XHermosoUser Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
@@ -5936,6 +5948,9 @@ type ListWorkspacesParams struct {
 type CreateWorkspaceParams struct {
 	// XHermosoUser Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
 	XHermosoUser *string `json:"X-Hermoso-User,omitempty"`
+
+	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // DeleteWorkspaceParams defines parameters for DeleteWorkspace.
@@ -5970,6 +5985,9 @@ type UpdateWorkspaceBillingParams struct {
 type CreateWorkspaceCheckoutLinkParams struct {
 	// XHermosoUser Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
 	XHermosoUser *string `json:"X-Hermoso-User,omitempty"`
+
+	// IdempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // CreateAccountGroupJSONRequestBody defines body for CreateAccountGroup for application/json ContentType.
@@ -21018,6 +21036,17 @@ func NewCreateBoostAutomationRequestWithBody(server string, params *CreateBoostA
 			req.Header.Set("X-Hermoso-User", headerParam0)
 		}
 
+		if params.IdempotencyKey != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam1)
+		}
+
 	}
 
 	return req, nil
@@ -21391,6 +21420,17 @@ func NewInstallAutomationTemplateRequestWithBody(server string, templateId strin
 			req.Header.Set("X-Hermoso-User", headerParam0)
 		}
 
+		if params.IdempotencyKey != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam1)
+		}
+
 	}
 
 	return req, nil
@@ -21638,6 +21678,17 @@ func NewActivateAutomationRequestWithBody(server string, automationId string, pa
 			}
 
 			req.Header.Set("X-Hermoso-User", headerParam0)
+		}
+
+		if params.IdempotencyKey != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam1)
 		}
 
 	}
@@ -24494,6 +24545,17 @@ func NewSendConversionEventsRequestWithBody(server string, params *SendConversio
 			}
 
 			req.Header.Set("X-Hermoso-User", headerParam0)
+		}
+
+		if params.IdempotencyKey != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam1)
 		}
 
 	}
@@ -28927,6 +28989,17 @@ func NewCreateWorkspaceRequestWithBody(server string, params *CreateWorkspacePar
 			req.Header.Set("X-Hermoso-User", headerParam0)
 		}
 
+		if params.IdempotencyKey != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam1)
+		}
+
 	}
 
 	return req, nil
@@ -29260,6 +29333,17 @@ func NewCreateWorkspaceCheckoutLinkRequestWithBody(server string, workspaceId st
 			}
 
 			req.Header.Set("X-Hermoso-User", headerParam0)
+		}
+
+		if params.IdempotencyKey != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam1)
 		}
 
 	}

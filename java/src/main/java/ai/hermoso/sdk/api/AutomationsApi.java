@@ -205,7 +205,9 @@ public class AutomationsApi {
     AutomationActivate automationActivate = apiRequest.automationActivate();
     @javax.annotation.Nullable
     String xHermosoUser = apiRequest.xHermosoUser();
-    return activateAutomation(automationId, automationActivate, xHermosoUser, headers);
+    @javax.annotation.Nullable
+    String idempotencyKey = apiRequest.idempotencyKey();
+    return activateAutomation(automationId, automationActivate, xHermosoUser, idempotencyKey, headers);
   }
 
   /**
@@ -231,7 +233,8 @@ public class AutomationsApi {
     String automationId = apiRequest.automationId();
     AutomationActivate automationActivate = apiRequest.automationActivate();
     String xHermosoUser = apiRequest.xHermosoUser();
-    return activateAutomationWithHttpInfo(automationId, automationActivate, xHermosoUser, headers);
+    String idempotencyKey = apiRequest.idempotencyKey();
+    return activateAutomationWithHttpInfo(automationId, automationActivate, xHermosoUser, idempotencyKey, headers);
   }
 
   /**
@@ -240,11 +243,12 @@ public class AutomationsApi {
    * @param automationId  (required)
    * @param automationActivate  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @return Automation
    * @throws ApiException if fails to make API call
    */
-  public Automation activateAutomation(@javax.annotation.Nonnull String automationId, @javax.annotation.Nonnull AutomationActivate automationActivate, @javax.annotation.Nullable String xHermosoUser) throws ApiException {
-    return activateAutomation(automationId, automationActivate, xHermosoUser, null);
+  public Automation activateAutomation(@javax.annotation.Nonnull String automationId, @javax.annotation.Nonnull AutomationActivate automationActivate, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+    return activateAutomation(automationId, automationActivate, xHermosoUser, idempotencyKey, null);
   }
 
   /**
@@ -253,12 +257,13 @@ public class AutomationsApi {
    * @param automationId  (required)
    * @param automationActivate  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @param headers Optional headers to include in the request
    * @return Automation
    * @throws ApiException if fails to make API call
    */
-  public Automation activateAutomation(@javax.annotation.Nonnull String automationId, @javax.annotation.Nonnull AutomationActivate automationActivate, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
-    ApiResponse<Automation> localVarResponse = activateAutomationWithHttpInfo(automationId, automationActivate, xHermosoUser, headers);
+  public Automation activateAutomation(@javax.annotation.Nonnull String automationId, @javax.annotation.Nonnull AutomationActivate automationActivate, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
+    ApiResponse<Automation> localVarResponse = activateAutomationWithHttpInfo(automationId, automationActivate, xHermosoUser, idempotencyKey, headers);
     return localVarResponse.getData();
   }
 
@@ -268,11 +273,12 @@ public class AutomationsApi {
    * @param automationId  (required)
    * @param automationActivate  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @return ApiResponse&lt;Automation&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Automation> activateAutomationWithHttpInfo(@javax.annotation.Nonnull String automationId, @javax.annotation.Nonnull AutomationActivate automationActivate, @javax.annotation.Nullable String xHermosoUser) throws ApiException {
-    return activateAutomationWithHttpInfo(automationId, automationActivate, xHermosoUser, null);
+  public ApiResponse<Automation> activateAutomationWithHttpInfo(@javax.annotation.Nonnull String automationId, @javax.annotation.Nonnull AutomationActivate automationActivate, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+    return activateAutomationWithHttpInfo(automationId, automationActivate, xHermosoUser, idempotencyKey, null);
   }
 
   /**
@@ -281,12 +287,13 @@ public class AutomationsApi {
    * @param automationId  (required)
    * @param automationActivate  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;Automation&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Automation> activateAutomationWithHttpInfo(@javax.annotation.Nonnull String automationId, @javax.annotation.Nonnull AutomationActivate automationActivate, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = activateAutomationRequestBuilder(automationId, automationActivate, xHermosoUser, headers);
+  public ApiResponse<Automation> activateAutomationWithHttpInfo(@javax.annotation.Nonnull String automationId, @javax.annotation.Nonnull AutomationActivate automationActivate, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = activateAutomationRequestBuilder(automationId, automationActivate, xHermosoUser, idempotencyKey, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -333,7 +340,7 @@ public class AutomationsApi {
     }
   }
 
-  private HttpRequest.Builder activateAutomationRequestBuilder(@javax.annotation.Nonnull String automationId, @javax.annotation.Nonnull AutomationActivate automationActivate, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder activateAutomationRequestBuilder(@javax.annotation.Nonnull String automationId, @javax.annotation.Nonnull AutomationActivate automationActivate, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'automationId' is set
     if (automationId == null) {
       throw new ApiException(400, "Missing the required parameter 'automationId' when calling activateAutomation");
@@ -352,6 +359,9 @@ public class AutomationsApi {
 
     if (xHermosoUser != null) {
       localVarRequestBuilder.header("X-Hermoso-User", xHermosoUser.toString());
+    }
+    if (idempotencyKey != null) {
+      localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
     }
     localVarRequestBuilder.header("Content-Type", "application/json");
     localVarRequestBuilder.header("Accept", "application/json");
@@ -381,11 +391,14 @@ public class AutomationsApi {
     private AutomationActivate automationActivate; //  (required)
     @javax.annotation.Nullable
     private String xHermosoUser; // Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+    @javax.annotation.Nullable
+    private String idempotencyKey; // Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
 
     private APIActivateAutomationRequest(Builder builder) {
       this.automationId = builder.automationId;
       this.automationActivate = builder.automationActivate;
       this.xHermosoUser = builder.xHermosoUser;
+      this.idempotencyKey = builder.idempotencyKey;
     }
     @javax.annotation.Nonnull
     public String automationId() {
@@ -399,6 +412,10 @@ public class AutomationsApi {
     public String xHermosoUser() {
       return xHermosoUser;
     }
+    @javax.annotation.Nullable
+    public String idempotencyKey() {
+      return idempotencyKey;
+    }
     public static Builder newBuilder() {
       return new Builder();
     }
@@ -407,6 +424,7 @@ public class AutomationsApi {
       private String automationId;
       private AutomationActivate automationActivate;
       private String xHermosoUser;
+      private String idempotencyKey;
 
       public Builder automationId(@javax.annotation.Nonnull String automationId) {
         this.automationId = automationId;
@@ -418,6 +436,10 @@ public class AutomationsApi {
       }
       public Builder xHermosoUser(@javax.annotation.Nullable String xHermosoUser) {
         this.xHermosoUser = xHermosoUser;
+        return this;
+      }
+      public Builder idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
+        this.idempotencyKey = idempotencyKey;
         return this;
       }
       public APIActivateAutomationRequest build() {
@@ -673,7 +695,9 @@ public class AutomationsApi {
     BoostAutomationCreate boostAutomationCreate = apiRequest.boostAutomationCreate();
     @javax.annotation.Nullable
     String xHermosoUser = apiRequest.xHermosoUser();
-    return createBoostAutomation(boostAutomationCreate, xHermosoUser, headers);
+    @javax.annotation.Nullable
+    String idempotencyKey = apiRequest.idempotencyKey();
+    return createBoostAutomation(boostAutomationCreate, xHermosoUser, idempotencyKey, headers);
   }
 
   /**
@@ -698,7 +722,8 @@ public class AutomationsApi {
   public ApiResponse<Automation> createBoostAutomationWithHttpInfo(APICreateBoostAutomationRequest apiRequest, Map<String, String> headers) throws ApiException {
     BoostAutomationCreate boostAutomationCreate = apiRequest.boostAutomationCreate();
     String xHermosoUser = apiRequest.xHermosoUser();
-    return createBoostAutomationWithHttpInfo(boostAutomationCreate, xHermosoUser, headers);
+    String idempotencyKey = apiRequest.idempotencyKey();
+    return createBoostAutomationWithHttpInfo(boostAutomationCreate, xHermosoUser, idempotencyKey, headers);
   }
 
   /**
@@ -706,11 +731,12 @@ public class AutomationsApi {
    * Every day or week, boost the brand&#39;s best organic Facebook or Instagram posts from a Meta ad account it shares. Created OFF; switching it on needs &#x60;confirm: true&#x60; after its spend ceiling was shown.
    * @param boostAutomationCreate  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @return Automation
    * @throws ApiException if fails to make API call
    */
-  public Automation createBoostAutomation(@javax.annotation.Nonnull BoostAutomationCreate boostAutomationCreate, @javax.annotation.Nullable String xHermosoUser) throws ApiException {
-    return createBoostAutomation(boostAutomationCreate, xHermosoUser, null);
+  public Automation createBoostAutomation(@javax.annotation.Nonnull BoostAutomationCreate boostAutomationCreate, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+    return createBoostAutomation(boostAutomationCreate, xHermosoUser, idempotencyKey, null);
   }
 
   /**
@@ -718,12 +744,13 @@ public class AutomationsApi {
    * Every day or week, boost the brand&#39;s best organic Facebook or Instagram posts from a Meta ad account it shares. Created OFF; switching it on needs &#x60;confirm: true&#x60; after its spend ceiling was shown.
    * @param boostAutomationCreate  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @param headers Optional headers to include in the request
    * @return Automation
    * @throws ApiException if fails to make API call
    */
-  public Automation createBoostAutomation(@javax.annotation.Nonnull BoostAutomationCreate boostAutomationCreate, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
-    ApiResponse<Automation> localVarResponse = createBoostAutomationWithHttpInfo(boostAutomationCreate, xHermosoUser, headers);
+  public Automation createBoostAutomation(@javax.annotation.Nonnull BoostAutomationCreate boostAutomationCreate, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
+    ApiResponse<Automation> localVarResponse = createBoostAutomationWithHttpInfo(boostAutomationCreate, xHermosoUser, idempotencyKey, headers);
     return localVarResponse.getData();
   }
 
@@ -732,11 +759,12 @@ public class AutomationsApi {
    * Every day or week, boost the brand&#39;s best organic Facebook or Instagram posts from a Meta ad account it shares. Created OFF; switching it on needs &#x60;confirm: true&#x60; after its spend ceiling was shown.
    * @param boostAutomationCreate  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @return ApiResponse&lt;Automation&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Automation> createBoostAutomationWithHttpInfo(@javax.annotation.Nonnull BoostAutomationCreate boostAutomationCreate, @javax.annotation.Nullable String xHermosoUser) throws ApiException {
-    return createBoostAutomationWithHttpInfo(boostAutomationCreate, xHermosoUser, null);
+  public ApiResponse<Automation> createBoostAutomationWithHttpInfo(@javax.annotation.Nonnull BoostAutomationCreate boostAutomationCreate, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+    return createBoostAutomationWithHttpInfo(boostAutomationCreate, xHermosoUser, idempotencyKey, null);
   }
 
   /**
@@ -744,12 +772,13 @@ public class AutomationsApi {
    * Every day or week, boost the brand&#39;s best organic Facebook or Instagram posts from a Meta ad account it shares. Created OFF; switching it on needs &#x60;confirm: true&#x60; after its spend ceiling was shown.
    * @param boostAutomationCreate  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;Automation&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Automation> createBoostAutomationWithHttpInfo(@javax.annotation.Nonnull BoostAutomationCreate boostAutomationCreate, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = createBoostAutomationRequestBuilder(boostAutomationCreate, xHermosoUser, headers);
+  public ApiResponse<Automation> createBoostAutomationWithHttpInfo(@javax.annotation.Nonnull BoostAutomationCreate boostAutomationCreate, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = createBoostAutomationRequestBuilder(boostAutomationCreate, xHermosoUser, idempotencyKey, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -796,7 +825,7 @@ public class AutomationsApi {
     }
   }
 
-  private HttpRequest.Builder createBoostAutomationRequestBuilder(@javax.annotation.Nonnull BoostAutomationCreate boostAutomationCreate, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder createBoostAutomationRequestBuilder(@javax.annotation.Nonnull BoostAutomationCreate boostAutomationCreate, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'boostAutomationCreate' is set
     if (boostAutomationCreate == null) {
       throw new ApiException(400, "Missing the required parameter 'boostAutomationCreate' when calling createBoostAutomation");
@@ -810,6 +839,9 @@ public class AutomationsApi {
 
     if (xHermosoUser != null) {
       localVarRequestBuilder.header("X-Hermoso-User", xHermosoUser.toString());
+    }
+    if (idempotencyKey != null) {
+      localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
     }
     localVarRequestBuilder.header("Content-Type", "application/json");
     localVarRequestBuilder.header("Accept", "application/json");
@@ -837,10 +869,13 @@ public class AutomationsApi {
     private BoostAutomationCreate boostAutomationCreate; //  (required)
     @javax.annotation.Nullable
     private String xHermosoUser; // Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+    @javax.annotation.Nullable
+    private String idempotencyKey; // Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
 
     private APICreateBoostAutomationRequest(Builder builder) {
       this.boostAutomationCreate = builder.boostAutomationCreate;
       this.xHermosoUser = builder.xHermosoUser;
+      this.idempotencyKey = builder.idempotencyKey;
     }
     @javax.annotation.Nonnull
     public BoostAutomationCreate boostAutomationCreate() {
@@ -850,6 +885,10 @@ public class AutomationsApi {
     public String xHermosoUser() {
       return xHermosoUser;
     }
+    @javax.annotation.Nullable
+    public String idempotencyKey() {
+      return idempotencyKey;
+    }
     public static Builder newBuilder() {
       return new Builder();
     }
@@ -857,6 +896,7 @@ public class AutomationsApi {
     public static class Builder {
       private BoostAutomationCreate boostAutomationCreate;
       private String xHermosoUser;
+      private String idempotencyKey;
 
       public Builder boostAutomationCreate(@javax.annotation.Nonnull BoostAutomationCreate boostAutomationCreate) {
         this.boostAutomationCreate = boostAutomationCreate;
@@ -864,6 +904,10 @@ public class AutomationsApi {
       }
       public Builder xHermosoUser(@javax.annotation.Nullable String xHermosoUser) {
         this.xHermosoUser = xHermosoUser;
+        return this;
+      }
+      public Builder idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
+        this.idempotencyKey = idempotencyKey;
         return this;
       }
       public APICreateBoostAutomationRequest build() {
@@ -1780,7 +1824,9 @@ public class AutomationsApi {
     AutomationTemplateInstall automationTemplateInstall = apiRequest.automationTemplateInstall();
     @javax.annotation.Nullable
     String xHermosoUser = apiRequest.xHermosoUser();
-    return installAutomationTemplate(templateId, automationTemplateInstall, xHermosoUser, headers);
+    @javax.annotation.Nullable
+    String idempotencyKey = apiRequest.idempotencyKey();
+    return installAutomationTemplate(templateId, automationTemplateInstall, xHermosoUser, idempotencyKey, headers);
   }
 
   /**
@@ -1806,7 +1852,8 @@ public class AutomationsApi {
     String templateId = apiRequest.templateId();
     AutomationTemplateInstall automationTemplateInstall = apiRequest.automationTemplateInstall();
     String xHermosoUser = apiRequest.xHermosoUser();
-    return installAutomationTemplateWithHttpInfo(templateId, automationTemplateInstall, xHermosoUser, headers);
+    String idempotencyKey = apiRequest.idempotencyKey();
+    return installAutomationTemplateWithHttpInfo(templateId, automationTemplateInstall, xHermosoUser, idempotencyKey, headers);
   }
 
   /**
@@ -1815,11 +1862,12 @@ public class AutomationsApi {
    * @param templateId  (required)
    * @param automationTemplateInstall  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @return AutomationInstall
    * @throws ApiException if fails to make API call
    */
-  public AutomationInstall installAutomationTemplate(@javax.annotation.Nonnull String templateId, @javax.annotation.Nonnull AutomationTemplateInstall automationTemplateInstall, @javax.annotation.Nullable String xHermosoUser) throws ApiException {
-    return installAutomationTemplate(templateId, automationTemplateInstall, xHermosoUser, null);
+  public AutomationInstall installAutomationTemplate(@javax.annotation.Nonnull String templateId, @javax.annotation.Nonnull AutomationTemplateInstall automationTemplateInstall, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+    return installAutomationTemplate(templateId, automationTemplateInstall, xHermosoUser, idempotencyKey, null);
   }
 
   /**
@@ -1828,12 +1876,13 @@ public class AutomationsApi {
    * @param templateId  (required)
    * @param automationTemplateInstall  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @param headers Optional headers to include in the request
    * @return AutomationInstall
    * @throws ApiException if fails to make API call
    */
-  public AutomationInstall installAutomationTemplate(@javax.annotation.Nonnull String templateId, @javax.annotation.Nonnull AutomationTemplateInstall automationTemplateInstall, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
-    ApiResponse<AutomationInstall> localVarResponse = installAutomationTemplateWithHttpInfo(templateId, automationTemplateInstall, xHermosoUser, headers);
+  public AutomationInstall installAutomationTemplate(@javax.annotation.Nonnull String templateId, @javax.annotation.Nonnull AutomationTemplateInstall automationTemplateInstall, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
+    ApiResponse<AutomationInstall> localVarResponse = installAutomationTemplateWithHttpInfo(templateId, automationTemplateInstall, xHermosoUser, idempotencyKey, headers);
     return localVarResponse.getData();
   }
 
@@ -1843,11 +1892,12 @@ public class AutomationsApi {
    * @param templateId  (required)
    * @param automationTemplateInstall  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @return ApiResponse&lt;AutomationInstall&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<AutomationInstall> installAutomationTemplateWithHttpInfo(@javax.annotation.Nonnull String templateId, @javax.annotation.Nonnull AutomationTemplateInstall automationTemplateInstall, @javax.annotation.Nullable String xHermosoUser) throws ApiException {
-    return installAutomationTemplateWithHttpInfo(templateId, automationTemplateInstall, xHermosoUser, null);
+  public ApiResponse<AutomationInstall> installAutomationTemplateWithHttpInfo(@javax.annotation.Nonnull String templateId, @javax.annotation.Nonnull AutomationTemplateInstall automationTemplateInstall, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+    return installAutomationTemplateWithHttpInfo(templateId, automationTemplateInstall, xHermosoUser, idempotencyKey, null);
   }
 
   /**
@@ -1856,12 +1906,13 @@ public class AutomationsApi {
    * @param templateId  (required)
    * @param automationTemplateInstall  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;AutomationInstall&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<AutomationInstall> installAutomationTemplateWithHttpInfo(@javax.annotation.Nonnull String templateId, @javax.annotation.Nonnull AutomationTemplateInstall automationTemplateInstall, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = installAutomationTemplateRequestBuilder(templateId, automationTemplateInstall, xHermosoUser, headers);
+  public ApiResponse<AutomationInstall> installAutomationTemplateWithHttpInfo(@javax.annotation.Nonnull String templateId, @javax.annotation.Nonnull AutomationTemplateInstall automationTemplateInstall, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = installAutomationTemplateRequestBuilder(templateId, automationTemplateInstall, xHermosoUser, idempotencyKey, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -1908,7 +1959,7 @@ public class AutomationsApi {
     }
   }
 
-  private HttpRequest.Builder installAutomationTemplateRequestBuilder(@javax.annotation.Nonnull String templateId, @javax.annotation.Nonnull AutomationTemplateInstall automationTemplateInstall, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder installAutomationTemplateRequestBuilder(@javax.annotation.Nonnull String templateId, @javax.annotation.Nonnull AutomationTemplateInstall automationTemplateInstall, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'templateId' is set
     if (templateId == null) {
       throw new ApiException(400, "Missing the required parameter 'templateId' when calling installAutomationTemplate");
@@ -1927,6 +1978,9 @@ public class AutomationsApi {
 
     if (xHermosoUser != null) {
       localVarRequestBuilder.header("X-Hermoso-User", xHermosoUser.toString());
+    }
+    if (idempotencyKey != null) {
+      localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
     }
     localVarRequestBuilder.header("Content-Type", "application/json");
     localVarRequestBuilder.header("Accept", "application/json");
@@ -1956,11 +2010,14 @@ public class AutomationsApi {
     private AutomationTemplateInstall automationTemplateInstall; //  (required)
     @javax.annotation.Nullable
     private String xHermosoUser; // Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+    @javax.annotation.Nullable
+    private String idempotencyKey; // Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
 
     private APIInstallAutomationTemplateRequest(Builder builder) {
       this.templateId = builder.templateId;
       this.automationTemplateInstall = builder.automationTemplateInstall;
       this.xHermosoUser = builder.xHermosoUser;
+      this.idempotencyKey = builder.idempotencyKey;
     }
     @javax.annotation.Nonnull
     public String templateId() {
@@ -1974,6 +2031,10 @@ public class AutomationsApi {
     public String xHermosoUser() {
       return xHermosoUser;
     }
+    @javax.annotation.Nullable
+    public String idempotencyKey() {
+      return idempotencyKey;
+    }
     public static Builder newBuilder() {
       return new Builder();
     }
@@ -1982,6 +2043,7 @@ public class AutomationsApi {
       private String templateId;
       private AutomationTemplateInstall automationTemplateInstall;
       private String xHermosoUser;
+      private String idempotencyKey;
 
       public Builder templateId(@javax.annotation.Nonnull String templateId) {
         this.templateId = templateId;
@@ -1993,6 +2055,10 @@ public class AutomationsApi {
       }
       public Builder xHermosoUser(@javax.annotation.Nullable String xHermosoUser) {
         this.xHermosoUser = xHermosoUser;
+        return this;
+      }
+      public Builder idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
+        this.idempotencyKey = idempotencyKey;
         return this;
       }
       public APIInstallAutomationTemplateRequest build() {

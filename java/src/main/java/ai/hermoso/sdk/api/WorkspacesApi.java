@@ -194,7 +194,9 @@ public class WorkspacesApi {
     WorkspaceWrite workspaceWrite = apiRequest.workspaceWrite();
     @javax.annotation.Nullable
     String xHermosoUser = apiRequest.xHermosoUser();
-    return createWorkspace(workspaceWrite, xHermosoUser, headers);
+    @javax.annotation.Nullable
+    String idempotencyKey = apiRequest.idempotencyKey();
+    return createWorkspace(workspaceWrite, xHermosoUser, idempotencyKey, headers);
   }
 
   /**
@@ -219,7 +221,8 @@ public class WorkspacesApi {
   public ApiResponse<Workspace> createWorkspaceWithHttpInfo(APICreateWorkspaceRequest apiRequest, Map<String, String> headers) throws ApiException {
     WorkspaceWrite workspaceWrite = apiRequest.workspaceWrite();
     String xHermosoUser = apiRequest.xHermosoUser();
-    return createWorkspaceWithHttpInfo(workspaceWrite, xHermosoUser, headers);
+    String idempotencyKey = apiRequest.idempotencyKey();
+    return createWorkspaceWithHttpInfo(workspaceWrite, xHermosoUser, idempotencyKey, headers);
   }
 
   /**
@@ -227,11 +230,12 @@ public class WorkspacesApi {
    * Adds a profile to this account. It does not switch the key to it: send &#x60;X-Hermoso-User: &lt;id&gt;&#x60; to act in it.
    * @param workspaceWrite  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @return Workspace
    * @throws ApiException if fails to make API call
    */
-  public Workspace createWorkspace(@javax.annotation.Nonnull WorkspaceWrite workspaceWrite, @javax.annotation.Nullable String xHermosoUser) throws ApiException {
-    return createWorkspace(workspaceWrite, xHermosoUser, null);
+  public Workspace createWorkspace(@javax.annotation.Nonnull WorkspaceWrite workspaceWrite, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+    return createWorkspace(workspaceWrite, xHermosoUser, idempotencyKey, null);
   }
 
   /**
@@ -239,12 +243,13 @@ public class WorkspacesApi {
    * Adds a profile to this account. It does not switch the key to it: send &#x60;X-Hermoso-User: &lt;id&gt;&#x60; to act in it.
    * @param workspaceWrite  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @param headers Optional headers to include in the request
    * @return Workspace
    * @throws ApiException if fails to make API call
    */
-  public Workspace createWorkspace(@javax.annotation.Nonnull WorkspaceWrite workspaceWrite, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
-    ApiResponse<Workspace> localVarResponse = createWorkspaceWithHttpInfo(workspaceWrite, xHermosoUser, headers);
+  public Workspace createWorkspace(@javax.annotation.Nonnull WorkspaceWrite workspaceWrite, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
+    ApiResponse<Workspace> localVarResponse = createWorkspaceWithHttpInfo(workspaceWrite, xHermosoUser, idempotencyKey, headers);
     return localVarResponse.getData();
   }
 
@@ -253,11 +258,12 @@ public class WorkspacesApi {
    * Adds a profile to this account. It does not switch the key to it: send &#x60;X-Hermoso-User: &lt;id&gt;&#x60; to act in it.
    * @param workspaceWrite  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @return ApiResponse&lt;Workspace&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Workspace> createWorkspaceWithHttpInfo(@javax.annotation.Nonnull WorkspaceWrite workspaceWrite, @javax.annotation.Nullable String xHermosoUser) throws ApiException {
-    return createWorkspaceWithHttpInfo(workspaceWrite, xHermosoUser, null);
+  public ApiResponse<Workspace> createWorkspaceWithHttpInfo(@javax.annotation.Nonnull WorkspaceWrite workspaceWrite, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+    return createWorkspaceWithHttpInfo(workspaceWrite, xHermosoUser, idempotencyKey, null);
   }
 
   /**
@@ -265,12 +271,13 @@ public class WorkspacesApi {
    * Adds a profile to this account. It does not switch the key to it: send &#x60;X-Hermoso-User: &lt;id&gt;&#x60; to act in it.
    * @param workspaceWrite  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;Workspace&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<Workspace> createWorkspaceWithHttpInfo(@javax.annotation.Nonnull WorkspaceWrite workspaceWrite, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = createWorkspaceRequestBuilder(workspaceWrite, xHermosoUser, headers);
+  public ApiResponse<Workspace> createWorkspaceWithHttpInfo(@javax.annotation.Nonnull WorkspaceWrite workspaceWrite, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = createWorkspaceRequestBuilder(workspaceWrite, xHermosoUser, idempotencyKey, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -317,7 +324,7 @@ public class WorkspacesApi {
     }
   }
 
-  private HttpRequest.Builder createWorkspaceRequestBuilder(@javax.annotation.Nonnull WorkspaceWrite workspaceWrite, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder createWorkspaceRequestBuilder(@javax.annotation.Nonnull WorkspaceWrite workspaceWrite, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'workspaceWrite' is set
     if (workspaceWrite == null) {
       throw new ApiException(400, "Missing the required parameter 'workspaceWrite' when calling createWorkspace");
@@ -331,6 +338,9 @@ public class WorkspacesApi {
 
     if (xHermosoUser != null) {
       localVarRequestBuilder.header("X-Hermoso-User", xHermosoUser.toString());
+    }
+    if (idempotencyKey != null) {
+      localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
     }
     localVarRequestBuilder.header("Content-Type", "application/json");
     localVarRequestBuilder.header("Accept", "application/json");
@@ -358,10 +368,13 @@ public class WorkspacesApi {
     private WorkspaceWrite workspaceWrite; //  (required)
     @javax.annotation.Nullable
     private String xHermosoUser; // Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+    @javax.annotation.Nullable
+    private String idempotencyKey; // Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
 
     private APICreateWorkspaceRequest(Builder builder) {
       this.workspaceWrite = builder.workspaceWrite;
       this.xHermosoUser = builder.xHermosoUser;
+      this.idempotencyKey = builder.idempotencyKey;
     }
     @javax.annotation.Nonnull
     public WorkspaceWrite workspaceWrite() {
@@ -371,6 +384,10 @@ public class WorkspacesApi {
     public String xHermosoUser() {
       return xHermosoUser;
     }
+    @javax.annotation.Nullable
+    public String idempotencyKey() {
+      return idempotencyKey;
+    }
     public static Builder newBuilder() {
       return new Builder();
     }
@@ -378,6 +395,7 @@ public class WorkspacesApi {
     public static class Builder {
       private WorkspaceWrite workspaceWrite;
       private String xHermosoUser;
+      private String idempotencyKey;
 
       public Builder workspaceWrite(@javax.annotation.Nonnull WorkspaceWrite workspaceWrite) {
         this.workspaceWrite = workspaceWrite;
@@ -385,6 +403,10 @@ public class WorkspacesApi {
       }
       public Builder xHermosoUser(@javax.annotation.Nullable String xHermosoUser) {
         this.xHermosoUser = xHermosoUser;
+        return this;
+      }
+      public Builder idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
+        this.idempotencyKey = idempotencyKey;
         return this;
       }
       public APICreateWorkspaceRequest build() {
@@ -419,7 +441,9 @@ public class WorkspacesApi {
     WorkspaceCheckoutLinkCreate workspaceCheckoutLinkCreate = apiRequest.workspaceCheckoutLinkCreate();
     @javax.annotation.Nullable
     String xHermosoUser = apiRequest.xHermosoUser();
-    return createWorkspaceCheckoutLink(workspaceId, workspaceCheckoutLinkCreate, xHermosoUser, headers);
+    @javax.annotation.Nullable
+    String idempotencyKey = apiRequest.idempotencyKey();
+    return createWorkspaceCheckoutLink(workspaceId, workspaceCheckoutLinkCreate, xHermosoUser, idempotencyKey, headers);
   }
 
   /**
@@ -445,7 +469,8 @@ public class WorkspacesApi {
     String workspaceId = apiRequest.workspaceId();
     WorkspaceCheckoutLinkCreate workspaceCheckoutLinkCreate = apiRequest.workspaceCheckoutLinkCreate();
     String xHermosoUser = apiRequest.xHermosoUser();
-    return createWorkspaceCheckoutLinkWithHttpInfo(workspaceId, workspaceCheckoutLinkCreate, xHermosoUser, headers);
+    String idempotencyKey = apiRequest.idempotencyKey();
+    return createWorkspaceCheckoutLinkWithHttpInfo(workspaceId, workspaceCheckoutLinkCreate, xHermosoUser, idempotencyKey, headers);
   }
 
   /**
@@ -454,11 +479,12 @@ public class WorkspacesApi {
    * @param workspaceId  (required)
    * @param workspaceCheckoutLinkCreate  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @return WorkspaceCheckoutLink
    * @throws ApiException if fails to make API call
    */
-  public WorkspaceCheckoutLink createWorkspaceCheckoutLink(@javax.annotation.Nonnull String workspaceId, @javax.annotation.Nonnull WorkspaceCheckoutLinkCreate workspaceCheckoutLinkCreate, @javax.annotation.Nullable String xHermosoUser) throws ApiException {
-    return createWorkspaceCheckoutLink(workspaceId, workspaceCheckoutLinkCreate, xHermosoUser, null);
+  public WorkspaceCheckoutLink createWorkspaceCheckoutLink(@javax.annotation.Nonnull String workspaceId, @javax.annotation.Nonnull WorkspaceCheckoutLinkCreate workspaceCheckoutLinkCreate, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+    return createWorkspaceCheckoutLink(workspaceId, workspaceCheckoutLinkCreate, xHermosoUser, idempotencyKey, null);
   }
 
   /**
@@ -467,12 +493,13 @@ public class WorkspacesApi {
    * @param workspaceId  (required)
    * @param workspaceCheckoutLinkCreate  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @param headers Optional headers to include in the request
    * @return WorkspaceCheckoutLink
    * @throws ApiException if fails to make API call
    */
-  public WorkspaceCheckoutLink createWorkspaceCheckoutLink(@javax.annotation.Nonnull String workspaceId, @javax.annotation.Nonnull WorkspaceCheckoutLinkCreate workspaceCheckoutLinkCreate, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
-    ApiResponse<WorkspaceCheckoutLink> localVarResponse = createWorkspaceCheckoutLinkWithHttpInfo(workspaceId, workspaceCheckoutLinkCreate, xHermosoUser, headers);
+  public WorkspaceCheckoutLink createWorkspaceCheckoutLink(@javax.annotation.Nonnull String workspaceId, @javax.annotation.Nonnull WorkspaceCheckoutLinkCreate workspaceCheckoutLinkCreate, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
+    ApiResponse<WorkspaceCheckoutLink> localVarResponse = createWorkspaceCheckoutLinkWithHttpInfo(workspaceId, workspaceCheckoutLinkCreate, xHermosoUser, idempotencyKey, headers);
     return localVarResponse.getData();
   }
 
@@ -482,11 +509,12 @@ public class WorkspacesApi {
    * @param workspaceId  (required)
    * @param workspaceCheckoutLinkCreate  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @return ApiResponse&lt;WorkspaceCheckoutLink&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<WorkspaceCheckoutLink> createWorkspaceCheckoutLinkWithHttpInfo(@javax.annotation.Nonnull String workspaceId, @javax.annotation.Nonnull WorkspaceCheckoutLinkCreate workspaceCheckoutLinkCreate, @javax.annotation.Nullable String xHermosoUser) throws ApiException {
-    return createWorkspaceCheckoutLinkWithHttpInfo(workspaceId, workspaceCheckoutLinkCreate, xHermosoUser, null);
+  public ApiResponse<WorkspaceCheckoutLink> createWorkspaceCheckoutLinkWithHttpInfo(@javax.annotation.Nonnull String workspaceId, @javax.annotation.Nonnull WorkspaceCheckoutLinkCreate workspaceCheckoutLinkCreate, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+    return createWorkspaceCheckoutLinkWithHttpInfo(workspaceId, workspaceCheckoutLinkCreate, xHermosoUser, idempotencyKey, null);
   }
 
   /**
@@ -495,12 +523,13 @@ public class WorkspacesApi {
    * @param workspaceId  (required)
    * @param workspaceCheckoutLinkCreate  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;WorkspaceCheckoutLink&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<WorkspaceCheckoutLink> createWorkspaceCheckoutLinkWithHttpInfo(@javax.annotation.Nonnull String workspaceId, @javax.annotation.Nonnull WorkspaceCheckoutLinkCreate workspaceCheckoutLinkCreate, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = createWorkspaceCheckoutLinkRequestBuilder(workspaceId, workspaceCheckoutLinkCreate, xHermosoUser, headers);
+  public ApiResponse<WorkspaceCheckoutLink> createWorkspaceCheckoutLinkWithHttpInfo(@javax.annotation.Nonnull String workspaceId, @javax.annotation.Nonnull WorkspaceCheckoutLinkCreate workspaceCheckoutLinkCreate, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = createWorkspaceCheckoutLinkRequestBuilder(workspaceId, workspaceCheckoutLinkCreate, xHermosoUser, idempotencyKey, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -547,7 +576,7 @@ public class WorkspacesApi {
     }
   }
 
-  private HttpRequest.Builder createWorkspaceCheckoutLinkRequestBuilder(@javax.annotation.Nonnull String workspaceId, @javax.annotation.Nonnull WorkspaceCheckoutLinkCreate workspaceCheckoutLinkCreate, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder createWorkspaceCheckoutLinkRequestBuilder(@javax.annotation.Nonnull String workspaceId, @javax.annotation.Nonnull WorkspaceCheckoutLinkCreate workspaceCheckoutLinkCreate, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'workspaceId' is set
     if (workspaceId == null) {
       throw new ApiException(400, "Missing the required parameter 'workspaceId' when calling createWorkspaceCheckoutLink");
@@ -566,6 +595,9 @@ public class WorkspacesApi {
 
     if (xHermosoUser != null) {
       localVarRequestBuilder.header("X-Hermoso-User", xHermosoUser.toString());
+    }
+    if (idempotencyKey != null) {
+      localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
     }
     localVarRequestBuilder.header("Content-Type", "application/json");
     localVarRequestBuilder.header("Accept", "application/json");
@@ -595,11 +627,14 @@ public class WorkspacesApi {
     private WorkspaceCheckoutLinkCreate workspaceCheckoutLinkCreate; //  (required)
     @javax.annotation.Nullable
     private String xHermosoUser; // Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+    @javax.annotation.Nullable
+    private String idempotencyKey; // Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
 
     private APICreateWorkspaceCheckoutLinkRequest(Builder builder) {
       this.workspaceId = builder.workspaceId;
       this.workspaceCheckoutLinkCreate = builder.workspaceCheckoutLinkCreate;
       this.xHermosoUser = builder.xHermosoUser;
+      this.idempotencyKey = builder.idempotencyKey;
     }
     @javax.annotation.Nonnull
     public String workspaceId() {
@@ -613,6 +648,10 @@ public class WorkspacesApi {
     public String xHermosoUser() {
       return xHermosoUser;
     }
+    @javax.annotation.Nullable
+    public String idempotencyKey() {
+      return idempotencyKey;
+    }
     public static Builder newBuilder() {
       return new Builder();
     }
@@ -621,6 +660,7 @@ public class WorkspacesApi {
       private String workspaceId;
       private WorkspaceCheckoutLinkCreate workspaceCheckoutLinkCreate;
       private String xHermosoUser;
+      private String idempotencyKey;
 
       public Builder workspaceId(@javax.annotation.Nonnull String workspaceId) {
         this.workspaceId = workspaceId;
@@ -632,6 +672,10 @@ public class WorkspacesApi {
       }
       public Builder xHermosoUser(@javax.annotation.Nullable String xHermosoUser) {
         this.xHermosoUser = xHermosoUser;
+        return this;
+      }
+      public Builder idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
+        this.idempotencyKey = idempotencyKey;
         return this;
       }
       public APICreateWorkspaceCheckoutLinkRequest build() {

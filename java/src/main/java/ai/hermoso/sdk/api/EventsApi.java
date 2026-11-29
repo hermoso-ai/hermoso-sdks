@@ -3045,7 +3045,9 @@ public class EventsApi {
     ConversionEventsSend conversionEventsSend = apiRequest.conversionEventsSend();
     @javax.annotation.Nullable
     String xHermosoUser = apiRequest.xHermosoUser();
-    return sendConversionEvents(conversionEventsSend, xHermosoUser, headers);
+    @javax.annotation.Nullable
+    String idempotencyKey = apiRequest.idempotencyKey();
+    return sendConversionEvents(conversionEventsSend, xHermosoUser, idempotencyKey, headers);
   }
 
   /**
@@ -3070,7 +3072,8 @@ public class EventsApi {
   public ApiResponse<ConversionSendResult> sendConversionEventsWithHttpInfo(APISendConversionEventsRequest apiRequest, Map<String, String> headers) throws ApiException {
     ConversionEventsSend conversionEventsSend = apiRequest.conversionEventsSend();
     String xHermosoUser = apiRequest.xHermosoUser();
-    return sendConversionEventsWithHttpInfo(conversionEventsSend, xHermosoUser, headers);
+    String idempotencyKey = apiRequest.idempotencyKey();
+    return sendConversionEventsWithHttpInfo(conversionEventsSend, xHermosoUser, idempotencyKey, headers);
   }
 
   /**
@@ -3078,11 +3081,12 @@ public class EventsApi {
    * Sends each event ONCE to every ad platform conversions API saved for the brand (GET /v1/events/destinations), or to the &#x60;destinations&#x60; given. Plain identifiers in, hashed per platform on our server; every platform gets the same &#x60;event_id&#x60; as its dedup key. Each destination reports on its own, read back from the platform. &#x60;validate_only&#x60; / &#x60;test_code&#x60; is a dry run that reaches only platforms with a mode that records nothing and skips the rest by name (never Meta, which keeps test events). &#x60;forward: false&#x60; stores events (page views, touches) without sending them. Non-test events are stored with identifiers hashed. Free.
    * @param conversionEventsSend  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @return ConversionSendResult
    * @throws ApiException if fails to make API call
    */
-  public ConversionSendResult sendConversionEvents(@javax.annotation.Nonnull ConversionEventsSend conversionEventsSend, @javax.annotation.Nullable String xHermosoUser) throws ApiException {
-    return sendConversionEvents(conversionEventsSend, xHermosoUser, null);
+  public ConversionSendResult sendConversionEvents(@javax.annotation.Nonnull ConversionEventsSend conversionEventsSend, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+    return sendConversionEvents(conversionEventsSend, xHermosoUser, idempotencyKey, null);
   }
 
   /**
@@ -3090,12 +3094,13 @@ public class EventsApi {
    * Sends each event ONCE to every ad platform conversions API saved for the brand (GET /v1/events/destinations), or to the &#x60;destinations&#x60; given. Plain identifiers in, hashed per platform on our server; every platform gets the same &#x60;event_id&#x60; as its dedup key. Each destination reports on its own, read back from the platform. &#x60;validate_only&#x60; / &#x60;test_code&#x60; is a dry run that reaches only platforms with a mode that records nothing and skips the rest by name (never Meta, which keeps test events). &#x60;forward: false&#x60; stores events (page views, touches) without sending them. Non-test events are stored with identifiers hashed. Free.
    * @param conversionEventsSend  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @param headers Optional headers to include in the request
    * @return ConversionSendResult
    * @throws ApiException if fails to make API call
    */
-  public ConversionSendResult sendConversionEvents(@javax.annotation.Nonnull ConversionEventsSend conversionEventsSend, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
-    ApiResponse<ConversionSendResult> localVarResponse = sendConversionEventsWithHttpInfo(conversionEventsSend, xHermosoUser, headers);
+  public ConversionSendResult sendConversionEvents(@javax.annotation.Nonnull ConversionEventsSend conversionEventsSend, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
+    ApiResponse<ConversionSendResult> localVarResponse = sendConversionEventsWithHttpInfo(conversionEventsSend, xHermosoUser, idempotencyKey, headers);
     return localVarResponse.getData();
   }
 
@@ -3104,11 +3109,12 @@ public class EventsApi {
    * Sends each event ONCE to every ad platform conversions API saved for the brand (GET /v1/events/destinations), or to the &#x60;destinations&#x60; given. Plain identifiers in, hashed per platform on our server; every platform gets the same &#x60;event_id&#x60; as its dedup key. Each destination reports on its own, read back from the platform. &#x60;validate_only&#x60; / &#x60;test_code&#x60; is a dry run that reaches only platforms with a mode that records nothing and skips the rest by name (never Meta, which keeps test events). &#x60;forward: false&#x60; stores events (page views, touches) without sending them. Non-test events are stored with identifiers hashed. Free.
    * @param conversionEventsSend  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @return ApiResponse&lt;ConversionSendResult&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<ConversionSendResult> sendConversionEventsWithHttpInfo(@javax.annotation.Nonnull ConversionEventsSend conversionEventsSend, @javax.annotation.Nullable String xHermosoUser) throws ApiException {
-    return sendConversionEventsWithHttpInfo(conversionEventsSend, xHermosoUser, null);
+  public ApiResponse<ConversionSendResult> sendConversionEventsWithHttpInfo(@javax.annotation.Nonnull ConversionEventsSend conversionEventsSend, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey) throws ApiException {
+    return sendConversionEventsWithHttpInfo(conversionEventsSend, xHermosoUser, idempotencyKey, null);
   }
 
   /**
@@ -3116,12 +3122,13 @@ public class EventsApi {
    * Sends each event ONCE to every ad platform conversions API saved for the brand (GET /v1/events/destinations), or to the &#x60;destinations&#x60; given. Plain identifiers in, hashed per platform on our server; every platform gets the same &#x60;event_id&#x60; as its dedup key. Each destination reports on its own, read back from the platform. &#x60;validate_only&#x60; / &#x60;test_code&#x60; is a dry run that reaches only platforms with a mode that records nothing and skips the rest by name (never Meta, which keeps test events). &#x60;forward: false&#x60; stores events (page views, touches) without sending them. Non-test events are stored with identifiers hashed. Free.
    * @param conversionEventsSend  (required)
    * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param idempotencyKey Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;ConversionSendResult&gt;
    * @throws ApiException if fails to make API call
    */
-  public ApiResponse<ConversionSendResult> sendConversionEventsWithHttpInfo(@javax.annotation.Nonnull ConversionEventsSend conversionEventsSend, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
-    HttpRequest.Builder localVarRequestBuilder = sendConversionEventsRequestBuilder(conversionEventsSend, xHermosoUser, headers);
+  public ApiResponse<ConversionSendResult> sendConversionEventsWithHttpInfo(@javax.annotation.Nonnull ConversionEventsSend conversionEventsSend, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = sendConversionEventsRequestBuilder(conversionEventsSend, xHermosoUser, idempotencyKey, headers);
     try {
       HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
           localVarRequestBuilder.build(),
@@ -3168,7 +3175,7 @@ public class EventsApi {
     }
   }
 
-  private HttpRequest.Builder sendConversionEventsRequestBuilder(@javax.annotation.Nonnull ConversionEventsSend conversionEventsSend, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
+  private HttpRequest.Builder sendConversionEventsRequestBuilder(@javax.annotation.Nonnull ConversionEventsSend conversionEventsSend, @javax.annotation.Nullable String xHermosoUser, @javax.annotation.Nullable String idempotencyKey, Map<String, String> headers) throws ApiException {
     // verify the required parameter 'conversionEventsSend' is set
     if (conversionEventsSend == null) {
       throw new ApiException(400, "Missing the required parameter 'conversionEventsSend' when calling sendConversionEvents");
@@ -3182,6 +3189,9 @@ public class EventsApi {
 
     if (xHermosoUser != null) {
       localVarRequestBuilder.header("X-Hermoso-User", xHermosoUser.toString());
+    }
+    if (idempotencyKey != null) {
+      localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
     }
     localVarRequestBuilder.header("Content-Type", "application/json");
     localVarRequestBuilder.header("Accept", "application/json");
@@ -3209,10 +3219,13 @@ public class EventsApi {
     private ConversionEventsSend conversionEventsSend; //  (required)
     @javax.annotation.Nullable
     private String xHermosoUser; // Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+    @javax.annotation.Nullable
+    private String idempotencyKey; // Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
 
     private APISendConversionEventsRequest(Builder builder) {
       this.conversionEventsSend = builder.conversionEventsSend;
       this.xHermosoUser = builder.xHermosoUser;
+      this.idempotencyKey = builder.idempotencyKey;
     }
     @javax.annotation.Nonnull
     public ConversionEventsSend conversionEventsSend() {
@@ -3222,6 +3235,10 @@ public class EventsApi {
     public String xHermosoUser() {
       return xHermosoUser;
     }
+    @javax.annotation.Nullable
+    public String idempotencyKey() {
+      return idempotencyKey;
+    }
     public static Builder newBuilder() {
       return new Builder();
     }
@@ -3229,6 +3246,7 @@ public class EventsApi {
     public static class Builder {
       private ConversionEventsSend conversionEventsSend;
       private String xHermosoUser;
+      private String idempotencyKey;
 
       public Builder conversionEventsSend(@javax.annotation.Nonnull ConversionEventsSend conversionEventsSend) {
         this.conversionEventsSend = conversionEventsSend;
@@ -3236,6 +3254,10 @@ public class EventsApi {
       }
       public Builder xHermosoUser(@javax.annotation.Nullable String xHermosoUser) {
         this.xHermosoUser = xHermosoUser;
+        return this;
+      }
+      public Builder idempotencyKey(@javax.annotation.Nullable String idempotencyKey) {
+        this.idempotencyKey = idempotencyKey;
         return this;
       }
       public APISendConversionEventsRequest build() {

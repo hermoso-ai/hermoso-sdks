@@ -17,10 +17,14 @@ def _get_kwargs(
     *,
     body: ConversionEventsSend,
     x_hermoso_user: str | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(x_hermoso_user, Unset):
         headers["X-Hermoso-User"] = x_hermoso_user
+
+    if not isinstance(idempotency_key, Unset):
+        headers["Idempotency-Key"] = idempotency_key
 
     _kwargs: dict[str, Any] = {
         "method": "post",
@@ -85,6 +89,7 @@ def sync_detailed(
     client: AuthenticatedClient,
     body: ConversionEventsSend,
     x_hermoso_user: str | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
 ) -> Response[ConversionSendResult | Error]:
     """Send conversion events to every destination
 
@@ -98,6 +103,7 @@ def sync_detailed(
 
     Args:
         x_hermoso_user (str | Unset):
+        idempotency_key (str | Unset):
         body (ConversionEventsSend):
 
     Raises:
@@ -111,6 +117,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         body=body,
         x_hermoso_user=x_hermoso_user,
+        idempotency_key=idempotency_key,
     )
 
     response = client.get_httpx_client().request(
@@ -125,6 +132,7 @@ def sync(
     client: AuthenticatedClient,
     body: ConversionEventsSend,
     x_hermoso_user: str | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
 ) -> ConversionSendResult | Error | None:
     """Send conversion events to every destination
 
@@ -138,6 +146,7 @@ def sync(
 
     Args:
         x_hermoso_user (str | Unset):
+        idempotency_key (str | Unset):
         body (ConversionEventsSend):
 
     Raises:
@@ -152,6 +161,7 @@ def sync(
         client=client,
         body=body,
         x_hermoso_user=x_hermoso_user,
+        idempotency_key=idempotency_key,
     ).parsed
 
 
@@ -160,6 +170,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     body: ConversionEventsSend,
     x_hermoso_user: str | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
 ) -> Response[ConversionSendResult | Error]:
     """Send conversion events to every destination
 
@@ -173,6 +184,7 @@ async def asyncio_detailed(
 
     Args:
         x_hermoso_user (str | Unset):
+        idempotency_key (str | Unset):
         body (ConversionEventsSend):
 
     Raises:
@@ -186,6 +198,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         body=body,
         x_hermoso_user=x_hermoso_user,
+        idempotency_key=idempotency_key,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -198,6 +211,7 @@ async def asyncio(
     client: AuthenticatedClient,
     body: ConversionEventsSend,
     x_hermoso_user: str | Unset = UNSET,
+    idempotency_key: str | Unset = UNSET,
 ) -> ConversionSendResult | Error | None:
     """Send conversion events to every destination
 
@@ -211,6 +225,7 @@ async def asyncio(
 
     Args:
         x_hermoso_user (str | Unset):
+        idempotency_key (str | Unset):
         body (ConversionEventsSend):
 
     Raises:
@@ -226,5 +241,6 @@ async def asyncio(
             client=client,
             body=body,
             x_hermoso_user=x_hermoso_user,
+            idempotency_key=idempotency_key,
         )
     ).parsed

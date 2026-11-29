@@ -50,3 +50,7 @@ Docs: [hermoso.ai/docs/sdks](https://hermoso.ai/docs/sdks/) · OpenAPI:
 [app.hermoso.ai/openapi.json](https://app.hermoso.ai/openapi.json). MIT licensed. Generated with
 [OpenAPI Generator](https://openapi-generator.tech) (`native` library: `java.net.http` and Jackson); `src/` is
 regenerated, never edited by hand.
+
+## Upgrading from 0.1.6 to 0.1.7
+
+`createWorkspace`, `createWorkspaceCheckoutLink`, `createBoostAutomation`, `installAutomationTemplate`, `activateAutomation` and `sendConversionEvents` take a new optional `idempotencyKey` **after** `xHermosoUser`, so every API argument you already pass keeps its place. This applies to the versions that take separate arguments, including their `WithHttpInfo` versions. Pass `null` when you do not need the key. If you pass a headers map, it is still last, so it comes after the key. The request builder is not affected.

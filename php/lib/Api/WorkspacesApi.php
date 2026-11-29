@@ -151,15 +151,16 @@ class WorkspacesApi
      *
      * @param  \Hermoso\Model\WorkspaceWrite $workspace_write workspace_write (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspace'] to see the possible values for this operation
      *
      * @throws \Hermoso\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Hermoso\Model\Workspace|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error
      */
-    public function createWorkspace($workspace_write, $x_hermoso_user = null, string $contentType = self::contentTypes['createWorkspace'][0])
+    public function createWorkspace($workspace_write, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['createWorkspace'][0])
     {
-        list($response) = $this->createWorkspaceWithHttpInfo($workspace_write, $x_hermoso_user, $contentType);
+        list($response) = $this->createWorkspaceWithHttpInfo($workspace_write, $x_hermoso_user, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -170,15 +171,16 @@ class WorkspacesApi
      *
      * @param  \Hermoso\Model\WorkspaceWrite $workspace_write (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspace'] to see the possible values for this operation
      *
      * @throws \Hermoso\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Hermoso\Model\Workspace|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorkspaceWithHttpInfo($workspace_write, $x_hermoso_user = null, string $contentType = self::contentTypes['createWorkspace'][0])
+    public function createWorkspaceWithHttpInfo($workspace_write, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['createWorkspace'][0])
     {
-        $request = $this->createWorkspaceRequest($workspace_write, $x_hermoso_user, $contentType);
+        $request = $this->createWorkspaceRequest($workspace_write, $x_hermoso_user, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -313,14 +315,15 @@ class WorkspacesApi
      *
      * @param  \Hermoso\Model\WorkspaceWrite $workspace_write (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspace'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorkspaceAsync($workspace_write, $x_hermoso_user = null, string $contentType = self::contentTypes['createWorkspace'][0])
+    public function createWorkspaceAsync($workspace_write, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['createWorkspace'][0])
     {
-        return $this->createWorkspaceAsyncWithHttpInfo($workspace_write, $x_hermoso_user, $contentType)
+        return $this->createWorkspaceAsyncWithHttpInfo($workspace_write, $x_hermoso_user, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -335,15 +338,16 @@ class WorkspacesApi
      *
      * @param  \Hermoso\Model\WorkspaceWrite $workspace_write (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspace'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorkspaceAsyncWithHttpInfo($workspace_write, $x_hermoso_user = null, string $contentType = self::contentTypes['createWorkspace'][0])
+    public function createWorkspaceAsyncWithHttpInfo($workspace_write, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['createWorkspace'][0])
     {
         $returnType = '\Hermoso\Model\Workspace';
-        $request = $this->createWorkspaceRequest($workspace_write, $x_hermoso_user, $contentType);
+        $request = $this->createWorkspaceRequest($workspace_write, $x_hermoso_user, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -394,12 +398,13 @@ class WorkspacesApi
      *
      * @param  \Hermoso\Model\WorkspaceWrite $workspace_write (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspace'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorkspaceRequest($workspace_write, $x_hermoso_user = null, string $contentType = self::contentTypes['createWorkspace'][0])
+    public function createWorkspaceRequest($workspace_write, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['createWorkspace'][0])
     {
 
         // verify the required parameter 'workspace_write' is set
@@ -408,6 +413,7 @@ class WorkspacesApi
                 'Missing the required parameter $workspace_write when calling createWorkspace'
             );
         }
+
 
 
 
@@ -422,6 +428,10 @@ class WorkspacesApi
         // header params
         if ($x_hermoso_user !== null) {
             $headerParams['X-Hermoso-User'] = ObjectSerializer::toHeaderValue($x_hermoso_user);
+        }
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
         }
 
 
@@ -506,15 +516,16 @@ class WorkspacesApi
      * @param  string $workspace_id workspace_id (required)
      * @param  \Hermoso\Model\WorkspaceCheckoutLinkCreate $workspace_checkout_link_create workspace_checkout_link_create (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceCheckoutLink'] to see the possible values for this operation
      *
      * @throws \Hermoso\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Hermoso\Model\WorkspaceCheckoutLink|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error
      */
-    public function createWorkspaceCheckoutLink($workspace_id, $workspace_checkout_link_create, $x_hermoso_user = null, string $contentType = self::contentTypes['createWorkspaceCheckoutLink'][0])
+    public function createWorkspaceCheckoutLink($workspace_id, $workspace_checkout_link_create, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['createWorkspaceCheckoutLink'][0])
     {
-        list($response) = $this->createWorkspaceCheckoutLinkWithHttpInfo($workspace_id, $workspace_checkout_link_create, $x_hermoso_user, $contentType);
+        list($response) = $this->createWorkspaceCheckoutLinkWithHttpInfo($workspace_id, $workspace_checkout_link_create, $x_hermoso_user, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -526,15 +537,16 @@ class WorkspacesApi
      * @param  string $workspace_id (required)
      * @param  \Hermoso\Model\WorkspaceCheckoutLinkCreate $workspace_checkout_link_create (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceCheckoutLink'] to see the possible values for this operation
      *
      * @throws \Hermoso\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Hermoso\Model\WorkspaceCheckoutLink|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWorkspaceCheckoutLinkWithHttpInfo($workspace_id, $workspace_checkout_link_create, $x_hermoso_user = null, string $contentType = self::contentTypes['createWorkspaceCheckoutLink'][0])
+    public function createWorkspaceCheckoutLinkWithHttpInfo($workspace_id, $workspace_checkout_link_create, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['createWorkspaceCheckoutLink'][0])
     {
-        $request = $this->createWorkspaceCheckoutLinkRequest($workspace_id, $workspace_checkout_link_create, $x_hermoso_user, $contentType);
+        $request = $this->createWorkspaceCheckoutLinkRequest($workspace_id, $workspace_checkout_link_create, $x_hermoso_user, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -670,14 +682,15 @@ class WorkspacesApi
      * @param  string $workspace_id (required)
      * @param  \Hermoso\Model\WorkspaceCheckoutLinkCreate $workspace_checkout_link_create (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceCheckoutLink'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorkspaceCheckoutLinkAsync($workspace_id, $workspace_checkout_link_create, $x_hermoso_user = null, string $contentType = self::contentTypes['createWorkspaceCheckoutLink'][0])
+    public function createWorkspaceCheckoutLinkAsync($workspace_id, $workspace_checkout_link_create, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['createWorkspaceCheckoutLink'][0])
     {
-        return $this->createWorkspaceCheckoutLinkAsyncWithHttpInfo($workspace_id, $workspace_checkout_link_create, $x_hermoso_user, $contentType)
+        return $this->createWorkspaceCheckoutLinkAsyncWithHttpInfo($workspace_id, $workspace_checkout_link_create, $x_hermoso_user, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -693,15 +706,16 @@ class WorkspacesApi
      * @param  string $workspace_id (required)
      * @param  \Hermoso\Model\WorkspaceCheckoutLinkCreate $workspace_checkout_link_create (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceCheckoutLink'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWorkspaceCheckoutLinkAsyncWithHttpInfo($workspace_id, $workspace_checkout_link_create, $x_hermoso_user = null, string $contentType = self::contentTypes['createWorkspaceCheckoutLink'][0])
+    public function createWorkspaceCheckoutLinkAsyncWithHttpInfo($workspace_id, $workspace_checkout_link_create, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['createWorkspaceCheckoutLink'][0])
     {
         $returnType = '\Hermoso\Model\WorkspaceCheckoutLink';
-        $request = $this->createWorkspaceCheckoutLinkRequest($workspace_id, $workspace_checkout_link_create, $x_hermoso_user, $contentType);
+        $request = $this->createWorkspaceCheckoutLinkRequest($workspace_id, $workspace_checkout_link_create, $x_hermoso_user, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -753,12 +767,13 @@ class WorkspacesApi
      * @param  string $workspace_id (required)
      * @param  \Hermoso\Model\WorkspaceCheckoutLinkCreate $workspace_checkout_link_create (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWorkspaceCheckoutLink'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWorkspaceCheckoutLinkRequest($workspace_id, $workspace_checkout_link_create, $x_hermoso_user = null, string $contentType = self::contentTypes['createWorkspaceCheckoutLink'][0])
+    public function createWorkspaceCheckoutLinkRequest($workspace_id, $workspace_checkout_link_create, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['createWorkspaceCheckoutLink'][0])
     {
 
         // verify the required parameter 'workspace_id' is set
@@ -777,6 +792,7 @@ class WorkspacesApi
 
 
 
+
         $resourcePath = '/v1/workspaces/{workspace_id}/checkout-links';
         $formParams = [];
         $queryParams = [];
@@ -788,6 +804,10 @@ class WorkspacesApi
         // header params
         if ($x_hermoso_user !== null) {
             $headerParams['X-Hermoso-User'] = ObjectSerializer::toHeaderValue($x_hermoso_user);
+        }
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
         }
 
         // path params

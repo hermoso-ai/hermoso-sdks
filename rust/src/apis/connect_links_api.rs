@@ -52,7 +52,7 @@ impl ConnectLinksApiClient {
 #[cfg_attr(feature = "bon", derive(::bon::Builder))]
 pub struct CreateConnectLinkParams {
     pub connect_link_create: models::ConnectLinkCreate,
-    /// Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+    /// Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
     pub idempotency_key: Option<String>,
     /// Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
     pub x_hermoso_user: Option<String>

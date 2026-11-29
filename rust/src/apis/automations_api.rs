@@ -124,7 +124,9 @@ pub struct ActivateAutomationParams {
     pub automation_id: String,
     pub automation_activate: models::AutomationActivate,
     /// Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
-    pub x_hermoso_user: Option<String>
+    pub x_hermoso_user: Option<String>,
+    /// Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
+    pub idempotency_key: Option<String>
 }
 
 /// struct for passing parameters to the method [`AutomationsApi::create_automation_template`]
@@ -142,7 +144,9 @@ pub struct CreateAutomationTemplateParams {
 pub struct CreateBoostAutomationParams {
     pub boost_automation_create: models::BoostAutomationCreate,
     /// Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
-    pub x_hermoso_user: Option<String>
+    pub x_hermoso_user: Option<String>,
+    /// Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
+    pub idempotency_key: Option<String>
 }
 
 /// struct for passing parameters to the method [`AutomationsApi::delete_automation`]
@@ -188,7 +192,9 @@ pub struct InstallAutomationTemplateParams {
     pub template_id: String,
     pub automation_template_install: models::AutomationTemplateInstall,
     /// Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
-    pub x_hermoso_user: Option<String>
+    pub x_hermoso_user: Option<String>,
+    /// Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
+    pub idempotency_key: Option<String>
 }
 
 /// struct for passing parameters to the method [`AutomationsApi::install_shared_automation_template`]
@@ -291,6 +297,7 @@ impl AutomationsApi for AutomationsApiClient {
             automation_id,
             automation_activate,
             x_hermoso_user,
+            idempotency_key,
         } = params;
         
 
@@ -306,6 +313,9 @@ impl AutomationsApi for AutomationsApiClient {
         }
         if let Some(local_var_param_value) = x_hermoso_user {
             local_var_req_builder = local_var_req_builder.header("X-Hermoso-User", local_var_param_value.to_string());
+        }
+        if let Some(local_var_param_value) = idempotency_key {
+            local_var_req_builder = local_var_req_builder.header("Idempotency-Key", local_var_param_value.to_string());
         }
         if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
             local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
@@ -395,6 +405,7 @@ impl AutomationsApi for AutomationsApiClient {
         let CreateBoostAutomationParams {
             boost_automation_create,
             x_hermoso_user,
+            idempotency_key,
         } = params;
         
 
@@ -410,6 +421,9 @@ impl AutomationsApi for AutomationsApiClient {
         }
         if let Some(local_var_param_value) = x_hermoso_user {
             local_var_req_builder = local_var_req_builder.header("X-Hermoso-User", local_var_param_value.to_string());
+        }
+        if let Some(local_var_param_value) = idempotency_key {
+            local_var_req_builder = local_var_req_builder.header("Idempotency-Key", local_var_param_value.to_string());
         }
         if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
             local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
@@ -655,6 +669,7 @@ impl AutomationsApi for AutomationsApiClient {
             template_id,
             automation_template_install,
             x_hermoso_user,
+            idempotency_key,
         } = params;
         
 
@@ -670,6 +685,9 @@ impl AutomationsApi for AutomationsApiClient {
         }
         if let Some(local_var_param_value) = x_hermoso_user {
             local_var_req_builder = local_var_req_builder.header("X-Hermoso-User", local_var_param_value.to_string());
+        }
+        if let Some(local_var_param_value) = idempotency_key {
+            local_var_req_builder = local_var_req_builder.header("Idempotency-Key", local_var_param_value.to_string());
         }
         if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
             local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());

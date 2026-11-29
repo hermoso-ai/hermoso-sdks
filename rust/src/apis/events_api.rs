@@ -232,7 +232,9 @@ pub struct RetractConversionEventParams {
 pub struct SendConversionEventsParams {
     pub conversion_events_send: models::ConversionEventsSend,
     /// Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
-    pub x_hermoso_user: Option<String>
+    pub x_hermoso_user: Option<String>,
+    /// Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
+    pub idempotency_key: Option<String>
 }
 
 /// struct for passing parameters to the method [`EventsApi::update_conversion_event`]
@@ -908,6 +910,7 @@ impl EventsApi for EventsApiClient {
         let SendConversionEventsParams {
             conversion_events_send,
             x_hermoso_user,
+            idempotency_key,
         } = params;
         
 
@@ -923,6 +926,9 @@ impl EventsApi for EventsApiClient {
         }
         if let Some(local_var_param_value) = x_hermoso_user {
             local_var_req_builder = local_var_req_builder.header("X-Hermoso-User", local_var_param_value.to_string());
+        }
+        if let Some(local_var_param_value) = idempotency_key {
+            local_var_req_builder = local_var_req_builder.header("Idempotency-Key", local_var_param_value.to_string());
         }
         if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
             local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());

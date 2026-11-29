@@ -2651,7 +2651,7 @@ export type CreatePostData = {
     body: PostCreate;
     headers?: {
         /**
-         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
          */
         'Idempotency-Key'?: string;
         /**
@@ -2833,7 +2833,7 @@ export type CreateMediaData = {
     body?: Blob | File;
     headers?: {
         /**
-         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
          */
         'Idempotency-Key'?: string;
         /**
@@ -3046,7 +3046,7 @@ export type CallToolData = {
          */
         'X-Hermoso-Callback-Url'?: string;
         /**
-         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
          */
         'Idempotency-Key'?: string;
         /**
@@ -3447,7 +3447,7 @@ export type CreateGenerationData = {
          */
         'X-Hermoso-Callback-Url'?: string;
         /**
-         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
          */
         'Idempotency-Key'?: string;
         /**
@@ -3507,7 +3507,7 @@ export type CreateRecastData = {
          */
         'X-Hermoso-Callback-Url'?: string;
         /**
-         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
          */
         'Idempotency-Key'?: string;
         /**
@@ -3575,7 +3575,7 @@ export type CreateEditData = {
          */
         'X-Hermoso-Callback-Url'?: string;
         /**
-         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
          */
         'Idempotency-Key'?: string;
         /**
@@ -3892,7 +3892,7 @@ export type CreateConnectLinkData = {
     body: ConnectLinkCreate;
     headers?: {
         /**
-         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
          */
         'Idempotency-Key'?: string;
         /**
@@ -4205,6 +4205,10 @@ export type SendConversionEventsData = {
          * Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
          */
         'X-Hermoso-User'?: string;
+        /**
+         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
+         */
+        'Idempotency-Key'?: string;
     };
     path?: never;
     query?: never;
@@ -4803,7 +4807,7 @@ export type UploadCampaignResultsData = {
     body: CampaignResultsUpload;
     headers?: {
         /**
-         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
          */
         'Idempotency-Key'?: string;
         /**
@@ -5575,6 +5579,10 @@ export type InstallAutomationTemplateData = {
          * Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
          */
         'X-Hermoso-User'?: string;
+        /**
+         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
+         */
+        'Idempotency-Key'?: string;
     };
     path: {
         template_id: string;
@@ -5665,6 +5673,10 @@ export type CreateBoostAutomationData = {
          * Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
          */
         'X-Hermoso-User'?: string;
+        /**
+         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
+         */
+        'Idempotency-Key'?: string;
     };
     path?: never;
     query?: never;
@@ -5845,6 +5857,10 @@ export type ActivateAutomationData = {
          * Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
          */
         'X-Hermoso-User'?: string;
+        /**
+         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
+         */
+        'Idempotency-Key'?: string;
     };
     path: {
         automation_id: string;
@@ -7273,6 +7289,10 @@ export type CreateWorkspaceData = {
          * Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
          */
         'X-Hermoso-User'?: string;
+        /**
+         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
+         */
+        'Idempotency-Key'?: string;
     };
     path?: never;
     query?: never;
@@ -7927,6 +7947,10 @@ export type CreateWorkspaceCheckoutLinkData = {
          * Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
          */
         'X-Hermoso-User'?: string;
+        /**
+         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
+         */
+        'Idempotency-Key'?: string;
     };
     path: {
         workspace_id: string;
@@ -9079,7 +9103,7 @@ export type GetContactEmailData = {
     body?: never;
     headers?: {
         /**
-         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file.
+         * Send a unique value to make this call safe to retry. A replay returns the original response with `Idempotency-Replayed: true`, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what `GET /v1/jobs/{id}` answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 `idempotency_key_reused`. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs.
          */
         'Idempotency-Key'?: string;
         /**

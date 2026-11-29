@@ -182,15 +182,16 @@ class AutomationsApi
      * @param  string $automation_id automation_id (required)
      * @param  \Hermoso\Model\AutomationActivate $automation_activate automation_activate (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['activateAutomation'] to see the possible values for this operation
      *
      * @throws \Hermoso\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Hermoso\Model\Automation|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error
      */
-    public function activateAutomation($automation_id, $automation_activate, $x_hermoso_user = null, string $contentType = self::contentTypes['activateAutomation'][0])
+    public function activateAutomation($automation_id, $automation_activate, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['activateAutomation'][0])
     {
-        list($response) = $this->activateAutomationWithHttpInfo($automation_id, $automation_activate, $x_hermoso_user, $contentType);
+        list($response) = $this->activateAutomationWithHttpInfo($automation_id, $automation_activate, $x_hermoso_user, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -202,15 +203,16 @@ class AutomationsApi
      * @param  string $automation_id (required)
      * @param  \Hermoso\Model\AutomationActivate $automation_activate (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['activateAutomation'] to see the possible values for this operation
      *
      * @throws \Hermoso\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Hermoso\Model\Automation|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function activateAutomationWithHttpInfo($automation_id, $automation_activate, $x_hermoso_user = null, string $contentType = self::contentTypes['activateAutomation'][0])
+    public function activateAutomationWithHttpInfo($automation_id, $automation_activate, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['activateAutomation'][0])
     {
-        $request = $this->activateAutomationRequest($automation_id, $automation_activate, $x_hermoso_user, $contentType);
+        $request = $this->activateAutomationRequest($automation_id, $automation_activate, $x_hermoso_user, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -346,14 +348,15 @@ class AutomationsApi
      * @param  string $automation_id (required)
      * @param  \Hermoso\Model\AutomationActivate $automation_activate (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['activateAutomation'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function activateAutomationAsync($automation_id, $automation_activate, $x_hermoso_user = null, string $contentType = self::contentTypes['activateAutomation'][0])
+    public function activateAutomationAsync($automation_id, $automation_activate, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['activateAutomation'][0])
     {
-        return $this->activateAutomationAsyncWithHttpInfo($automation_id, $automation_activate, $x_hermoso_user, $contentType)
+        return $this->activateAutomationAsyncWithHttpInfo($automation_id, $automation_activate, $x_hermoso_user, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -369,15 +372,16 @@ class AutomationsApi
      * @param  string $automation_id (required)
      * @param  \Hermoso\Model\AutomationActivate $automation_activate (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['activateAutomation'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function activateAutomationAsyncWithHttpInfo($automation_id, $automation_activate, $x_hermoso_user = null, string $contentType = self::contentTypes['activateAutomation'][0])
+    public function activateAutomationAsyncWithHttpInfo($automation_id, $automation_activate, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['activateAutomation'][0])
     {
         $returnType = '\Hermoso\Model\Automation';
-        $request = $this->activateAutomationRequest($automation_id, $automation_activate, $x_hermoso_user, $contentType);
+        $request = $this->activateAutomationRequest($automation_id, $automation_activate, $x_hermoso_user, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -429,12 +433,13 @@ class AutomationsApi
      * @param  string $automation_id (required)
      * @param  \Hermoso\Model\AutomationActivate $automation_activate (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['activateAutomation'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function activateAutomationRequest($automation_id, $automation_activate, $x_hermoso_user = null, string $contentType = self::contentTypes['activateAutomation'][0])
+    public function activateAutomationRequest($automation_id, $automation_activate, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['activateAutomation'][0])
     {
 
         // verify the required parameter 'automation_id' is set
@@ -453,6 +458,7 @@ class AutomationsApi
 
 
 
+
         $resourcePath = '/v1/automations/{automation_id}/activate';
         $formParams = [];
         $queryParams = [];
@@ -464,6 +470,10 @@ class AutomationsApi
         // header params
         if ($x_hermoso_user !== null) {
             $headerParams['X-Hermoso-User'] = ObjectSerializer::toHeaderValue($x_hermoso_user);
+        }
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
         }
 
         // path params
@@ -909,15 +919,16 @@ class AutomationsApi
      *
      * @param  \Hermoso\Model\BoostAutomationCreate $boost_automation_create boost_automation_create (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createBoostAutomation'] to see the possible values for this operation
      *
      * @throws \Hermoso\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Hermoso\Model\Automation|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error
      */
-    public function createBoostAutomation($boost_automation_create, $x_hermoso_user = null, string $contentType = self::contentTypes['createBoostAutomation'][0])
+    public function createBoostAutomation($boost_automation_create, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['createBoostAutomation'][0])
     {
-        list($response) = $this->createBoostAutomationWithHttpInfo($boost_automation_create, $x_hermoso_user, $contentType);
+        list($response) = $this->createBoostAutomationWithHttpInfo($boost_automation_create, $x_hermoso_user, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -928,15 +939,16 @@ class AutomationsApi
      *
      * @param  \Hermoso\Model\BoostAutomationCreate $boost_automation_create (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createBoostAutomation'] to see the possible values for this operation
      *
      * @throws \Hermoso\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Hermoso\Model\Automation|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createBoostAutomationWithHttpInfo($boost_automation_create, $x_hermoso_user = null, string $contentType = self::contentTypes['createBoostAutomation'][0])
+    public function createBoostAutomationWithHttpInfo($boost_automation_create, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['createBoostAutomation'][0])
     {
-        $request = $this->createBoostAutomationRequest($boost_automation_create, $x_hermoso_user, $contentType);
+        $request = $this->createBoostAutomationRequest($boost_automation_create, $x_hermoso_user, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1071,14 +1083,15 @@ class AutomationsApi
      *
      * @param  \Hermoso\Model\BoostAutomationCreate $boost_automation_create (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createBoostAutomation'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBoostAutomationAsync($boost_automation_create, $x_hermoso_user = null, string $contentType = self::contentTypes['createBoostAutomation'][0])
+    public function createBoostAutomationAsync($boost_automation_create, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['createBoostAutomation'][0])
     {
-        return $this->createBoostAutomationAsyncWithHttpInfo($boost_automation_create, $x_hermoso_user, $contentType)
+        return $this->createBoostAutomationAsyncWithHttpInfo($boost_automation_create, $x_hermoso_user, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1093,15 +1106,16 @@ class AutomationsApi
      *
      * @param  \Hermoso\Model\BoostAutomationCreate $boost_automation_create (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createBoostAutomation'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createBoostAutomationAsyncWithHttpInfo($boost_automation_create, $x_hermoso_user = null, string $contentType = self::contentTypes['createBoostAutomation'][0])
+    public function createBoostAutomationAsyncWithHttpInfo($boost_automation_create, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['createBoostAutomation'][0])
     {
         $returnType = '\Hermoso\Model\Automation';
-        $request = $this->createBoostAutomationRequest($boost_automation_create, $x_hermoso_user, $contentType);
+        $request = $this->createBoostAutomationRequest($boost_automation_create, $x_hermoso_user, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1152,12 +1166,13 @@ class AutomationsApi
      *
      * @param  \Hermoso\Model\BoostAutomationCreate $boost_automation_create (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createBoostAutomation'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createBoostAutomationRequest($boost_automation_create, $x_hermoso_user = null, string $contentType = self::contentTypes['createBoostAutomation'][0])
+    public function createBoostAutomationRequest($boost_automation_create, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['createBoostAutomation'][0])
     {
 
         // verify the required parameter 'boost_automation_create' is set
@@ -1166,6 +1181,7 @@ class AutomationsApi
                 'Missing the required parameter $boost_automation_create when calling createBoostAutomation'
             );
         }
+
 
 
 
@@ -1180,6 +1196,10 @@ class AutomationsApi
         // header params
         if ($x_hermoso_user !== null) {
             $headerParams['X-Hermoso-User'] = ObjectSerializer::toHeaderValue($x_hermoso_user);
+        }
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
         }
 
 
@@ -2663,15 +2683,16 @@ class AutomationsApi
      * @param  string $template_id template_id (required)
      * @param  \Hermoso\Model\AutomationTemplateInstall $automation_template_install automation_template_install (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['installAutomationTemplate'] to see the possible values for this operation
      *
      * @throws \Hermoso\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Hermoso\Model\AutomationInstall|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error
      */
-    public function installAutomationTemplate($template_id, $automation_template_install, $x_hermoso_user = null, string $contentType = self::contentTypes['installAutomationTemplate'][0])
+    public function installAutomationTemplate($template_id, $automation_template_install, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['installAutomationTemplate'][0])
     {
-        list($response) = $this->installAutomationTemplateWithHttpInfo($template_id, $automation_template_install, $x_hermoso_user, $contentType);
+        list($response) = $this->installAutomationTemplateWithHttpInfo($template_id, $automation_template_install, $x_hermoso_user, $idempotency_key, $contentType);
         return $response;
     }
 
@@ -2683,15 +2704,16 @@ class AutomationsApi
      * @param  string $template_id (required)
      * @param  \Hermoso\Model\AutomationTemplateInstall $automation_template_install (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['installAutomationTemplate'] to see the possible values for this operation
      *
      * @throws \Hermoso\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Hermoso\Model\AutomationInstall|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error, HTTP status code, HTTP response headers (array of strings)
      */
-    public function installAutomationTemplateWithHttpInfo($template_id, $automation_template_install, $x_hermoso_user = null, string $contentType = self::contentTypes['installAutomationTemplate'][0])
+    public function installAutomationTemplateWithHttpInfo($template_id, $automation_template_install, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['installAutomationTemplate'][0])
     {
-        $request = $this->installAutomationTemplateRequest($template_id, $automation_template_install, $x_hermoso_user, $contentType);
+        $request = $this->installAutomationTemplateRequest($template_id, $automation_template_install, $x_hermoso_user, $idempotency_key, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2827,14 +2849,15 @@ class AutomationsApi
      * @param  string $template_id (required)
      * @param  \Hermoso\Model\AutomationTemplateInstall $automation_template_install (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['installAutomationTemplate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function installAutomationTemplateAsync($template_id, $automation_template_install, $x_hermoso_user = null, string $contentType = self::contentTypes['installAutomationTemplate'][0])
+    public function installAutomationTemplateAsync($template_id, $automation_template_install, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['installAutomationTemplate'][0])
     {
-        return $this->installAutomationTemplateAsyncWithHttpInfo($template_id, $automation_template_install, $x_hermoso_user, $contentType)
+        return $this->installAutomationTemplateAsyncWithHttpInfo($template_id, $automation_template_install, $x_hermoso_user, $idempotency_key, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2850,15 +2873,16 @@ class AutomationsApi
      * @param  string $template_id (required)
      * @param  \Hermoso\Model\AutomationTemplateInstall $automation_template_install (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['installAutomationTemplate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function installAutomationTemplateAsyncWithHttpInfo($template_id, $automation_template_install, $x_hermoso_user = null, string $contentType = self::contentTypes['installAutomationTemplate'][0])
+    public function installAutomationTemplateAsyncWithHttpInfo($template_id, $automation_template_install, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['installAutomationTemplate'][0])
     {
         $returnType = '\Hermoso\Model\AutomationInstall';
-        $request = $this->installAutomationTemplateRequest($template_id, $automation_template_install, $x_hermoso_user, $contentType);
+        $request = $this->installAutomationTemplateRequest($template_id, $automation_template_install, $x_hermoso_user, $idempotency_key, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2910,12 +2934,13 @@ class AutomationsApi
      * @param  string $template_id (required)
      * @param  \Hermoso\Model\AutomationTemplateInstall $automation_template_install (required)
      * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string|null $idempotency_key Send a unique value to make this call safe to retry. A replay returns the original response with &#x60;Idempotency-Replayed: true&#x60;, for 24 hours — except a call that queued a job, whose replay is that job as it is now (what &#x60;GET /v1/jobs/{id}&#x60; answers), so a finished render replays as done with its file. The same key with a different body is refused with 422 &#x60;idempotency_key_reused&#x60;. A refusal that ran nothing (any 4xx, including a 429) frees the key, so the corrected or later retry runs. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['installAutomationTemplate'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function installAutomationTemplateRequest($template_id, $automation_template_install, $x_hermoso_user = null, string $contentType = self::contentTypes['installAutomationTemplate'][0])
+    public function installAutomationTemplateRequest($template_id, $automation_template_install, $x_hermoso_user = null, $idempotency_key = null, string $contentType = self::contentTypes['installAutomationTemplate'][0])
     {
 
         // verify the required parameter 'template_id' is set
@@ -2934,6 +2959,7 @@ class AutomationsApi
 
 
 
+
         $resourcePath = '/v1/automations/templates/{template_id}/install';
         $formParams = [];
         $queryParams = [];
@@ -2945,6 +2971,10 @@ class AutomationsApi
         // header params
         if ($x_hermoso_user !== null) {
             $headerParams['X-Hermoso-User'] = ObjectSerializer::toHeaderValue($x_hermoso_user);
+        }
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
         }
 
         // path params
