@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, TYPE_CHECKING
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -9,6 +9,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 from ..models.edit_create_lighting import EditCreateLighting
+
+if TYPE_CHECKING:
+    from ..models.edit_create_lights_item import EditCreateLightsItem
 
 
 T = TypeVar("T", bound="EditCreate")
@@ -20,8 +23,21 @@ class EditCreate:
     Attributes:
         video (str): The clip to edit: a public https link to a video file or a social post, or a Hermoso file URL. 3 to
             15 seconds.
-        instruction (str): The ONE change, in plain words: "change only the mug to red", "swap the bottle for our
-            product", "make it nighttime".
+        instruction (str | Unset): The ONE change, in plain words: "change only the mug to red", "swap the bottle for
+            our product", "make it nighttime". Required unless `relight` or `lights` is sent (then it is optional extra
+            direction).
+        start (float | Unset): Seconds: where the ONE moment to change starts. With `end`, only that range is changed
+            and laid back (inside one shot: 2 to 15 s for a relight, 2 to 30 s for an edit); every other frame and the sound
+            stay the original's. Omit both for the whole clip.
+        end (float | Unset): Seconds: where the moment ends.
+        relight (str | Unset): Relight the moment (or clip): a preset (golden-hour, studio-key, moonlight, neon-split,
+            rim-light, campfire, hard-split, golden-rembrandt, overhead-spot, grazing-contours, amber-cobalt, red-cyan,
+            cobalt-night, amber-under-blue-rim, magenta-cyan-edges, white-beauty) or the new light in plain words.
+        lights (list[EditCreateLightsItem] | Unset): Your own light rig instead of a preset: 1 to 4 lights, color
+            "#RRGGBB", azimuth -180..180 (0 = from the camera, negative = frame-left, 180 = from behind), elevation -90..90,
+            brightness and diffuse 0-100.
+        blend (float | Unset): Seconds of crossfade at each seam of a moment, 0 to 1. Default 0.4 for a relight, else a
+            straight cut.
         reference (str | Unset): Optional image (https or a Hermoso file URL) that anchors the material of what changes:
             a fabric, a finish, a colour swatch, the real product. Only its surface is used, never its framing or light.
         keep_audio (bool | Unset): Default true: keep the clip's sound. false = silent.
@@ -39,7 +55,12 @@ class EditCreate:
     """
 
     video: str
-    instruction: str
+    instruction: str | Unset = UNSET
+    start: float | Unset = UNSET
+    end: float | Unset = UNSET
+    relight: str | Unset = UNSET
+    lights: list[EditCreateLightsItem] | Unset = UNSET
+    blend: float | Unset = UNSET
     reference: str | Unset = UNSET
     keep_audio: bool | Unset = UNSET
     lighting: EditCreateLighting | Unset = UNSET
@@ -54,6 +75,21 @@ class EditCreate:
         video = self.video
 
         instruction = self.instruction
+
+        start = self.start
+
+        end = self.end
+
+        relight = self.relight
+
+        lights: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.lights, Unset):
+            lights = []
+            for lights_item_data in self.lights:
+                lights_item = lights_item_data.to_dict()
+                lights.append(lights_item)
+
+        blend = self.blend
 
         reference = self.reference
 
@@ -78,9 +114,20 @@ class EditCreate:
         field_dict.update(
             {
                 "video": video,
-                "instruction": instruction,
             }
         )
+        if instruction is not UNSET:
+            field_dict["instruction"] = instruction
+        if start is not UNSET:
+            field_dict["start"] = start
+        if end is not UNSET:
+            field_dict["end"] = end
+        if relight is not UNSET:
+            field_dict["relight"] = relight
+        if lights is not UNSET:
+            field_dict["lights"] = lights
+        if blend is not UNSET:
+            field_dict["blend"] = blend
         if reference is not UNSET:
             field_dict["reference"] = reference
         if keep_audio is not UNSET:
@@ -102,10 +149,29 @@ class EditCreate:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.edit_create_lights_item import EditCreateLightsItem  # noqa: PLC0415
+
         d = dict(src_dict)
         video = d.pop("video")
 
-        instruction = d.pop("instruction")
+        instruction = d.pop("instruction", UNSET)
+
+        start = d.pop("start", UNSET)
+
+        end = d.pop("end", UNSET)
+
+        relight = d.pop("relight", UNSET)
+
+        _lights = d.pop("lights", UNSET)
+        lights: list[EditCreateLightsItem] | Unset = UNSET
+        if _lights is not UNSET:
+            lights = []
+            for lights_item_data in _lights:
+                lights_item = EditCreateLightsItem.from_dict(lights_item_data)
+
+                lights.append(lights_item)
+
+        blend = d.pop("blend", UNSET)
 
         reference = d.pop("reference", UNSET)
 
@@ -131,6 +197,11 @@ class EditCreate:
         edit_create = cls(
             video=video,
             instruction=instruction,
+            start=start,
+            end=end,
+            relight=relight,
+            lights=lights,
+            blend=blend,
             reference=reference,
             keep_audio=keep_audio,
             lighting=lighting,

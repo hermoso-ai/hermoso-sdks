@@ -166,6 +166,8 @@ pub mod edit;
 pub use self::edit::Edit;
 pub mod edit_create;
 pub use self::edit_create::EditCreate;
+pub mod edit_create_lights_inner;
+pub use self::edit_create_lights_inner::EditCreateLightsInner;
 pub mod edit_preview;
 pub use self::edit_preview::EditPreview;
 pub mod edit_quote;

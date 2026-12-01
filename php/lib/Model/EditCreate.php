@@ -60,6 +60,11 @@ class EditCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'video' => 'string',
         'instruction' => 'string',
+        'start' => 'float',
+        'end' => 'float',
+        'relight' => 'string',
+        'lights' => '\Hermoso\Model\EditCreateLightsInner[]',
+        'blend' => 'float',
         'reference' => 'string',
         'keep_audio' => 'bool',
         'lighting' => 'string',
@@ -80,6 +85,11 @@ class EditCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'video' => null,
         'instruction' => null,
+        'start' => null,
+        'end' => null,
+        'relight' => null,
+        'lights' => null,
+        'blend' => null,
         'reference' => null,
         'keep_audio' => null,
         'lighting' => null,
@@ -98,6 +108,11 @@ class EditCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'video' => false,
         'instruction' => false,
+        'start' => false,
+        'end' => false,
+        'relight' => false,
+        'lights' => false,
+        'blend' => false,
         'reference' => false,
         'keep_audio' => false,
         'lighting' => false,
@@ -196,6 +211,11 @@ class EditCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'video' => 'video',
         'instruction' => 'instruction',
+        'start' => 'start',
+        'end' => 'end',
+        'relight' => 'relight',
+        'lights' => 'lights',
+        'blend' => 'blend',
         'reference' => 'reference',
         'keep_audio' => 'keep_audio',
         'lighting' => 'lighting',
@@ -214,6 +234,11 @@ class EditCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'video' => 'setVideo',
         'instruction' => 'setInstruction',
+        'start' => 'setStart',
+        'end' => 'setEnd',
+        'relight' => 'setRelight',
+        'lights' => 'setLights',
+        'blend' => 'setBlend',
         'reference' => 'setReference',
         'keep_audio' => 'setKeepAudio',
         'lighting' => 'setLighting',
@@ -232,6 +257,11 @@ class EditCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'video' => 'getVideo',
         'instruction' => 'getInstruction',
+        'start' => 'getStart',
+        'end' => 'getEnd',
+        'relight' => 'getRelight',
+        'lights' => 'getLights',
+        'blend' => 'getBlend',
         'reference' => 'getReference',
         'keep_audio' => 'getKeepAudio',
         'lighting' => 'getLighting',
@@ -320,6 +350,11 @@ class EditCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('video', $data ?? [], null);
         $this->setIfExists('instruction', $data ?? [], null);
+        $this->setIfExists('start', $data ?? [], null);
+        $this->setIfExists('end', $data ?? [], null);
+        $this->setIfExists('relight', $data ?? [], null);
+        $this->setIfExists('lights', $data ?? [], null);
+        $this->setIfExists('blend', $data ?? [], null);
         $this->setIfExists('reference', $data ?? [], null);
         $this->setIfExists('keep_audio', $data ?? [], null);
         $this->setIfExists('lighting', $data ?? [], null);
@@ -360,9 +395,10 @@ class EditCreate implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['video'] === null) {
             $invalidProperties[] = "'video' can't be null";
         }
-        if ($this->container['instruction'] === null) {
-            $invalidProperties[] = "'instruction' can't be null";
+        if (!is_null($this->container['lights']) && (count($this->container['lights']) > 4)) {
+            $invalidProperties[] = "invalid value for 'lights', number of items must be less than or equal to 4.";
         }
+
         $allowedValues = $this->getLightingAllowableValues();
         if (!is_null($this->container['lighting']) && !in_array($this->container['lighting'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -417,7 +453,7 @@ class EditCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets instruction
      *
-     * @return string
+     * @return string|null
      */
     public function getInstruction()
     {
@@ -427,7 +463,7 @@ class EditCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets instruction
      *
-     * @param string $instruction The ONE change, in plain words: \"change only the mug to red\", \"swap the bottle for our product\", \"make it nighttime\".
+     * @param string|null $instruction The ONE change, in plain words: \"change only the mug to red\", \"swap the bottle for our product\", \"make it nighttime\". Required unless `relight` or `lights` is sent (then it is optional extra direction).
      *
      * @return self
      */
@@ -437,6 +473,144 @@ class EditCreate implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable instruction cannot be null');
         }
         $this->container['instruction'] = $instruction;
+
+        return $this;
+    }
+
+    /**
+     * Gets start
+     *
+     * @return float|null
+     */
+    public function getStart()
+    {
+        return $this->container['start'];
+    }
+
+    /**
+     * Sets start
+     *
+     * @param float|null $start Seconds: where the ONE moment to change starts. With `end`, only that range is changed and laid back (inside one shot: 2 to 15 s for a relight, 2 to 30 s for an edit); every other frame and the sound stay the original's. Omit both for the whole clip.
+     *
+     * @return self
+     */
+    public function setStart($start)
+    {
+        if (is_null($start)) {
+            throw new \InvalidArgumentException('non-nullable start cannot be null');
+        }
+        $this->container['start'] = $start;
+
+        return $this;
+    }
+
+    /**
+     * Gets end
+     *
+     * @return float|null
+     */
+    public function getEnd()
+    {
+        return $this->container['end'];
+    }
+
+    /**
+     * Sets end
+     *
+     * @param float|null $end Seconds: where the moment ends.
+     *
+     * @return self
+     */
+    public function setEnd($end)
+    {
+        if (is_null($end)) {
+            throw new \InvalidArgumentException('non-nullable end cannot be null');
+        }
+        $this->container['end'] = $end;
+
+        return $this;
+    }
+
+    /**
+     * Gets relight
+     *
+     * @return string|null
+     */
+    public function getRelight()
+    {
+        return $this->container['relight'];
+    }
+
+    /**
+     * Sets relight
+     *
+     * @param string|null $relight Relight the moment (or clip): a preset (golden-hour, studio-key, moonlight, neon-split, rim-light, campfire, hard-split, golden-rembrandt, overhead-spot, grazing-contours, amber-cobalt, red-cyan, cobalt-night, amber-under-blue-rim, magenta-cyan-edges, white-beauty) or the new light in plain words.
+     *
+     * @return self
+     */
+    public function setRelight($relight)
+    {
+        if (is_null($relight)) {
+            throw new \InvalidArgumentException('non-nullable relight cannot be null');
+        }
+        $this->container['relight'] = $relight;
+
+        return $this;
+    }
+
+    /**
+     * Gets lights
+     *
+     * @return \Hermoso\Model\EditCreateLightsInner[]|null
+     */
+    public function getLights()
+    {
+        return $this->container['lights'];
+    }
+
+    /**
+     * Sets lights
+     *
+     * @param \Hermoso\Model\EditCreateLightsInner[]|null $lights Your own light rig instead of a preset: 1 to 4 lights, color \"#RRGGBB\", azimuth -180..180 (0 = from the camera, negative = frame-left, 180 = from behind), elevation -90..90, brightness and diffuse 0-100.
+     *
+     * @return self
+     */
+    public function setLights($lights)
+    {
+        if (is_null($lights)) {
+            throw new \InvalidArgumentException('non-nullable lights cannot be null');
+        }
+        if ((count($lights) > 4)) {
+            throw new \InvalidArgumentException('invalid value for $lights when calling EditCreate., number of items must be less than or equal to 4.');
+        }
+        $this->container['lights'] = $lights;
+
+        return $this;
+    }
+
+    /**
+     * Gets blend
+     *
+     * @return float|null
+     */
+    public function getBlend()
+    {
+        return $this->container['blend'];
+    }
+
+    /**
+     * Sets blend
+     *
+     * @param float|null $blend Seconds of crossfade at each seam of a moment, 0 to 1. Default 0.4 for a relight, else a straight cut.
+     *
+     * @return self
+     */
+    public function setBlend($blend)
+    {
+        if (is_null($blend)) {
+            throw new \InvalidArgumentException('non-nullable blend cannot be null');
+        }
+        $this->container['blend'] = $blend;
 
         return $this;
     }

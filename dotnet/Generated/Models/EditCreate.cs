@@ -14,6 +14,8 @@ namespace Hermoso.Sdk.Generated.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Seconds of crossfade at each seam of a moment, 0 to 1. Default 0.4 for a relight, else a straight cut.</summary>
+        public double? Blend { get; set; }
         /// <summary>Optional https URL to POST the finished job to (the same as the `X-Hermoso-Callback-Url` header).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -24,7 +26,9 @@ namespace Hermoso.Sdk.Generated.Models
 #endif
         /// <summary>true = return the exact price, and run nothing.</summary>
         public bool? DryRun { get; set; }
-        /// <summary>The ONE change, in plain words: &quot;change only the mug to red&quot;, &quot;swap the bottle for our product&quot;, &quot;make it nighttime&quot;.</summary>
+        /// <summary>Seconds: where the moment ends.</summary>
+        public double? End { get; set; }
+        /// <summary>The ONE change, in plain words: &quot;change only the mug to red&quot;, &quot;swap the bottle for our product&quot;, &quot;make it nighttime&quot;. Required unless `relight` or `lights` is sent (then it is optional extra direction).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Instruction { get; set; }
@@ -36,6 +40,14 @@ namespace Hermoso.Sdk.Generated.Models
         public bool? KeepAudio { get; set; }
         /// <summary>Default auto: keep the light unless the change needs new light (night, a lamp). preserve or relight forces it.</summary>
         public global::Hermoso.Sdk.Generated.Models.EditCreate_lighting? Lighting { get; set; }
+        /// <summary>Your own light rig instead of a preset: 1 to 4 lights, color &quot;#RRGGBB&quot;, azimuth -180..180 (0 = from the camera, negative = frame-left, 180 = from behind), elevation -90..90, brightness and diffuse 0-100.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Hermoso.Sdk.Generated.Models.EditCreate_lights>? Lights { get; set; }
+#nullable restore
+#else
+        public List<global::Hermoso.Sdk.Generated.Models.EditCreate_lights> Lights { get; set; }
+#endif
         /// <summary>Which second to preview (default the first frame). Send the same value with `preview_still`.</summary>
         public double? PreviewAt { get; set; }
         /// <summary>true = edit ONE still of the clip first and return it with the clip&apos;s price. Nothing else runs.</summary>
@@ -56,6 +68,16 @@ namespace Hermoso.Sdk.Generated.Models
 #else
         public string Reference { get; set; }
 #endif
+        /// <summary>Relight the moment (or clip): a preset (golden-hour, studio-key, moonlight, neon-split, rim-light, campfire, hard-split, golden-rembrandt, overhead-spot, grazing-contours, amber-cobalt, red-cyan, cobalt-night, amber-under-blue-rim, magenta-cyan-edges, white-beauty) or the new light in plain words.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Relight { get; set; }
+#nullable restore
+#else
+        public string Relight { get; set; }
+#endif
+        /// <summary>Seconds: where the ONE moment to change starts. With `end`, only that range is changed and laid back (inside one shot: 2 to 15 s for a relight, 2 to 30 s for an edit); every other frame and the sound stay the original&apos;s. Omit both for the whole clip.</summary>
+        public double? Start { get; set; }
         /// <summary>The clip to edit: a public https link to a video file or a social post, or a Hermoso file URL. 3 to 15 seconds.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,15 +111,20 @@ namespace Hermoso.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "blend", n => { Blend = n.GetDoubleValue(); } },
                 { "callback_url", n => { CallbackUrl = n.GetStringValue(); } },
                 { "dry_run", n => { DryRun = n.GetBoolValue(); } },
+                { "end", n => { End = n.GetDoubleValue(); } },
                 { "instruction", n => { Instruction = n.GetStringValue(); } },
                 { "keep_audio", n => { KeepAudio = n.GetBoolValue(); } },
                 { "lighting", n => { Lighting = n.GetEnumValue<global::Hermoso.Sdk.Generated.Models.EditCreate_lighting>(); } },
+                { "lights", n => { Lights = n.GetCollectionOfObjectValues<global::Hermoso.Sdk.Generated.Models.EditCreate_lights>(global::Hermoso.Sdk.Generated.Models.EditCreate_lights.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "preview_at", n => { PreviewAt = n.GetDoubleValue(); } },
                 { "preview_first_frame", n => { PreviewFirstFrame = n.GetBoolValue(); } },
                 { "preview_still", n => { PreviewStill = n.GetStringValue(); } },
                 { "reference", n => { Reference = n.GetStringValue(); } },
+                { "relight", n => { Relight = n.GetStringValue(); } },
+                { "start", n => { Start = n.GetDoubleValue(); } },
                 { "video", n => { Video = n.GetStringValue(); } },
             };
         }
@@ -108,15 +135,20 @@ namespace Hermoso.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("blend", Blend);
             writer.WriteStringValue("callback_url", CallbackUrl);
             writer.WriteBoolValue("dry_run", DryRun);
+            writer.WriteDoubleValue("end", End);
             writer.WriteStringValue("instruction", Instruction);
             writer.WriteBoolValue("keep_audio", KeepAudio);
             writer.WriteEnumValue<global::Hermoso.Sdk.Generated.Models.EditCreate_lighting>("lighting", Lighting);
+            writer.WriteCollectionOfObjectValues<global::Hermoso.Sdk.Generated.Models.EditCreate_lights>("lights", Lights);
             writer.WriteDoubleValue("preview_at", PreviewAt);
             writer.WriteBoolValue("preview_first_frame", PreviewFirstFrame);
             writer.WriteStringValue("preview_still", PreviewStill);
             writer.WriteStringValue("reference", Reference);
+            writer.WriteStringValue("relight", Relight);
+            writer.WriteDoubleValue("start", Start);
             writer.WriteStringValue("video", Video);
             writer.WriteAdditionalData(AdditionalData);
         }

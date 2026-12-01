@@ -217,6 +217,7 @@ from .deleted_object import DeletedObject
 from .edit import Edit
 from .edit_create import EditCreate
 from .edit_create_lighting import EditCreateLighting
+from .edit_create_lights_item import EditCreateLightsItem
 from .edit_mode import EditMode
 from .edit_object import EditObject
 from .edit_preview_type_0 import EditPreviewType0
@@ -646,6 +647,7 @@ __all__ = (
     "Edit",
     "EditCreate",
     "EditCreateLighting",
+    "EditCreateLightsItem",
     "EditMode",
     "EditObject",
     "EditPreviewType0",

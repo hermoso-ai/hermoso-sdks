@@ -16,9 +16,24 @@ pub struct EditCreate {
     /// The clip to edit: a public https link to a video file or a social post, or a Hermoso file URL. 3 to 15 seconds.
     #[serde(rename = "video")]
     pub video: String,
-    /// The ONE change, in plain words: \"change only the mug to red\", \"swap the bottle for our product\", \"make it nighttime\".
-    #[serde(rename = "instruction")]
-    pub instruction: String,
+    /// The ONE change, in plain words: \"change only the mug to red\", \"swap the bottle for our product\", \"make it nighttime\". Required unless `relight` or `lights` is sent (then it is optional extra direction).
+    #[serde(rename = "instruction", skip_serializing_if = "Option::is_none")]
+    pub instruction: Option<String>,
+    /// Seconds: where the ONE moment to change starts. With `end`, only that range is changed and laid back (inside one shot: 2 to 15 s for a relight, 2 to 30 s for an edit); every other frame and the sound stay the original's. Omit both for the whole clip.
+    #[serde(rename = "start", skip_serializing_if = "Option::is_none")]
+    pub start: Option<f64>,
+    /// Seconds: where the moment ends.
+    #[serde(rename = "end", skip_serializing_if = "Option::is_none")]
+    pub end: Option<f64>,
+    /// Relight the moment (or clip): a preset (golden-hour, studio-key, moonlight, neon-split, rim-light, campfire, hard-split, golden-rembrandt, overhead-spot, grazing-contours, amber-cobalt, red-cyan, cobalt-night, amber-under-blue-rim, magenta-cyan-edges, white-beauty) or the new light in plain words.
+    #[serde(rename = "relight", skip_serializing_if = "Option::is_none")]
+    pub relight: Option<String>,
+    /// Your own light rig instead of a preset: 1 to 4 lights, color \"#RRGGBB\", azimuth -180..180 (0 = from the camera, negative = frame-left, 180 = from behind), elevation -90..90, brightness and diffuse 0-100.
+    #[serde(rename = "lights", skip_serializing_if = "Option::is_none")]
+    pub lights: Option<Vec<models::EditCreateLightsInner>>,
+    /// Seconds of crossfade at each seam of a moment, 0 to 1. Default 0.4 for a relight, else a straight cut.
+    #[serde(rename = "blend", skip_serializing_if = "Option::is_none")]
+    pub blend: Option<f64>,
     /// Optional image (https or a Hermoso file URL) that anchors the material of what changes: a fabric, a finish, a colour swatch, the real product. Only its surface is used, never its framing or light.
     #[serde(rename = "reference", skip_serializing_if = "Option::is_none")]
     pub reference: Option<String>,
@@ -46,10 +61,15 @@ pub struct EditCreate {
 }
 
 impl EditCreate {
-    pub fn new(video: String, instruction: String) -> EditCreate {
+    pub fn new(video: String) -> EditCreate {
         EditCreate {
             video,
-            instruction,
+            instruction: None,
+            start: None,
+            end: None,
+            relight: None,
+            lights: None,
+            blend: None,
             reference: None,
             keep_audio: None,
             lighting: None,

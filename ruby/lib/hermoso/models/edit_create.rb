@@ -18,8 +18,23 @@ module Hermoso
     # The clip to edit: a public https link to a video file or a social post, or a Hermoso file URL. 3 to 15 seconds.
     attr_accessor :video
 
-    # The ONE change, in plain words: \"change only the mug to red\", \"swap the bottle for our product\", \"make it nighttime\".
+    # The ONE change, in plain words: \"change only the mug to red\", \"swap the bottle for our product\", \"make it nighttime\". Required unless `relight` or `lights` is sent (then it is optional extra direction).
     attr_accessor :instruction
+
+    # Seconds: where the ONE moment to change starts. With `end`, only that range is changed and laid back (inside one shot: 2 to 15 s for a relight, 2 to 30 s for an edit); every other frame and the sound stay the original's. Omit both for the whole clip.
+    attr_accessor :start
+
+    # Seconds: where the moment ends.
+    attr_accessor :_end
+
+    # Relight the moment (or clip): a preset (golden-hour, studio-key, moonlight, neon-split, rim-light, campfire, hard-split, golden-rembrandt, overhead-spot, grazing-contours, amber-cobalt, red-cyan, cobalt-night, amber-under-blue-rim, magenta-cyan-edges, white-beauty) or the new light in plain words.
+    attr_accessor :relight
+
+    # Your own light rig instead of a preset: 1 to 4 lights, color \"#RRGGBB\", azimuth -180..180 (0 = from the camera, negative = frame-left, 180 = from behind), elevation -90..90, brightness and diffuse 0-100.
+    attr_accessor :lights
+
+    # Seconds of crossfade at each seam of a moment, 0 to 1. Default 0.4 for a relight, else a straight cut.
+    attr_accessor :blend
 
     # Optional image (https or a Hermoso file URL) that anchors the material of what changes: a fabric, a finish, a colour swatch, the real product. Only its surface is used, never its framing or light.
     attr_accessor :reference
@@ -72,6 +87,11 @@ module Hermoso
       {
         :'video' => :'video',
         :'instruction' => :'instruction',
+        :'start' => :'start',
+        :'_end' => :'end',
+        :'relight' => :'relight',
+        :'lights' => :'lights',
+        :'blend' => :'blend',
         :'reference' => :'reference',
         :'keep_audio' => :'keep_audio',
         :'lighting' => :'lighting',
@@ -98,6 +118,11 @@ module Hermoso
       {
         :'video' => :'String',
         :'instruction' => :'String',
+        :'start' => :'Float',
+        :'_end' => :'Float',
+        :'relight' => :'String',
+        :'lights' => :'Array<EditCreateLightsInner>',
+        :'blend' => :'Float',
         :'reference' => :'String',
         :'keep_audio' => :'Boolean',
         :'lighting' => :'String',
@@ -149,8 +174,28 @@ module Hermoso
 
       if attributes.key?(:'instruction')
         self.instruction = attributes[:'instruction']
-      else
-        self.instruction = nil
+      end
+
+      if attributes.key?(:'start')
+        self.start = attributes[:'start']
+      end
+
+      if attributes.key?(:'_end')
+        self._end = attributes[:'_end']
+      end
+
+      if attributes.key?(:'relight')
+        self.relight = attributes[:'relight']
+      end
+
+      if attributes.key?(:'lights')
+        if (value = attributes[:'lights']).is_a?(Array)
+          self.lights = value
+        end
+      end
+
+      if attributes.key?(:'blend')
+        self.blend = attributes[:'blend']
       end
 
       if attributes.key?(:'reference')
@@ -195,8 +240,8 @@ module Hermoso
         invalid_properties.push('invalid value for "video", video cannot be nil.')
       end
 
-      if @instruction.nil?
-        invalid_properties.push('invalid value for "instruction", instruction cannot be nil.')
+      if !@lights.nil? && @lights.length > 4
+        invalid_properties.push('invalid value for "lights", number of items must be less than or equal to 4.')
       end
 
       invalid_properties
@@ -207,7 +252,7 @@ module Hermoso
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @video.nil?
-      return false if @instruction.nil?
+      return false if !@lights.nil? && @lights.length > 4
       lighting_validator = EnumAttributeValidator.new('String', ["auto", "preserve", "relight", "unknown_default_open_api"])
       return false unless lighting_validator.valid?(@lighting)
       true
@@ -224,13 +269,17 @@ module Hermoso
     end
 
     # Custom attribute writer method with validation
-    # @param [Object] instruction Value to be assigned
-    def instruction=(instruction)
-      if instruction.nil?
-        fail ArgumentError, 'instruction cannot be nil'
+    # @param [Object] lights Value to be assigned
+    def lights=(lights)
+      if lights.nil?
+        fail ArgumentError, 'lights cannot be nil'
       end
 
-      @instruction = instruction
+      if lights.length > 4
+        fail ArgumentError, 'invalid value for "lights", number of items must be less than or equal to 4.'
+      end
+
+      @lights = lights
     end
 
     # Custom attribute writer method checking allowed values (enum).
@@ -248,6 +297,11 @@ module Hermoso
       self.class == o.class &&
           video == o.video &&
           instruction == o.instruction &&
+          start == o.start &&
+          _end == o._end &&
+          relight == o.relight &&
+          lights == o.lights &&
+          blend == o.blend &&
           reference == o.reference &&
           keep_audio == o.keep_audio &&
           lighting == o.lighting &&
@@ -267,7 +321,7 @@ module Hermoso
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [video, instruction, reference, keep_audio, lighting, preview_first_frame, preview_still, preview_at, dry_run, callback_url].hash
+      [video, instruction, start, _end, relight, lights, blend, reference, keep_audio, lighting, preview_first_frame, preview_still, preview_at, dry_run, callback_url].hash
     end
 
     # Builds the object from hash

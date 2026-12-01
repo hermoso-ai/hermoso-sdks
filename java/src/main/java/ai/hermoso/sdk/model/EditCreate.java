@@ -19,13 +19,16 @@ import java.util.StringJoiner;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
+import ai.hermoso.sdk.model.EditCreateLightsInner;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -36,6 +39,11 @@ import ai.hermoso.sdk.ApiClient;
 @JsonPropertyOrder({
   EditCreate.JSON_PROPERTY_VIDEO,
   EditCreate.JSON_PROPERTY_INSTRUCTION,
+  EditCreate.JSON_PROPERTY_START,
+  EditCreate.JSON_PROPERTY_END,
+  EditCreate.JSON_PROPERTY_RELIGHT,
+  EditCreate.JSON_PROPERTY_LIGHTS,
+  EditCreate.JSON_PROPERTY_BLEND,
   EditCreate.JSON_PROPERTY_REFERENCE,
   EditCreate.JSON_PROPERTY_KEEP_AUDIO,
   EditCreate.JSON_PROPERTY_LIGHTING,
@@ -52,8 +60,28 @@ public class EditCreate {
   private String video;
 
   public static final String JSON_PROPERTY_INSTRUCTION = "instruction";
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String instruction;
+
+  public static final String JSON_PROPERTY_START = "start";
+  @javax.annotation.Nullable
+  private BigDecimal start;
+
+  public static final String JSON_PROPERTY_END = "end";
+  @javax.annotation.Nullable
+  private BigDecimal end;
+
+  public static final String JSON_PROPERTY_RELIGHT = "relight";
+  @javax.annotation.Nullable
+  private String relight;
+
+  public static final String JSON_PROPERTY_LIGHTS = "lights";
+  @javax.annotation.Nullable
+  private List<EditCreateLightsInner> lights = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_BLEND = "blend";
+  @javax.annotation.Nullable
+  private BigDecimal blend;
 
   public static final String JSON_PROPERTY_REFERENCE = "reference";
   @javax.annotation.Nullable
@@ -153,27 +181,155 @@ public class EditCreate {
   }
 
 
-  public EditCreate instruction(@javax.annotation.Nonnull String instruction) {
+  public EditCreate instruction(@javax.annotation.Nullable String instruction) {
     this.instruction = instruction;
     return this;
   }
 
   /**
-   * The ONE change, in plain words: \&quot;change only the mug to red\&quot;, \&quot;swap the bottle for our product\&quot;, \&quot;make it nighttime\&quot;.
+   * The ONE change, in plain words: \&quot;change only the mug to red\&quot;, \&quot;swap the bottle for our product\&quot;, \&quot;make it nighttime\&quot;. Required unless &#x60;relight&#x60; or &#x60;lights&#x60; is sent (then it is optional extra direction).
    * @return instruction
    */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_INSTRUCTION, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_INSTRUCTION, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public String getInstruction() {
     return instruction;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_INSTRUCTION, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setInstruction(@javax.annotation.Nonnull String instruction) {
+  @JsonProperty(value = JSON_PROPERTY_INSTRUCTION, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setInstruction(@javax.annotation.Nullable String instruction) {
     this.instruction = instruction;
+  }
+
+
+  public EditCreate start(@javax.annotation.Nullable BigDecimal start) {
+    this.start = start;
+    return this;
+  }
+
+  /**
+   * Seconds: where the ONE moment to change starts. With &#x60;end&#x60;, only that range is changed and laid back (inside one shot: 2 to 15 s for a relight, 2 to 30 s for an edit); every other frame and the sound stay the original&#39;s. Omit both for the whole clip.
+   * @return start
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_START, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public BigDecimal getStart() {
+    return start;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_START, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setStart(@javax.annotation.Nullable BigDecimal start) {
+    this.start = start;
+  }
+
+
+  public EditCreate end(@javax.annotation.Nullable BigDecimal end) {
+    this.end = end;
+    return this;
+  }
+
+  /**
+   * Seconds: where the moment ends.
+   * @return end
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_END, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public BigDecimal getEnd() {
+    return end;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_END, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setEnd(@javax.annotation.Nullable BigDecimal end) {
+    this.end = end;
+  }
+
+
+  public EditCreate relight(@javax.annotation.Nullable String relight) {
+    this.relight = relight;
+    return this;
+  }
+
+  /**
+   * Relight the moment (or clip): a preset (golden-hour, studio-key, moonlight, neon-split, rim-light, campfire, hard-split, golden-rembrandt, overhead-spot, grazing-contours, amber-cobalt, red-cyan, cobalt-night, amber-under-blue-rim, magenta-cyan-edges, white-beauty) or the new light in plain words.
+   * @return relight
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_RELIGHT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getRelight() {
+    return relight;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_RELIGHT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setRelight(@javax.annotation.Nullable String relight) {
+    this.relight = relight;
+  }
+
+
+  public EditCreate lights(@javax.annotation.Nullable List<EditCreateLightsInner> lights) {
+    this.lights = lights;
+    return this;
+  }
+
+  public EditCreate addLightsItem(EditCreateLightsInner lightsItem) {
+    if (this.lights == null) {
+      this.lights = new ArrayList<>();
+    }
+    this.lights.add(lightsItem);
+    return this;
+  }
+
+  /**
+   * Your own light rig instead of a preset: 1 to 4 lights, color \&quot;#RRGGBB\&quot;, azimuth -180..180 (0 &#x3D; from the camera, negative &#x3D; frame-left, 180 &#x3D; from behind), elevation -90..90, brightness and diffuse 0-100.
+   * @return lights
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_LIGHTS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<EditCreateLightsInner> getLights() {
+    return lights;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_LIGHTS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setLights(@javax.annotation.Nullable List<EditCreateLightsInner> lights) {
+    this.lights = lights;
+  }
+
+
+  public EditCreate blend(@javax.annotation.Nullable BigDecimal blend) {
+    this.blend = blend;
+    return this;
+  }
+
+  /**
+   * Seconds of crossfade at each seam of a moment, 0 to 1. Default 0.4 for a relight, else a straight cut.
+   * @return blend
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_BLEND, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public BigDecimal getBlend() {
+    return blend;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_BLEND, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setBlend(@javax.annotation.Nullable BigDecimal blend) {
+    this.blend = blend;
   }
 
 
@@ -383,6 +539,11 @@ public class EditCreate {
     EditCreate editCreate = (EditCreate) o;
     return Objects.equals(this.video, editCreate.video) &&
         Objects.equals(this.instruction, editCreate.instruction) &&
+        Objects.equals(this.start, editCreate.start) &&
+        Objects.equals(this.end, editCreate.end) &&
+        Objects.equals(this.relight, editCreate.relight) &&
+        Objects.equals(this.lights, editCreate.lights) &&
+        Objects.equals(this.blend, editCreate.blend) &&
         Objects.equals(this.reference, editCreate.reference) &&
         Objects.equals(this.keepAudio, editCreate.keepAudio) &&
         Objects.equals(this.lighting, editCreate.lighting) &&
@@ -395,7 +556,7 @@ public class EditCreate {
 
   @Override
   public int hashCode() {
-    return Objects.hash(video, instruction, reference, keepAudio, lighting, previewFirstFrame, previewStill, previewAt, dryRun, callbackUrl);
+    return Objects.hash(video, instruction, start, end, relight, lights, blend, reference, keepAudio, lighting, previewFirstFrame, previewStill, previewAt, dryRun, callbackUrl);
   }
 
   @Override
@@ -404,6 +565,11 @@ public class EditCreate {
     sb.append("class EditCreate {\n");
     sb.append("    video: ").append(toIndentedString(video)).append("\n");
     sb.append("    instruction: ").append(toIndentedString(instruction)).append("\n");
+    sb.append("    start: ").append(toIndentedString(start)).append("\n");
+    sb.append("    end: ").append(toIndentedString(end)).append("\n");
+    sb.append("    relight: ").append(toIndentedString(relight)).append("\n");
+    sb.append("    lights: ").append(toIndentedString(lights)).append("\n");
+    sb.append("    blend: ").append(toIndentedString(blend)).append("\n");
     sb.append("    reference: ").append(toIndentedString(reference)).append("\n");
     sb.append("    keepAudio: ").append(toIndentedString(keepAudio)).append("\n");
     sb.append("    lighting: ").append(toIndentedString(lighting)).append("\n");
@@ -464,6 +630,36 @@ public class EditCreate {
     // add `instruction` to the URL query string
     if (getInstruction() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sinstruction%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getInstruction()))));
+    }
+
+    // add `start` to the URL query string
+    if (getStart() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sstart%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getStart()))));
+    }
+
+    // add `end` to the URL query string
+    if (getEnd() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%send%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getEnd()))));
+    }
+
+    // add `relight` to the URL query string
+    if (getRelight() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%srelight%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getRelight()))));
+    }
+
+    // add `lights` to the URL query string
+    if (getLights() != null) {
+      for (int i = 0; i < getLights().size(); i++) {
+        if (getLights().get(i) != null) {
+          joiner.add(getLights().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%slights%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
+    }
+
+    // add `blend` to the URL query string
+    if (getBlend() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sblend%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getBlend()))));
     }
 
     // add `reference` to the URL query string

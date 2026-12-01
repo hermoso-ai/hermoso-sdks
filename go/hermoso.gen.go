@@ -3134,20 +3134,35 @@ type EditObject string
 
 // EditCreate defines model for EditCreate.
 type EditCreate struct {
+	// Blend Seconds of crossfade at each seam of a moment, 0 to 1. Default 0.4 for a relight, else a straight cut.
+	Blend *float32 `json:"blend,omitempty"`
+
 	// CallbackUrl Optional https URL to POST the finished job to (the same as the `X-Hermoso-Callback-Url` header).
 	CallbackUrl *string `json:"callback_url,omitempty"`
 
 	// DryRun true = return the exact price, and run nothing.
 	DryRun *bool `json:"dry_run,omitempty"`
 
-	// Instruction The ONE change, in plain words: "change only the mug to red", "swap the bottle for our product", "make it nighttime".
-	Instruction string `json:"instruction"`
+	// End Seconds: where the moment ends.
+	End *float32 `json:"end,omitempty"`
+
+	// Instruction The ONE change, in plain words: "change only the mug to red", "swap the bottle for our product", "make it nighttime". Required unless `relight` or `lights` is sent (then it is optional extra direction).
+	Instruction *string `json:"instruction,omitempty"`
 
 	// KeepAudio Default true: keep the clip's sound. false = silent.
 	KeepAudio *bool `json:"keep_audio,omitempty"`
 
 	// Lighting Default auto: keep the light unless the change needs new light (night, a lamp). preserve or relight forces it.
 	Lighting *EditCreateLighting `json:"lighting,omitempty"`
+
+	// Lights Your own light rig instead of a preset: 1 to 4 lights, color "#RRGGBB", azimuth -180..180 (0 = from the camera, negative = frame-left, 180 = from behind), elevation -90..90, brightness and diffuse 0-100.
+	Lights *[]struct {
+		Azimuth    *float32 `json:"azimuth,omitempty"`
+		Brightness *float32 `json:"brightness,omitempty"`
+		Color      *string  `json:"color,omitempty"`
+		Diffuse    *float32 `json:"diffuse,omitempty"`
+		Elevation  *float32 `json:"elevation,omitempty"`
+	} `json:"lights,omitempty"`
 
 	// PreviewAt Which second to preview (default the first frame). Send the same value with `preview_still`.
 	PreviewAt *float32 `json:"preview_at,omitempty"`
@@ -3160,6 +3175,12 @@ type EditCreate struct {
 
 	// Reference Optional image (https or a Hermoso file URL) that anchors the material of what changes: a fabric, a finish, a colour swatch, the real product. Only its surface is used, never its framing or light.
 	Reference *string `json:"reference,omitempty"`
+
+	// Relight Relight the moment (or clip): a preset (golden-hour, studio-key, moonlight, neon-split, rim-light, campfire, hard-split, golden-rembrandt, overhead-spot, grazing-contours, amber-cobalt, red-cyan, cobalt-night, amber-under-blue-rim, magenta-cyan-edges, white-beauty) or the new light in plain words.
+	Relight *string `json:"relight,omitempty"`
+
+	// Start Seconds: where the ONE moment to change starts. With `end`, only that range is changed and laid back (inside one shot: 2 to 15 s for a relight, 2 to 30 s for an edit); every other frame and the sound stay the original's. Omit both for the whole clip.
+	Start *float32 `json:"start,omitempty"`
 
 	// Video The clip to edit: a public https link to a video file or a social post, or a Hermoso file URL. 3 to 15 seconds.
 	Video string `json:"video"`

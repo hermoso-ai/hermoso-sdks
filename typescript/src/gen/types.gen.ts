@@ -1168,9 +1168,35 @@ export type EditCreate = {
      */
     video: string;
     /**
-     * The ONE change, in plain words: "change only the mug to red", "swap the bottle for our product", "make it nighttime".
+     * The ONE change, in plain words: "change only the mug to red", "swap the bottle for our product", "make it nighttime". Required unless `relight` or `lights` is sent (then it is optional extra direction).
      */
-    instruction: string;
+    instruction?: string;
+    /**
+     * Seconds: where the ONE moment to change starts. With `end`, only that range is changed and laid back (inside one shot: 2 to 15 s for a relight, 2 to 30 s for an edit); every other frame and the sound stay the original's. Omit both for the whole clip.
+     */
+    start?: number;
+    /**
+     * Seconds: where the moment ends.
+     */
+    end?: number;
+    /**
+     * Relight the moment (or clip): a preset (golden-hour, studio-key, moonlight, neon-split, rim-light, campfire, hard-split, golden-rembrandt, overhead-spot, grazing-contours, amber-cobalt, red-cyan, cobalt-night, amber-under-blue-rim, magenta-cyan-edges, white-beauty) or the new light in plain words.
+     */
+    relight?: string;
+    /**
+     * Your own light rig instead of a preset: 1 to 4 lights, color "#RRGGBB", azimuth -180..180 (0 = from the camera, negative = frame-left, 180 = from behind), elevation -90..90, brightness and diffuse 0-100.
+     */
+    lights?: Array<{
+        color?: string;
+        azimuth?: number;
+        elevation?: number;
+        brightness?: number;
+        diffuse?: number;
+    }>;
+    /**
+     * Seconds of crossfade at each seam of a moment, 0 to 1. Default 0.4 for a relight, else a straight cut.
+     */
+    blend?: number;
     /**
      * Optional image (https or a Hermoso file URL) that anchors the material of what changes: a fabric, a finish, a colour swatch, the real product. Only its surface is used, never its framing or light.
      */
