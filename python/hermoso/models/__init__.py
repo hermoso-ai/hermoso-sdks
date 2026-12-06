@@ -22,6 +22,7 @@ from .ad_change_list import AdChangeList
 from .ad_change_list_data_item import AdChangeListDataItem
 from .ad_change_list_object import AdChangeListObject
 from .ad_change_object import AdChangeObject
+from .ad_change_restage import AdChangeRestage
 from .ad_change_stage import AdChangeStage
 from .ad_change_stage_args import AdChangeStageArgs
 from .ad_change_status import AdChangeStatus
@@ -476,6 +477,7 @@ __all__ = (
     "AdChangeListDataItem",
     "AdChangeListObject",
     "AdChangeObject",
+    "AdChangeRestage",
     "AdChangeStage",
     "AdChangeStageArgs",
     "AdChangeStatus",

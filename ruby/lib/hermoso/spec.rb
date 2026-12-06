@@ -2,7 +2,7 @@
 
 module Hermoso
   # sha256 of the OpenAPI document this client was generated from (sdks/openapi.json).
-  SPEC_SHA256 = "5fb48f485a0d28d8e2e4f8c9004886761c7a324c331118d07f9deb7908f71291"
+  SPEC_SHA256 = "be154c499d6ab82244e4e20abba56ec7e3d7997a9c3874f485c45b075e80bb4b"
   # The dated /v1 contract version that document describes.
   CONTRACT_VERSION = "2026-08-26"
 end

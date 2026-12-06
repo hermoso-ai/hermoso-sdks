@@ -2222,6 +2222,12 @@ type AdChangeList struct {
 // AdChangeListObject defines model for AdChangeList.Object.
 type AdChangeListObject string
 
+// AdChangeRestage defines model for AdChangeRestage.
+type AdChangeRestage struct {
+	// Acknowledge true after a 409 with param acknowledge: the caller has seen that the failed create may have made objects already.
+	Acknowledge *bool `json:"acknowledge,omitempty"`
+}
+
 // AdChangeStage defines model for AdChangeStage.
 type AdChangeStage struct {
 	// Args Its arguments, exactly as the tool takes them (without confirm).
@@ -4728,6 +4734,12 @@ type ConfirmAdChangeParams struct {
 	XHermosoUser *string `json:"X-Hermoso-User,omitempty"`
 }
 
+// RestageAdChangeParams defines parameters for RestageAdChange.
+type RestageAdChangeParams struct {
+	// XHermosoUser Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
+	XHermosoUser *string `json:"X-Hermoso-User,omitempty"`
+}
+
 // GetBestTimeParams defines parameters for GetBestTime.
 type GetBestTimeParams struct {
 	// Channel One channel (instagram, tiktok, facebook, linkedin, x, threads, youtube, pinterest, bluesky). Omit for every channel.
@@ -6025,6 +6037,9 @@ type StageAdChangeJSONRequestBody = AdChangeStage
 
 // ConfirmAdChangeJSONRequestBody defines body for ConfirmAdChange for application/json ContentType.
 type ConfirmAdChangeJSONRequestBody = AdChangeConfirm
+
+// RestageAdChangeJSONRequestBody defines body for RestageAdChange for application/json ContentType.
+type RestageAdChangeJSONRequestBody = AdChangeRestage
 
 // OpenTrackingWindowJSONRequestBody defines body for OpenTrackingWindow for application/json ContentType.
 type OpenTrackingWindowJSONRequestBody = TrackingWindowOpen
@@ -14172,6 +14187,24 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/ads/changes/{change_id}/confirm (the `ConfirmAdChange` operationId).
 	ConfirmAdChange(ctx context.Context, changeId string, params *ConfirmAdChangeParams, body ConfirmAdChangeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// RestageAdChangeWithBody Stage a failed ad change again
+	//
+	// Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a `failed` change, once (the failed one keeps its record with `restaged_as`). A failed create whose answer does not say nothing was made answers `409` with `param: "acknowledge"`, because confirming it again could make its objects twice: send `acknowledge: true` to stage it anyway.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/ads/changes/{change_id}/restage (the `RestageAdChange` operationId).
+	RestageAdChangeWithBody(ctx context.Context, changeId string, params *RestageAdChangeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RestageAdChange Stage a failed ad change again
+	//
+	// Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a `failed` change, once (the failed one keeps its record with `restaged_as`). A failed create whose answer does not say nothing was made answers `409` with `param: "acknowledge"`, because confirming it again could make its objects twice: send `acknowledge: true` to stage it anyway.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/ads/changes/{change_id}/restage (the `RestageAdChange` operationId).
+	RestageAdChange(ctx context.Context, changeId string, params *RestageAdChangeParams, body RestageAdChangeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetBestTime Best time to post
 	//
 	// From this brand's own measured posts, per channel, on `timezone`: a day × hour grid (`slots`, one row per channel and slot with the post count, the average engagement and the lift against that channel's usual), the best weekday and 3-hour band where one beat the usual by 15% over at least 5 posts, and Instagram's followers-online hours when Instagram is connected. Raw numbers are never pooled across channels; below 15 measured posts nothing is named and `why` says how many there are. `day_of_week` 0 = Monday.
@@ -15927,6 +15960,44 @@ func (c *Client) ConfirmAdChangeWithBody(ctx context.Context, changeId string, p
 // Corresponds with POST /v1/ads/changes/{change_id}/confirm (the `ConfirmAdChange` operationId).
 func (c *Client) ConfirmAdChange(ctx context.Context, changeId string, params *ConfirmAdChangeParams, body ConfirmAdChangeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewConfirmAdChangeRequest(c.Server, changeId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RestageAdChangeWithBody Stage a failed ad change again
+//
+// Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a `failed` change, once (the failed one keeps its record with `restaged_as`). A failed create whose answer does not say nothing was made answers `409` with `param: "acknowledge"`, because confirming it again could make its objects twice: send `acknowledge: true` to stage it anyway.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/ads/changes/{change_id}/restage (the `RestageAdChange` operationId).
+func (c *Client) RestageAdChangeWithBody(ctx context.Context, changeId string, params *RestageAdChangeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRestageAdChangeRequestWithBody(c.Server, changeId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RestageAdChange Stage a failed ad change again
+//
+// Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a `failed` change, once (the failed one keeps its record with `restaged_as`). A failed create whose answer does not say nothing was made answers `409` with `param: "acknowledge"`, because confirming it again could make its objects twice: send `acknowledge: true` to stage it anyway.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/ads/changes/{change_id}/restage (the `RestageAdChange` operationId).
+func (c *Client) RestageAdChange(ctx context.Context, changeId string, params *RestageAdChangeParams, body RestageAdChangeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRestageAdChangeRequest(c.Server, changeId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -19767,6 +19838,68 @@ func NewConfirmAdChangeRequestWithBody(server string, changeId string, params *C
 	}
 
 	operationPath := fmt.Sprintf("/v1/ads/changes/%s/confirm", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XHermosoUser != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "X-Hermoso-User", *params.XHermosoUser, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("X-Hermoso-User", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewRestageAdChangeRequest calls the generic RestageAdChange builder with application/json body
+func NewRestageAdChangeRequest(server string, changeId string, params *RestageAdChangeParams, body RestageAdChangeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRestageAdChangeRequestWithBody(server, changeId, params, "application/json", bodyReader)
+}
+
+// NewRestageAdChangeRequestWithBody constructs an http.Request for the RestageAdChange method, with any body, and a specified content type
+func NewRestageAdChangeRequestWithBody(server string, changeId string, params *RestageAdChangeParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "change_id", changeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ads/changes/%s/restage", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -29560,6 +29693,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/ads/changes/{change_id}/confirm (the `ConfirmAdChange` operationId).
 	ConfirmAdChangeWithResponse(ctx context.Context, changeId string, params *ConfirmAdChangeParams, body ConfirmAdChangeJSONRequestBody, reqEditors ...RequestEditorFn) (*ConfirmAdChangeResponse, error)
 
+	// RestageAdChangeWithBodyWithResponse Stage a failed ad change again
+	//
+	// Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a `failed` change, once (the failed one keeps its record with `restaged_as`). A failed create whose answer does not say nothing was made answers `409` with `param: "acknowledge"`, because confirming it again could make its objects twice: send `acknowledge: true` to stage it anyway.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/ads/changes/{change_id}/restage (the `RestageAdChange` operationId).
+	RestageAdChangeWithBodyWithResponse(ctx context.Context, changeId string, params *RestageAdChangeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RestageAdChangeResponse, error)
+
+	// RestageAdChangeWithResponse Stage a failed ad change again
+	//
+	// Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a `failed` change, once (the failed one keeps its record with `restaged_as`). A failed create whose answer does not say nothing was made answers `409` with `param: "acknowledge"`, because confirming it again could make its objects twice: send `acknowledge: true` to stage it anyway.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/ads/changes/{change_id}/restage (the `RestageAdChange` operationId).
+	RestageAdChangeWithResponse(ctx context.Context, changeId string, params *RestageAdChangeParams, body RestageAdChangeJSONRequestBody, reqEditors ...RequestEditorFn) (*RestageAdChangeResponse, error)
+
 	// GetBestTimeWithResponse Best time to post
 	//
 	// From this brand's own measured posts, per channel, on `timezone`: a day × hour grid (`slots`, one row per channel and slot with the post count, the average engagement and the lift against that channel's usual), the best weekday and 3-hour band where one beat the usual by 15% over at least 5 posts, and Instagram's followers-online hours when Instagram is connected. Raw numbers are never pooled across channels; below 15 measured posts nothing is named and `why` says how many there are. `day_of_week` 0 = Monday.
@@ -31960,6 +32111,75 @@ func (r ConfirmAdChangeResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ConfirmAdChangeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RestageAdChangeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AdChange
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *Error
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RestageAdChangeResponse) GetJSON200() *AdChange {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r RestageAdChangeResponse) GetJSON400() *Error {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r RestageAdChangeResponse) GetJSON401() *Error {
+	return r.JSON401
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r RestageAdChangeResponse) GetJSON404() *Error {
+	return r.JSON404
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r RestageAdChangeResponse) GetJSON429() *Error {
+	return r.JSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r RestageAdChangeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RestageAdChangeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RestageAdChangeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RestageAdChangeResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -41418,6 +41638,36 @@ func (c *ClientWithResponses) ConfirmAdChangeWithResponse(ctx context.Context, c
 	return ParseConfirmAdChangeResponse(rsp)
 }
 
+// RestageAdChangeWithBodyWithResponse Stage a failed ad change again
+//
+// Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a `failed` change, once (the failed one keeps its record with `restaged_as`). A failed create whose answer does not say nothing was made answers `409` with `param: "acknowledge"`, because confirming it again could make its objects twice: send `acknowledge: true` to stage it anyway.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/ads/changes/{change_id}/restage (the `RestageAdChange` operationId).
+func (c *ClientWithResponses) RestageAdChangeWithBodyWithResponse(ctx context.Context, changeId string, params *RestageAdChangeParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RestageAdChangeResponse, error) {
+	rsp, err := c.RestageAdChangeWithBody(ctx, changeId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRestageAdChangeResponse(rsp)
+}
+
+// RestageAdChangeWithResponse Stage a failed ad change again
+//
+// Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a `failed` change, once (the failed one keeps its record with `restaged_as`). A failed create whose answer does not say nothing was made answers `409` with `param: "acknowledge"`, because confirming it again could make its objects twice: send `acknowledge: true` to stage it anyway.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/ads/changes/{change_id}/restage (the `RestageAdChange` operationId).
+func (c *ClientWithResponses) RestageAdChangeWithResponse(ctx context.Context, changeId string, params *RestageAdChangeParams, body RestageAdChangeJSONRequestBody, reqEditors ...RequestEditorFn) (*RestageAdChangeResponse, error) {
+	rsp, err := c.RestageAdChange(ctx, changeId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRestageAdChangeResponse(rsp)
+}
+
 // GetBestTimeWithResponse Best time to post
 //
 // From this brand's own measured posts, per channel, on `timezone`: a day × hour grid (`slots`, one row per channel and slot with the post count, the average engagement and the lift against that channel's usual), the best weekday and 3-hour band where one beat the usual by 15% over at least 5 posts, and Instagram's followers-online hours when Instagram is connected. Raw numbers are never pooled across channels; below 15 measured posts nothing is named and `why` says how many there are. `day_of_week` 0 = Monday.
@@ -44681,6 +44931,60 @@ func ParseConfirmAdChangeResponse(rsp *http.Response) (*ConfirmAdChangeResponse,
 	}
 
 	response := &ConfirmAdChangeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AdChange
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Error
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRestageAdChangeResponse parses an HTTP response from a RestageAdChangeWithResponse call
+func ParseRestageAdChangeResponse(rsp *http.Response) (*RestageAdChangeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RestageAdChangeResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

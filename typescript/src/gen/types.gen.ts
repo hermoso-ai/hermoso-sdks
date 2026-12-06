@@ -2018,6 +2018,13 @@ export type AdChangeConfirm = {
     confirm?: boolean;
 };
 
+export type AdChangeRestage = {
+    /**
+     * true after a 409 with param acknowledge: the caller has seen that the failed create may have made objects already.
+     */
+    acknowledge?: boolean;
+};
+
 export type AnalyticsDashboard = {
     object?: 'analytics_dashboard';
     current?: {
@@ -7723,6 +7730,51 @@ export type ConfirmAdChangeResponses = {
 };
 
 export type ConfirmAdChangeResponse = ConfirmAdChangeResponses[keyof ConfirmAdChangeResponses];
+
+export type RestageAdChangeData = {
+    body: AdChangeRestage;
+    headers?: {
+        /**
+         * Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
+         */
+        'X-Hermoso-User'?: string;
+    };
+    path: {
+        change_id: string;
+    };
+    query?: never;
+    url: '/v1/ads/changes/{change_id}/restage';
+};
+
+export type RestageAdChangeErrors = {
+    /**
+     * Invalid request.
+     */
+    400: Error;
+    /**
+     * Missing, invalid or revoked key — or a channel that is not connected, in which case `error.connector` names it and `error.type` is `connector_error`.
+     */
+    401: Error;
+    /**
+     * `error.code: brand_not_found`: `X-Hermoso-User` (or the profile this key is pinned to) names a profile this key cannot act on. `GET /v1/brands` lists the valid ids.
+     */
+    404: Error;
+    /**
+     * Rate limited. `Retry-After` says how long to wait.
+     */
+    429: Error;
+};
+
+export type RestageAdChangeError = RestageAdChangeErrors[keyof RestageAdChangeErrors];
+
+export type RestageAdChangeResponses = {
+    /**
+     * Success
+     */
+    200: AdChange;
+};
+
+export type RestageAdChangeResponse = RestageAdChangeResponses[keyof RestageAdChangeResponses];
 
 export type GetUsageData = {
     body?: never;

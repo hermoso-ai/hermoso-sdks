@@ -87,6 +87,9 @@ class AdsApi
         'listAdChanges' => [
             'application/json',
         ],
+        'restageAdChange' => [
+            'application/json',
+        ],
         'stageAdChange' => [
             'application/json',
         ],
@@ -1569,6 +1572,380 @@ class AdsApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation restageAdChange
+     *
+     * Stage a failed ad change again
+     *
+     * @param  string $change_id change_id (required)
+     * @param  \Hermoso\Model\AdChangeRestage $ad_change_restage ad_change_restage (required)
+     * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restageAdChange'] to see the possible values for this operation
+     *
+     * @throws \Hermoso\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Hermoso\Model\AdChange|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error
+     */
+    public function restageAdChange($change_id, $ad_change_restage, $x_hermoso_user = null, string $contentType = self::contentTypes['restageAdChange'][0])
+    {
+        list($response) = $this->restageAdChangeWithHttpInfo($change_id, $ad_change_restage, $x_hermoso_user, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation restageAdChangeWithHttpInfo
+     *
+     * Stage a failed ad change again
+     *
+     * @param  string $change_id (required)
+     * @param  \Hermoso\Model\AdChangeRestage $ad_change_restage (required)
+     * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restageAdChange'] to see the possible values for this operation
+     *
+     * @throws \Hermoso\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Hermoso\Model\AdChange|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error|\Hermoso\Model\Error, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function restageAdChangeWithHttpInfo($change_id, $ad_change_restage, $x_hermoso_user = null, string $contentType = self::contentTypes['restageAdChange'][0])
+    {
+        $request = $this->restageAdChangeRequest($change_id, $ad_change_restage, $x_hermoso_user, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Hermoso\Model\AdChange',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Hermoso\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Hermoso\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Hermoso\Model\Error',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\Hermoso\Model\Error',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Hermoso\Model\AdChange',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Hermoso\Model\AdChange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Hermoso\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Hermoso\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Hermoso\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Hermoso\Model\Error',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation restageAdChangeAsync
+     *
+     * Stage a failed ad change again
+     *
+     * @param  string $change_id (required)
+     * @param  \Hermoso\Model\AdChangeRestage $ad_change_restage (required)
+     * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restageAdChange'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function restageAdChangeAsync($change_id, $ad_change_restage, $x_hermoso_user = null, string $contentType = self::contentTypes['restageAdChange'][0])
+    {
+        return $this->restageAdChangeAsyncWithHttpInfo($change_id, $ad_change_restage, $x_hermoso_user, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation restageAdChangeAsyncWithHttpInfo
+     *
+     * Stage a failed ad change again
+     *
+     * @param  string $change_id (required)
+     * @param  \Hermoso\Model\AdChangeRestage $ad_change_restage (required)
+     * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restageAdChange'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function restageAdChangeAsyncWithHttpInfo($change_id, $ad_change_restage, $x_hermoso_user = null, string $contentType = self::contentTypes['restageAdChange'][0])
+    {
+        $returnType = '\Hermoso\Model\AdChange';
+        $request = $this->restageAdChangeRequest($change_id, $ad_change_restage, $x_hermoso_user, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'restageAdChange'
+     *
+     * @param  string $change_id (required)
+     * @param  \Hermoso\Model\AdChangeRestage $ad_change_restage (required)
+     * @param  string|null $x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['restageAdChange'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function restageAdChangeRequest($change_id, $ad_change_restage, $x_hermoso_user = null, string $contentType = self::contentTypes['restageAdChange'][0])
+    {
+
+        // verify the required parameter 'change_id' is set
+        if ($change_id === null || (is_array($change_id) && count($change_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $change_id when calling restageAdChange'
+            );
+        }
+
+        // verify the required parameter 'ad_change_restage' is set
+        if ($ad_change_restage === null || (is_array($ad_change_restage) && count($ad_change_restage) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $ad_change_restage when calling restageAdChange'
+            );
+        }
+
+
+
+        $resourcePath = '/v1/ads/changes/{change_id}/restage';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // header params
+        if ($x_hermoso_user !== null) {
+            $headerParams['X-Hermoso-User'] = ObjectSerializer::toHeaderValue($x_hermoso_user);
+        }
+
+        // path params
+        if ($change_id !== null) {
+            $resourcePath = str_replace(
+                '{change_id}',
+                ObjectSerializer::toPathValue($change_id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($ad_change_restage)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($ad_change_restage), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $ad_change_restage;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer (hmk_...) authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

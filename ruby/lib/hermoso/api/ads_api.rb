@@ -294,6 +294,83 @@ module Hermoso
       return data, status_code, headers
     end
 
+    # Stage a failed ad change again
+    # Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a `failed` change, once (the failed one keeps its record with `restaged_as`). A failed create whose answer does not say nothing was made answers `409` with `param: \"acknowledge\"`, because confirming it again could make its objects twice: send `acknowledge: true` to stage it anyway.
+    # @param change_id [String] 
+    # @param ad_change_restage [AdChangeRestage] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result.
+    # @return [AdChange]
+    def restage_ad_change(change_id, ad_change_restage, opts = {})
+      data, _status_code, _headers = restage_ad_change_with_http_info(change_id, ad_change_restage, opts)
+      data
+    end
+
+    # Stage a failed ad change again
+    # Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a &#x60;failed&#x60; change, once (the failed one keeps its record with &#x60;restaged_as&#x60;). A failed create whose answer does not say nothing was made answers &#x60;409&#x60; with &#x60;param: \&quot;acknowledge\&quot;&#x60;, because confirming it again could make its objects twice: send &#x60;acknowledge: true&#x60; to stage it anyway.
+    # @param change_id [String] 
+    # @param ad_change_restage [AdChangeRestage] 
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result.
+    # @return [Array<(AdChange, Integer, Hash)>] AdChange data, response status code and response headers
+    def restage_ad_change_with_http_info(change_id, ad_change_restage, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: AdsApi.restage_ad_change ...'
+      end
+      # verify the required parameter 'change_id' is set
+      if @api_client.config.client_side_validation && change_id.nil?
+        fail ArgumentError, "Missing the required parameter 'change_id' when calling AdsApi.restage_ad_change"
+      end
+      # verify the required parameter 'ad_change_restage' is set
+      if @api_client.config.client_side_validation && ad_change_restage.nil?
+        fail ArgumentError, "Missing the required parameter 'ad_change_restage' when calling AdsApi.restage_ad_change"
+      end
+      # resource path
+      local_var_path = '/v1/ads/changes/{change_id}/restage'.sub('{change_id}', CGI.escape(change_id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+      header_params[:'X-Hermoso-User'] = opts[:'x_hermoso_user'] if !opts[:'x_hermoso_user'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(ad_change_restage)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AdChange'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['bearerAuth']
+
+      new_options = opts.merge(
+        :operation => :"AdsApi.restage_ad_change",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: AdsApi#restage_ad_change\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Stage an ad change
     # Stores an ad write (any ads tool listed at GET /v1/tools that writes to an ad account) with its arguments, without running it. Nothing reaches the ad platform until the change is confirmed. A dry run cannot be staged; the same call staged twice returns the first.
     # @param ad_change_stage [AdChangeStage] 

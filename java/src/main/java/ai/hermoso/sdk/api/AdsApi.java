@@ -21,6 +21,7 @@ import ai.hermoso.sdk.Pair;
 import ai.hermoso.sdk.model.AdChange;
 import ai.hermoso.sdk.model.AdChangeConfirm;
 import ai.hermoso.sdk.model.AdChangeList;
+import ai.hermoso.sdk.model.AdChangeRestage;
 import ai.hermoso.sdk.model.AdChangeStage;
 import ai.hermoso.sdk.model.Error;
 
@@ -1094,6 +1095,253 @@ public class AdsApi {
       }
       public APIListAdChangesRequest build() {
         return new APIListAdChangesRequest(this);
+      }
+    }
+  }
+
+  /**
+   * Stage a failed ad change again
+   * Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a &#x60;failed&#x60; change, once (the failed one keeps its record with &#x60;restaged_as&#x60;). A failed create whose answer does not say nothing was made answers &#x60;409&#x60; with &#x60;param: \&quot;acknowledge\&quot;&#x60;, because confirming it again could make its objects twice: send &#x60;acknowledge: true&#x60; to stage it anyway.
+   * @param apiRequest {@link APIRestageAdChangeRequest}
+   * @return AdChange
+   * @throws ApiException if fails to make API call
+   */
+  public AdChange restageAdChange(APIRestageAdChangeRequest apiRequest) throws ApiException {
+    return restageAdChange(apiRequest, null);
+  }
+
+  /**
+   * Stage a failed ad change again
+   * Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a &#x60;failed&#x60; change, once (the failed one keeps its record with &#x60;restaged_as&#x60;). A failed create whose answer does not say nothing was made answers &#x60;409&#x60; with &#x60;param: \&quot;acknowledge\&quot;&#x60;, because confirming it again could make its objects twice: send &#x60;acknowledge: true&#x60; to stage it anyway.
+   * @param apiRequest {@link APIRestageAdChangeRequest}
+   * @param headers Optional headers to include in the request
+   * @return AdChange
+   * @throws ApiException if fails to make API call
+   */
+  public AdChange restageAdChange(APIRestageAdChangeRequest apiRequest, Map<String, String> headers) throws ApiException {
+    @javax.annotation.Nonnull
+    String changeId = apiRequest.changeId();
+    @javax.annotation.Nonnull
+    AdChangeRestage adChangeRestage = apiRequest.adChangeRestage();
+    @javax.annotation.Nullable
+    String xHermosoUser = apiRequest.xHermosoUser();
+    return restageAdChange(changeId, adChangeRestage, xHermosoUser, headers);
+  }
+
+  /**
+   * Stage a failed ad change again
+   * Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a &#x60;failed&#x60; change, once (the failed one keeps its record with &#x60;restaged_as&#x60;). A failed create whose answer does not say nothing was made answers &#x60;409&#x60; with &#x60;param: \&quot;acknowledge\&quot;&#x60;, because confirming it again could make its objects twice: send &#x60;acknowledge: true&#x60; to stage it anyway.
+   * @param apiRequest {@link APIRestageAdChangeRequest}
+   * @return ApiResponse&lt;AdChange&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdChange> restageAdChangeWithHttpInfo(APIRestageAdChangeRequest apiRequest) throws ApiException {
+    return restageAdChangeWithHttpInfo(apiRequest, null);
+  }
+
+  /**
+   * Stage a failed ad change again
+   * Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a &#x60;failed&#x60; change, once (the failed one keeps its record with &#x60;restaged_as&#x60;). A failed create whose answer does not say nothing was made answers &#x60;409&#x60; with &#x60;param: \&quot;acknowledge\&quot;&#x60;, because confirming it again could make its objects twice: send &#x60;acknowledge: true&#x60; to stage it anyway.
+   * @param apiRequest {@link APIRestageAdChangeRequest}
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;AdChange&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdChange> restageAdChangeWithHttpInfo(APIRestageAdChangeRequest apiRequest, Map<String, String> headers) throws ApiException {
+    String changeId = apiRequest.changeId();
+    AdChangeRestage adChangeRestage = apiRequest.adChangeRestage();
+    String xHermosoUser = apiRequest.xHermosoUser();
+    return restageAdChangeWithHttpInfo(changeId, adChangeRestage, xHermosoUser, headers);
+  }
+
+  /**
+   * Stage a failed ad change again
+   * Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a &#x60;failed&#x60; change, once (the failed one keeps its record with &#x60;restaged_as&#x60;). A failed create whose answer does not say nothing was made answers &#x60;409&#x60; with &#x60;param: \&quot;acknowledge\&quot;&#x60;, because confirming it again could make its objects twice: send &#x60;acknowledge: true&#x60; to stage it anyway.
+   * @param changeId  (required)
+   * @param adChangeRestage  (required)
+   * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @return AdChange
+   * @throws ApiException if fails to make API call
+   */
+  public AdChange restageAdChange(@javax.annotation.Nonnull String changeId, @javax.annotation.Nonnull AdChangeRestage adChangeRestage, @javax.annotation.Nullable String xHermosoUser) throws ApiException {
+    return restageAdChange(changeId, adChangeRestage, xHermosoUser, null);
+  }
+
+  /**
+   * Stage a failed ad change again
+   * Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a &#x60;failed&#x60; change, once (the failed one keeps its record with &#x60;restaged_as&#x60;). A failed create whose answer does not say nothing was made answers &#x60;409&#x60; with &#x60;param: \&quot;acknowledge\&quot;&#x60;, because confirming it again could make its objects twice: send &#x60;acknowledge: true&#x60; to stage it anyway.
+   * @param changeId  (required)
+   * @param adChangeRestage  (required)
+   * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param headers Optional headers to include in the request
+   * @return AdChange
+   * @throws ApiException if fails to make API call
+   */
+  public AdChange restageAdChange(@javax.annotation.Nonnull String changeId, @javax.annotation.Nonnull AdChangeRestage adChangeRestage, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
+    ApiResponse<AdChange> localVarResponse = restageAdChangeWithHttpInfo(changeId, adChangeRestage, xHermosoUser, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Stage a failed ad change again
+   * Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a &#x60;failed&#x60; change, once (the failed one keeps its record with &#x60;restaged_as&#x60;). A failed create whose answer does not say nothing was made answers &#x60;409&#x60; with &#x60;param: \&quot;acknowledge\&quot;&#x60;, because confirming it again could make its objects twice: send &#x60;acknowledge: true&#x60; to stage it anyway.
+   * @param changeId  (required)
+   * @param adChangeRestage  (required)
+   * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @return ApiResponse&lt;AdChange&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdChange> restageAdChangeWithHttpInfo(@javax.annotation.Nonnull String changeId, @javax.annotation.Nonnull AdChangeRestage adChangeRestage, @javax.annotation.Nullable String xHermosoUser) throws ApiException {
+    return restageAdChangeWithHttpInfo(changeId, adChangeRestage, xHermosoUser, null);
+  }
+
+  /**
+   * Stage a failed ad change again
+   * Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a &#x60;failed&#x60; change, once (the failed one keeps its record with &#x60;restaged_as&#x60;). A failed create whose answer does not say nothing was made answers &#x60;409&#x60; with &#x60;param: \&quot;acknowledge\&quot;&#x60;, because confirming it again could make its objects twice: send &#x60;acknowledge: true&#x60; to stage it anyway.
+   * @param changeId  (required)
+   * @param adChangeRestage  (required)
+   * @param xHermosoUser Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;AdChange&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<AdChange> restageAdChangeWithHttpInfo(@javax.annotation.Nonnull String changeId, @javax.annotation.Nonnull AdChangeRestage adChangeRestage, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = restageAdChangeRequestBuilder(changeId, adChangeRestage, xHermosoUser, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("restageAdChange", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<AdChange>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        AdChange responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<AdChange>() {});
+        
+
+        return new ApiResponse<AdChange>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder restageAdChangeRequestBuilder(@javax.annotation.Nonnull String changeId, @javax.annotation.Nonnull AdChangeRestage adChangeRestage, @javax.annotation.Nullable String xHermosoUser, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'changeId' is set
+    if (changeId == null) {
+      throw new ApiException(400, "Missing the required parameter 'changeId' when calling restageAdChange");
+    }
+    // verify the required parameter 'adChangeRestage' is set
+    if (adChangeRestage == null) {
+      throw new ApiException(400, "Missing the required parameter 'adChangeRestage' when calling restageAdChange");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/v1/ads/changes/{change_id}/restage"
+        .replace("{change_id}", ApiClient.urlEncode(changeId.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    if (xHermosoUser != null) {
+      localVarRequestBuilder.header("X-Hermoso-User", xHermosoUser.toString());
+    }
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(adChangeRestage);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+
+  public static final class APIRestageAdChangeRequest {
+    @javax.annotation.Nonnull
+    private String changeId; //  (required)
+    @javax.annotation.Nonnull
+    private AdChangeRestage adChangeRestage; //  (required)
+    @javax.annotation.Nullable
+    private String xHermosoUser; // Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result. (optional)
+
+    private APIRestageAdChangeRequest(Builder builder) {
+      this.changeId = builder.changeId;
+      this.adChangeRestage = builder.adChangeRestage;
+      this.xHermosoUser = builder.xHermosoUser;
+    }
+    @javax.annotation.Nonnull
+    public String changeId() {
+      return changeId;
+    }
+    @javax.annotation.Nonnull
+    public AdChangeRestage adChangeRestage() {
+      return adChangeRestage;
+    }
+    @javax.annotation.Nullable
+    public String xHermosoUser() {
+      return xHermosoUser;
+    }
+    public static Builder newBuilder() {
+      return new Builder();
+    }
+
+    public static class Builder {
+      private String changeId;
+      private AdChangeRestage adChangeRestage;
+      private String xHermosoUser;
+
+      public Builder changeId(@javax.annotation.Nonnull String changeId) {
+        this.changeId = changeId;
+        return this;
+      }
+      public Builder adChangeRestage(@javax.annotation.Nonnull AdChangeRestage adChangeRestage) {
+        this.adChangeRestage = adChangeRestage;
+        return this;
+      }
+      public Builder xHermosoUser(@javax.annotation.Nullable String xHermosoUser) {
+        this.xHermosoUser = xHermosoUser;
+        return this;
+      }
+      public APIRestageAdChangeRequest build() {
+        return new APIRestageAdChangeRequest(this);
       }
     }
   }

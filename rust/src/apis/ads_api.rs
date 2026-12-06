@@ -40,6 +40,11 @@ pub trait AdsApi: Send + Sync {
     /// The ad changes waiting for confirmation (status `staged`, the default), or confirmed / failed / discarded / all, newest first, without their arguments. A confirmed or failed change stays listed for 7 days.
     async fn list_ad_changes(&self,  params: ListAdChangesParams ) -> Result<models::AdChangeList, Error<ListAdChangesError>>;
 
+    /// POST /v1/ads/changes/{change_id}/restage
+    ///
+    /// Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a `failed` change, once (the failed one keeps its record with `restaged_as`). A failed create whose answer does not say nothing was made answers `409` with `param: \"acknowledge\"`, because confirming it again could make its objects twice: send `acknowledge: true` to stage it anyway.
+    async fn restage_ad_change(&self,  params: RestageAdChangeParams ) -> Result<models::AdChange, Error<RestageAdChangeError>>;
+
     /// POST /v1/ads/changes
     ///
     /// Stores an ad write (any ads tool listed at GET /v1/tools that writes to an ad account) with its arguments, without running it. Nothing reaches the ad platform until the change is confirmed. A dry run cannot be staged; the same call staged twice returns the first.
@@ -93,6 +98,16 @@ pub struct ListAdChangesParams {
     pub status: Option<String>,
     /// Only this ad platform's changes, e.g. meta, google_ads, tiktok_ads.
     pub platform: Option<String>,
+    /// Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
+    pub x_hermoso_user: Option<String>
+}
+
+/// struct for passing parameters to the method [`AdsApi::restage_ad_change`]
+#[derive(Clone, Debug)]
+#[cfg_attr(feature = "bon", derive(::bon::Builder))]
+pub struct RestageAdChangeParams {
+    pub change_id: String,
+    pub ad_change_restage: models::AdChangeRestage,
     /// Which profile to act on, when the account holds more than one: an `id` from `GET /v1/brands`. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 `brand_not_found`, never an empty result.
     pub x_hermoso_user: Option<String>
 }
@@ -322,6 +337,59 @@ impl AdsApi for AdsApiClient {
         }
     }
 
+    /// Makes a new staged change from a change that failed at confirm, holding the same call. Nothing reaches the ad platform until the new change is confirmed; the current values are read again. Only a `failed` change, once (the failed one keeps its record with `restaged_as`). A failed create whose answer does not say nothing was made answers `409` with `param: \"acknowledge\"`, because confirming it again could make its objects twice: send `acknowledge: true` to stage it anyway.
+    async fn restage_ad_change(&self,  params: RestageAdChangeParams ) -> Result<models::AdChange, Error<RestageAdChangeError>> {
+        
+        let RestageAdChangeParams {
+            change_id,
+            ad_change_restage,
+            x_hermoso_user,
+        } = params;
+        
+
+        let local_var_configuration = &self.configuration;
+
+        let local_var_client = &local_var_configuration.client;
+
+        let local_var_uri_str = format!("{}/v1/ads/changes/{change_id}/restage", local_var_configuration.base_path, change_id=crate::apis::urlencode(change_id));
+        let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+        if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+            local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+        }
+        if let Some(local_var_param_value) = x_hermoso_user {
+            local_var_req_builder = local_var_req_builder.header("X-Hermoso-User", local_var_param_value.to_string());
+        }
+        if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+            local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+        };
+        local_var_req_builder = local_var_req_builder.json(&ad_change_restage);
+
+        let local_var_req = local_var_req_builder.build()?;
+        let local_var_resp = local_var_client.execute(local_var_req).await?;
+
+        let local_var_status = local_var_resp.status();
+        let local_var_content_type = local_var_resp
+            .headers()
+            .get("content-type")
+            .and_then(|v| v.to_str().ok())
+            .unwrap_or("application/octet-stream");
+        let local_var_content_type = super::ContentType::from(local_var_content_type);
+        let local_var_content = local_var_resp.text().await?;
+
+        if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+            match local_var_content_type {
+                ContentType::Json => serde_json::from_str(&local_var_content).map_err(Error::from),
+                ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::AdChange`"))),
+                ContentType::Unsupported(local_var_unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{local_var_unknown_type}` content type response that cannot be converted to `models::AdChange`")))),
+            }
+        } else {
+            let local_var_entity: Option<RestageAdChangeError> = serde_json::from_str(&local_var_content).ok();
+            let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+            Err(Error::ResponseError(local_var_error))
+        }
+    }
+
     /// Stores an ad write (any ads tool listed at GET /v1/tools that writes to an ad account) with its arguments, without running it. Nothing reaches the ad platform until the change is confirmed. A dry run cannot be staged; the same call staged twice returns the first.
     async fn stage_ad_change(&self,  params: StageAdChangeParams ) -> Result<models::AdChange, Error<StageAdChangeError>> {
         
@@ -413,6 +481,17 @@ pub enum GetAdChangeError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListAdChangesError {
+    Status400(models::Error),
+    Status401(models::Error),
+    Status404(models::Error),
+    Status429(models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`AdsApi::restage_ad_change`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RestageAdChangeError {
     Status400(models::Error),
     Status401(models::Error),
     Status404(models::Error),

@@ -16,6 +16,8 @@ pub mod ad_change_confirm;
 pub use self::ad_change_confirm::AdChangeConfirm;
 pub mod ad_change_list;
 pub use self::ad_change_list::AdChangeList;
+pub mod ad_change_restage;
+pub use self::ad_change_restage::AdChangeRestage;
 pub mod ad_change_stage;
 pub use self::ad_change_stage::AdChangeStage;
 pub mod analytics_dashboard;

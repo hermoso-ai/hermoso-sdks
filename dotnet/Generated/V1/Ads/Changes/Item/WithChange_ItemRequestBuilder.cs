@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Hermoso.Sdk.Generated.Models;
 using Hermoso.Sdk.Generated.V1.Ads.Changes.Item.Confirm;
+using Hermoso.Sdk.Generated.V1.Ads.Changes.Item.Restage;
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
@@ -22,6 +23,11 @@ namespace Hermoso.Sdk.Generated.V1.Ads.Changes.Item
         public global::Hermoso.Sdk.Generated.V1.Ads.Changes.Item.Confirm.ConfirmRequestBuilder Confirm
         {
             get => new global::Hermoso.Sdk.Generated.V1.Ads.Changes.Item.Confirm.ConfirmRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The restage property</summary>
+        public global::Hermoso.Sdk.Generated.V1.Ads.Changes.Item.Restage.RestageRequestBuilder Restage
+        {
+            get => new global::Hermoso.Sdk.Generated.V1.Ads.Changes.Item.Restage.RestageRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Hermoso.Sdk.Generated.V1.Ads.Changes.Item.WithChange_ItemRequestBuilder"/> and sets the default values.
