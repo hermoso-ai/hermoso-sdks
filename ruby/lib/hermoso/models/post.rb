@@ -19,7 +19,7 @@ module Hermoso
 
     attr_accessor :id
 
-    # scheduled | processing | published | partially_published | failed | indeterminate. THIS SET MAY GROW — tolerate an unknown value. `indeterminate` means a restart interrupted the send and we cannot say whether it published: check the channel rather than assuming either way. `failed` is only ever used when we know nothing published.
+    # scheduled | processing | published | partially_published | failed | indeterminate. THIS SET MAY GROW — tolerate an unknown value. `indeterminate` means a restart interrupted the send and we cannot say whether it published: check the channel rather than assuming either way. `failed` is only ever used when we know nothing published. `needs_new_time` means it was held more than 24 hours past its time and was NOT sent: it waits as a draft (`needs_new_time.draft_id`) for a new time.
     attr_accessor :status
 
     attr_accessor :scheduled_at

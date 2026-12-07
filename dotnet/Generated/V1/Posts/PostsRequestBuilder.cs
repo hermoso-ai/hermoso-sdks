@@ -225,7 +225,7 @@ namespace Hermoso.Sdk.Generated.V1.Posts
             [QueryParameter("starting_after")]
             public string StartingAfter { get; set; }
 #endif
-            /// <summary>Filter: scheduled, processing, published, partially_published, failed, indeterminate. `indeterminate` means a restart interrupted the send and we cannot say whether it published.</summary>
+            /// <summary>Filter: scheduled, processing, published, partially_published, failed, indeterminate, needs_new_time. `indeterminate` means a restart interrupted the send and we cannot say whether it published. `needs_new_time` means the post was held (a connection to reconnect, an approval, a pause) more than 24 hours past its time, so it was not sent late: it waits as a draft for a new time.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("status")]

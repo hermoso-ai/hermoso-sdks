@@ -230,7 +230,7 @@ module Hermoso
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit 1-100, default 25.
     # @option opts [String] :starting_after A post id from a previous page; returns the page after it. An unknown cursor is an error, never a silent restart.
-    # @option opts [String] :status Filter: scheduled, processing, published, partially_published, failed, indeterminate. &#x60;indeterminate&#x60; means a restart interrupted the send and we cannot say whether it published.
+    # @option opts [String] :status Filter: scheduled, processing, published, partially_published, failed, indeterminate, needs_new_time. &#x60;indeterminate&#x60; means a restart interrupted the send and we cannot say whether it published. &#x60;needs_new_time&#x60; means the post was held (a connection to reconnect, an approval, a pause) more than 24 hours past its time, so it was not sent late: it waits as a draft for a new time.
     # @option opts [String] :channel Filter to posts that include this channel.
     # @option opts [String] :search Filter to posts whose caption, title, labels or external_id contain this text (case-insensitive).
     # @option opts [String] :label Filter to posts carrying ALL of these labels (comma-separated).
@@ -249,7 +249,7 @@ module Hermoso
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit 1-100, default 25.
     # @option opts [String] :starting_after A post id from a previous page; returns the page after it. An unknown cursor is an error, never a silent restart.
-    # @option opts [String] :status Filter: scheduled, processing, published, partially_published, failed, indeterminate. &#x60;indeterminate&#x60; means a restart interrupted the send and we cannot say whether it published.
+    # @option opts [String] :status Filter: scheduled, processing, published, partially_published, failed, indeterminate, needs_new_time. &#x60;indeterminate&#x60; means a restart interrupted the send and we cannot say whether it published. &#x60;needs_new_time&#x60; means the post was held (a connection to reconnect, an approval, a pause) more than 24 hours past its time, so it was not sent late: it waits as a draft for a new time.
     # @option opts [String] :channel Filter to posts that include this channel.
     # @option opts [String] :search Filter to posts whose caption, title, labels or external_id contain this text (case-insensitive).
     # @option opts [String] :label Filter to posts carrying ALL of these labels (comma-separated).

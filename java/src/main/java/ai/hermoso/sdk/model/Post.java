@@ -235,7 +235,7 @@ public class Post {
   }
 
   /**
-   * scheduled | processing | published | partially_published | failed | indeterminate. THIS SET MAY GROW — tolerate an unknown value. &#x60;indeterminate&#x60; means a restart interrupted the send and we cannot say whether it published: check the channel rather than assuming either way. &#x60;failed&#x60; is only ever used when we know nothing published.
+   * scheduled | processing | published | partially_published | failed | indeterminate. THIS SET MAY GROW — tolerate an unknown value. &#x60;indeterminate&#x60; means a restart interrupted the send and we cannot say whether it published: check the channel rather than assuming either way. &#x60;failed&#x60; is only ever used when we know nothing published. &#x60;needs_new_time&#x60; means it was held more than 24 hours past its time and was NOT sent: it waits as a draft (&#x60;needs_new_time.draft_id&#x60;) for a new time.
    * @return status
    */
   @javax.annotation.Nullable

@@ -94,7 +94,7 @@ pub struct ListPostsParams {
     pub limit: Option<i32>,
     /// A post id from a previous page; returns the page after it. An unknown cursor is an error, never a silent restart.
     pub starting_after: Option<String>,
-    /// Filter: scheduled, processing, published, partially_published, failed, indeterminate. `indeterminate` means a restart interrupted the send and we cannot say whether it published.
+    /// Filter: scheduled, processing, published, partially_published, failed, indeterminate, needs_new_time. `indeterminate` means a restart interrupted the send and we cannot say whether it published. `needs_new_time` means the post was held (a connection to reconnect, an approval, a pause) more than 24 hours past its time, so it was not sent late: it waits as a draft for a new time.
     pub status: Option<String>,
     /// Filter to posts that include this channel.
     pub channel: Option<String>,

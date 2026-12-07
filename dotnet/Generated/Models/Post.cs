@@ -94,7 +94,7 @@ namespace Hermoso.Sdk.Generated.Models
 #endif
         /// <summary>The scheduled_at property</summary>
         public DateTimeOffset? ScheduledAt { get; set; }
-        /// <summary>scheduled | processing | published | partially_published | failed | indeterminate. THIS SET MAY GROW — tolerate an unknown value. `indeterminate` means a restart interrupted the send and we cannot say whether it published: check the channel rather than assuming either way. `failed` is only ever used when we know nothing published.</summary>
+        /// <summary>scheduled | processing | published | partially_published | failed | indeterminate. THIS SET MAY GROW — tolerate an unknown value. `indeterminate` means a restart interrupted the send and we cannot say whether it published: check the channel rather than assuming either way. `failed` is only ever used when we know nothing published. `needs_new_time` means it was held more than 24 hours past its time and was NOT sent: it waits as a draft (`needs_new_time.draft_id`) for a new time.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Status { get; set; }

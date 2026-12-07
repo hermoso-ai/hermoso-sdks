@@ -928,7 +928,7 @@ public class PostsApi {
    * Scheduled and already-fired posts for this workspace, newest first. Cursor-paginated.
    * @param limit 1-100, default 25. (optional)
    * @param startingAfter A post id from a previous page; returns the page after it. An unknown cursor is an error, never a silent restart. (optional)
-   * @param status Filter: scheduled, processing, published, partially_published, failed, indeterminate. &#x60;indeterminate&#x60; means a restart interrupted the send and we cannot say whether it published. (optional)
+   * @param status Filter: scheduled, processing, published, partially_published, failed, indeterminate, needs_new_time. &#x60;indeterminate&#x60; means a restart interrupted the send and we cannot say whether it published. &#x60;needs_new_time&#x60; means the post was held (a connection to reconnect, an approval, a pause) more than 24 hours past its time, so it was not sent late: it waits as a draft for a new time. (optional)
    * @param channel Filter to posts that include this channel. (optional)
    * @param search Filter to posts whose caption, title, labels or external_id contain this text (case-insensitive). (optional)
    * @param label Filter to posts carrying ALL of these labels (comma-separated). (optional)
@@ -948,7 +948,7 @@ public class PostsApi {
    * Scheduled and already-fired posts for this workspace, newest first. Cursor-paginated.
    * @param limit 1-100, default 25. (optional)
    * @param startingAfter A post id from a previous page; returns the page after it. An unknown cursor is an error, never a silent restart. (optional)
-   * @param status Filter: scheduled, processing, published, partially_published, failed, indeterminate. &#x60;indeterminate&#x60; means a restart interrupted the send and we cannot say whether it published. (optional)
+   * @param status Filter: scheduled, processing, published, partially_published, failed, indeterminate, needs_new_time. &#x60;indeterminate&#x60; means a restart interrupted the send and we cannot say whether it published. &#x60;needs_new_time&#x60; means the post was held (a connection to reconnect, an approval, a pause) more than 24 hours past its time, so it was not sent late: it waits as a draft for a new time. (optional)
    * @param channel Filter to posts that include this channel. (optional)
    * @param search Filter to posts whose caption, title, labels or external_id contain this text (case-insensitive). (optional)
    * @param label Filter to posts carrying ALL of these labels (comma-separated). (optional)
@@ -970,7 +970,7 @@ public class PostsApi {
    * Scheduled and already-fired posts for this workspace, newest first. Cursor-paginated.
    * @param limit 1-100, default 25. (optional)
    * @param startingAfter A post id from a previous page; returns the page after it. An unknown cursor is an error, never a silent restart. (optional)
-   * @param status Filter: scheduled, processing, published, partially_published, failed, indeterminate. &#x60;indeterminate&#x60; means a restart interrupted the send and we cannot say whether it published. (optional)
+   * @param status Filter: scheduled, processing, published, partially_published, failed, indeterminate, needs_new_time. &#x60;indeterminate&#x60; means a restart interrupted the send and we cannot say whether it published. &#x60;needs_new_time&#x60; means the post was held (a connection to reconnect, an approval, a pause) more than 24 hours past its time, so it was not sent late: it waits as a draft for a new time. (optional)
    * @param channel Filter to posts that include this channel. (optional)
    * @param search Filter to posts whose caption, title, labels or external_id contain this text (case-insensitive). (optional)
    * @param label Filter to posts carrying ALL of these labels (comma-separated). (optional)
@@ -990,7 +990,7 @@ public class PostsApi {
    * Scheduled and already-fired posts for this workspace, newest first. Cursor-paginated.
    * @param limit 1-100, default 25. (optional)
    * @param startingAfter A post id from a previous page; returns the page after it. An unknown cursor is an error, never a silent restart. (optional)
-   * @param status Filter: scheduled, processing, published, partially_published, failed, indeterminate. &#x60;indeterminate&#x60; means a restart interrupted the send and we cannot say whether it published. (optional)
+   * @param status Filter: scheduled, processing, published, partially_published, failed, indeterminate, needs_new_time. &#x60;indeterminate&#x60; means a restart interrupted the send and we cannot say whether it published. &#x60;needs_new_time&#x60; means the post was held (a connection to reconnect, an approval, a pause) more than 24 hours past its time, so it was not sent late: it waits as a draft for a new time. (optional)
    * @param channel Filter to posts that include this channel. (optional)
    * @param search Filter to posts whose caption, title, labels or external_id contain this text (case-insensitive). (optional)
    * @param label Filter to posts carrying ALL of these labels (comma-separated). (optional)
@@ -1113,7 +1113,7 @@ public class PostsApi {
     @javax.annotation.Nullable
     private String startingAfter; // A post id from a previous page; returns the page after it. An unknown cursor is an error, never a silent restart. (optional)
     @javax.annotation.Nullable
-    private String status; // Filter: scheduled, processing, published, partially_published, failed, indeterminate. &#x60;indeterminate&#x60; means a restart interrupted the send and we cannot say whether it published. (optional)
+    private String status; // Filter: scheduled, processing, published, partially_published, failed, indeterminate, needs_new_time. &#x60;indeterminate&#x60; means a restart interrupted the send and we cannot say whether it published. &#x60;needs_new_time&#x60; means the post was held (a connection to reconnect, an approval, a pause) more than 24 hours past its time, so it was not sent late: it waits as a draft for a new time. (optional)
     @javax.annotation.Nullable
     private String channel; // Filter to posts that include this channel. (optional)
     @javax.annotation.Nullable

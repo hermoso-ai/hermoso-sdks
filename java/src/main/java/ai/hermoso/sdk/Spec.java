@@ -5,9 +5,9 @@ package ai.hermoso.sdk;
 public final class Spec {
   private Spec() {}
   /** sha256 of the OpenAPI document this client was generated from (sdks/openapi.json). */
-  public static final String SPEC_SHA256 = "be154c499d6ab82244e4e20abba56ec7e3d7997a9c3874f485c45b075e80bb4b";
+  public static final String SPEC_SHA256 = "055e08ed9aab24ad42809e34b51a6fcd39188af865c7539a60ea97a56f970f0c";
   /** The dated /v1 contract version that document describes. */
   public static final String CONTRACT_VERSION = "2026-08-26";
   /** This SDK's release. */
-  public static final String VERSION = "0.1.10";
+  public static final String VERSION = "0.1.11";
 }

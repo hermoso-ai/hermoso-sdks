@@ -3,10 +3,10 @@
 package hermoso
 
 // SpecSHA256 is the sha256 of the OpenAPI document this client was generated from (sdks/openapi.json).
-const SpecSHA256 = "be154c499d6ab82244e4e20abba56ec7e3d7997a9c3874f485c45b075e80bb4b"
+const SpecSHA256 = "055e08ed9aab24ad42809e34b51a6fcd39188af865c7539a60ea97a56f970f0c"
 
 // ContractVersion is the dated /v1 contract version that document describes.
 const ContractVersion = "2026-08-26"
 
-// Version is this SDK's release (the Go module tag is go/v0.1.10).
-const Version = "0.1.10"
+// Version is this SDK's release (the Go module tag is go/v0.1.11).
+const Version = "0.1.11"

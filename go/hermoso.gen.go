@@ -3865,7 +3865,7 @@ type Post struct {
 	RetryOf     *string    `json:"retry_of,omitempty"`
 	ScheduledAt *time.Time `json:"scheduled_at,omitempty"`
 
-	// Status scheduled | processing | published | partially_published | failed | indeterminate. THIS SET MAY GROW — tolerate an unknown value. `indeterminate` means a restart interrupted the send and we cannot say whether it published: check the channel rather than assuming either way. `failed` is only ever used when we know nothing published.
+	// Status scheduled | processing | published | partially_published | failed | indeterminate. THIS SET MAY GROW — tolerate an unknown value. `indeterminate` means a restart interrupted the send and we cannot say whether it published: check the channel rather than assuming either way. `failed` is only ever used when we know nothing published. `needs_new_time` means it was held more than 24 hours past its time and was NOT sent: it waits as a draft (`needs_new_time.draft_id`) for a new time.
 	Status *string `json:"status,omitempty"`
 
 	// StatusDetail Present when the status alone would mislead. Set for `indeterminate`.
@@ -5711,7 +5711,7 @@ type ListPostsParams struct {
 	// StartingAfter A post id from a previous page; returns the page after it. An unknown cursor is an error, never a silent restart.
 	StartingAfter *string `form:"starting_after,omitempty" json:"starting_after,omitempty"`
 
-	// Status Filter: scheduled, processing, published, partially_published, failed, indeterminate. `indeterminate` means a restart interrupted the send and we cannot say whether it published.
+	// Status Filter: scheduled, processing, published, partially_published, failed, indeterminate, needs_new_time. `indeterminate` means a restart interrupted the send and we cannot say whether it published. `needs_new_time` means the post was held (a connection to reconnect, an approval, a pause) more than 24 hours past its time, so it was not sent late: it waits as a draft for a new time.
 	Status *string `form:"status,omitempty" json:"status,omitempty"`
 
 	// Channel Filter to posts that include this channel.

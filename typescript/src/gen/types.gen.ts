@@ -68,7 +68,7 @@ export type Post = {
     object?: 'post';
     id?: string;
     /**
-     * scheduled | processing | published | partially_published | failed | indeterminate. THIS SET MAY GROW — tolerate an unknown value. `indeterminate` means a restart interrupted the send and we cannot say whether it published: check the channel rather than assuming either way. `failed` is only ever used when we know nothing published.
+     * scheduled | processing | published | partially_published | failed | indeterminate. THIS SET MAY GROW — tolerate an unknown value. `indeterminate` means a restart interrupted the send and we cannot say whether it published: check the channel rather than assuming either way. `failed` is only ever used when we know nothing published. `needs_new_time` means it was held more than 24 hours past its time and was NOT sent: it waits as a draft (`needs_new_time.draft_id`) for a new time.
      */
     status?: string;
     scheduled_at?: string;
@@ -2619,7 +2619,7 @@ export type ListPostsData = {
          */
         starting_after?: string;
         /**
-         * Filter: scheduled, processing, published, partially_published, failed, indeterminate. `indeterminate` means a restart interrupted the send and we cannot say whether it published.
+         * Filter: scheduled, processing, published, partially_published, failed, indeterminate, needs_new_time. `indeterminate` means a restart interrupted the send and we cannot say whether it published. `needs_new_time` means the post was held (a connection to reconnect, an approval, a pause) more than 24 hours past its time, so it was not sent late: it waits as a draft for a new time.
          */
         status?: string;
         /**
