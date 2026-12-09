@@ -20,7 +20,7 @@ module Hermoso
       @api_client = api_client
     end
     # Retrieve the credit balance
-    # This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. The Free plan publishes up to 10 posts on 3 channels (a post counts once, however many channels it goes to); every paid plan posts without a limit.
+    # This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. Every plan, Free included, has a monthly posting allowance far above normal use; `posting` and the plan limits show the account’s own.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :brand A brand id (&#x60;GET /v1/brands&#x60;) whose monthly credit limit to report in &#x60;limits&#x60;. Omit for the brand this key acts on.
     # @option opts [String] :x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result.
@@ -31,7 +31,7 @@ module Hermoso
     end
 
     # Retrieve the credit balance
-    # This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. The Free plan publishes up to 10 posts on 3 channels (a post counts once, however many channels it goes to); every paid plan posts without a limit.
+    # This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. Every plan, Free included, has a monthly posting allowance far above normal use; &#x60;posting&#x60; and the plan limits show the account’s own.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :brand A brand id (&#x60;GET /v1/brands&#x60;) whose monthly credit limit to report in &#x60;limits&#x60;. Omit for the brand this key acts on.
     # @option opts [String] :x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result.

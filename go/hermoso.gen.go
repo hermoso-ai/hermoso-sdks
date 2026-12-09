@@ -14908,7 +14908,7 @@ type ClientInterface interface {
 
 	// GetCredits Retrieve the credit balance
 	//
-	// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. The Free plan publishes up to 10 posts on 3 channels (a post counts once, however many channels it goes to); every paid plan posts without a limit.
+	// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. Every plan, Free included, has a monthly posting allowance far above normal use; `posting` and the plan limits show the account’s own.
 	//
 	// Corresponds with GET /v1/credits (the `GetCredits` operationId).
 	GetCredits(ctx context.Context, params *GetCreditsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -17601,7 +17601,7 @@ func (c *Client) DeleteConnection(ctx context.Context, provider string, params *
 
 // GetCredits Retrieve the credit balance
 //
-// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. The Free plan publishes up to 10 posts on 3 channels (a post counts once, however many channels it goes to); every paid plan posts without a limit.
+// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. Every plan, Free included, has a monthly posting allowance far above normal use; `posting` and the plan limits show the account’s own.
 //
 // Corresponds with GET /v1/credits (the `GetCredits` operationId).
 func (c *Client) GetCredits(ctx context.Context, params *GetCreditsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -30500,7 +30500,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCreditsWithResponse Retrieve the credit balance
 	//
-	// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. The Free plan publishes up to 10 posts on 3 channels (a post counts once, however many channels it goes to); every paid plan posts without a limit.
+	// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. Every plan, Free included, has a monthly posting allowance far above normal use; `posting` and the plan limits show the account’s own.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -42991,7 +42991,7 @@ func (c *ClientWithResponses) DeleteConnectionWithResponse(ctx context.Context, 
 
 // GetCreditsWithResponse Retrieve the credit balance
 //
-// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. The Free plan publishes up to 10 posts on 3 channels (a post counts once, however many channels it goes to); every paid plan posts without a limit.
+// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. Every plan, Free included, has a monthly posting allowance far above normal use; `posting` and the plan limits show the account’s own.
 //
 // Returns a wrapper object for the known response body format(s).
 //

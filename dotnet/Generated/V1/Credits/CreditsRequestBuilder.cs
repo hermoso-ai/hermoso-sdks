@@ -34,7 +34,7 @@ namespace Hermoso.Sdk.Generated.V1.Credits
         {
         }
         /// <summary>
-        /// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. The Free plan publishes up to 10 posts on 3 channels (a post counts once, however many channels it goes to); every paid plan posts without a limit.
+        /// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. Every plan, Free included, has a monthly posting allowance far above normal use; `posting` and the plan limits show the account’s own.
         /// </summary>
         /// <returns>A <see cref="global::Hermoso.Sdk.Generated.Models.Credits"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace Hermoso.Sdk.Generated.V1.Credits
             return await RequestAdapter.SendAsync<global::Hermoso.Sdk.Generated.Models.Credits>(requestInfo, global::Hermoso.Sdk.Generated.Models.Credits.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. The Free plan publishes up to 10 posts on 3 channels (a post counts once, however many channels it goes to); every paid plan posts without a limit.
+        /// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. Every plan, Free included, has a monthly posting allowance far above normal use; `posting` and the plan limits show the account’s own.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -91,7 +91,7 @@ namespace Hermoso.Sdk.Generated.V1.Credits
             return new global::Hermoso.Sdk.Generated.V1.Credits.CreditsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. The Free plan publishes up to 10 posts on 3 channels (a post counts once, however many channels it goes to); every paid plan posts without a limit.
+        /// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. Every plan, Free included, has a monthly posting allowance far above normal use; `posting` and the plan limits show the account’s own.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CreditsRequestBuilderGetQueryParameters 

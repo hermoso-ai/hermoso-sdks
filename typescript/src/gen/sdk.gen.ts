@@ -111,7 +111,7 @@ export const createMedia = <ThrowOnError extends boolean = false>(options?: Opti
 /**
  * Retrieve the credit balance
  *
- * This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. The Free plan publishes up to 10 posts on 3 channels (a post counts once, however many channels it goes to); every paid plan posts without a limit.
+ * This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. Every plan, Free included, has a monthly posting allowance far above normal use; `posting` and the plan limits show the account’s own.
  */
 export const getCredits = <ThrowOnError extends boolean = false>(options?: Options<GetCreditsData, ThrowOnError>): RequestResult<GetCreditsResponses, GetCreditsErrors, ThrowOnError> => (options?.client ?? client).get<GetCreditsResponses, GetCreditsErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],

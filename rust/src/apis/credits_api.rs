@@ -22,7 +22,7 @@ pub trait CreditsApi: Send + Sync {
 
     /// GET /v1/credits
     ///
-    /// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. The Free plan publishes up to 10 posts on 3 channels (a post counts once, however many channels it goes to); every paid plan posts without a limit.
+    /// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. Every plan, Free included, has a monthly posting allowance far above normal use; `posting` and the plan limits show the account’s own.
     async fn get_credits(&self,  params: GetCreditsParams ) -> Result<models::Credits, Error<GetCreditsError>>;
 }
 
@@ -50,7 +50,7 @@ pub struct GetCreditsParams {
 
 #[async_trait]
 impl CreditsApi for CreditsApiClient {
-    /// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. The Free plan publishes up to 10 posts on 3 channels (a post counts once, however many channels it goes to); every paid plan posts without a limit.
+    /// This workspace’s Hermoso credit balance and plan. Publishing and scheduling cost no credits; generation does. Every plan, Free included, has a monthly posting allowance far above normal use; `posting` and the plan limits show the account’s own.
     async fn get_credits(&self,  params: GetCreditsParams ) -> Result<models::Credits, Error<GetCreditsError>> {
         
         let GetCreditsParams {
