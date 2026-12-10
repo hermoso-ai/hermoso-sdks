@@ -2481,6 +2481,10 @@ export type ConnectLinkCreate = {
      * true shows your saved welcome screen on this link, false shows the plain page; omitted follows the screen’s showByDefault.
      */
     welcome?: boolean;
+    /**
+     * full (default): create, change and pause ads, plus reporting. reporting: Read only, for meta, linkedin and pinterest_ads: view and report only, can’t create, change or spend. Your customer sees a permission screen that only reads. Refused for any other provider.
+     */
+    access?: 'full' | 'reporting';
 };
 
 export type ConnectLink = {
@@ -2507,6 +2511,10 @@ export type ConnectLink = {
      * Your own customer id, when the link was created with one.
      */
     external_id?: string;
+    /**
+     * The access the link asks for: full, or reporting (read-only consent).
+     */
+    access?: 'full' | 'reporting';
     /**
      * True for Facebook/Instagram (meta) and LinkedIn: choose which Pages the brand may use with list_connector_accounts + set_connector_accounts before posting.
      */

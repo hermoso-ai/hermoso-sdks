@@ -63,7 +63,8 @@ class ConnectLinkCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
         'state' => 'string',
         'expires_in_minutes' => 'int',
         'external_id' => 'string',
-        'welcome' => 'bool'
+        'welcome' => 'bool',
+        'access' => 'string'
     ];
 
     /**
@@ -79,7 +80,8 @@ class ConnectLinkCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
         'state' => null,
         'expires_in_minutes' => null,
         'external_id' => null,
-        'welcome' => null
+        'welcome' => null,
+        'access' => null
     ];
 
     /**
@@ -93,7 +95,8 @@ class ConnectLinkCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
         'state' => false,
         'expires_in_minutes' => false,
         'external_id' => false,
-        'welcome' => false
+        'welcome' => false,
+        'access' => false
     ];
 
     /**
@@ -187,7 +190,8 @@ class ConnectLinkCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
         'state' => 'state',
         'expires_in_minutes' => 'expires_in_minutes',
         'external_id' => 'external_id',
-        'welcome' => 'welcome'
+        'welcome' => 'welcome',
+        'access' => 'access'
     ];
 
     /**
@@ -201,7 +205,8 @@ class ConnectLinkCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
         'state' => 'setState',
         'expires_in_minutes' => 'setExpiresInMinutes',
         'external_id' => 'setExternalId',
-        'welcome' => 'setWelcome'
+        'welcome' => 'setWelcome',
+        'access' => 'setAccess'
     ];
 
     /**
@@ -215,7 +220,8 @@ class ConnectLinkCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
         'state' => 'getState',
         'expires_in_minutes' => 'getExpiresInMinutes',
         'external_id' => 'getExternalId',
-        'welcome' => 'getWelcome'
+        'welcome' => 'getWelcome',
+        'access' => 'getAccess'
     ];
 
     /**
@@ -259,6 +265,23 @@ class ConnectLinkCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
         return self::$openAPIModelName;
     }
 
+    public const ACCESS_FULL = 'full';
+    public const ACCESS_REPORTING = 'reporting';
+    public const ACCESS_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getAccessAllowableValues()
+    {
+        return [
+            self::ACCESS_FULL,
+            self::ACCESS_REPORTING,
+            self::ACCESS_UNKNOWN_DEFAULT_OPEN_API,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -281,6 +304,7 @@ class ConnectLinkCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('expires_in_minutes', $data ?? [], null);
         $this->setIfExists('external_id', $data ?? [], null);
         $this->setIfExists('welcome', $data ?? [], null);
+        $this->setIfExists('access', $data ?? [], null);
     }
 
     /**
@@ -319,6 +343,15 @@ class ConnectLinkCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
 
         if (!is_null($this->container['expires_in_minutes']) && ($this->container['expires_in_minutes'] < 5)) {
             $invalidProperties[] = "invalid value for 'expires_in_minutes', must be bigger than or equal to 5.";
+        }
+
+        $allowedValues = $this->getAccessAllowableValues();
+        if (!is_null($this->container['access']) && !in_array($this->container['access'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'access', must be one of '%s'",
+                $this->container['access'],
+                implode("', '", $allowedValues)
+            );
         }
 
         return $invalidProperties;
@@ -501,6 +534,37 @@ class ConnectLinkCreate implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable welcome cannot be null');
         }
         $this->container['welcome'] = $welcome;
+
+        return $this;
+    }
+
+    /**
+     * Gets access
+     *
+     * @return string|null
+     */
+    public function getAccess()
+    {
+        return $this->container['access'];
+    }
+
+    /**
+     * Sets access
+     *
+     * @param string|null $access full (default): create, change and pause ads, plus reporting. reporting: Read only, for meta, linkedin and pinterest_ads: view and report only, can’t create, change or spend. Your customer sees a permission screen that only reads. Refused for any other provider.
+     *
+     * @return self
+     */
+    public function setAccess($access)
+    {
+        if (is_null($access)) {
+            throw new \InvalidArgumentException('non-nullable access cannot be null');
+        }
+        $allowedValues = $this->getAccessAllowableValues();
+        if (!in_array($access, $allowedValues, true)) {
+            $access = self::ACCESS_UNKNOWN_DEFAULT_OPEN_API;
+        }
+        $this->container['access'] = $access;
 
         return $this;
     }

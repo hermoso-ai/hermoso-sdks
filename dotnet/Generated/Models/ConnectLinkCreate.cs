@@ -12,6 +12,8 @@ namespace Hermoso.Sdk.Generated.Models
     public partial class ConnectLinkCreate : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>full (default): create, change and pause ads, plus reporting. reporting: Read only, for meta, linkedin and pinterest_ads: view and report only, can’t create, change or spend. Your customer sees a permission screen that only reads. Refused for any other provider.</summary>
+        public global::Hermoso.Sdk.Generated.Models.ConnectLinkCreate_access? Access { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Default 60, at most 2880 (48 hours).</summary>
@@ -75,6 +77,7 @@ namespace Hermoso.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "access", n => { Access = n.GetEnumValue<global::Hermoso.Sdk.Generated.Models.ConnectLinkCreate_access>(); } },
                 { "expires_in_minutes", n => { ExpiresInMinutes = n.GetIntValue(); } },
                 { "external_id", n => { ExternalId = n.GetStringValue(); } },
                 { "provider", n => { Provider = n.GetStringValue(); } },
@@ -90,6 +93,7 @@ namespace Hermoso.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::Hermoso.Sdk.Generated.Models.ConnectLinkCreate_access>("access", Access);
             writer.WriteIntValue("expires_in_minutes", ExpiresInMinutes);
             writer.WriteStringValue("external_id", ExternalId);
             writer.WriteStringValue("provider", Provider);

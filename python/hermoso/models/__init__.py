@@ -127,8 +127,10 @@ from .clone_quote_request import CloneQuoteRequest
 from .clone_quote_request_type import CloneQuoteRequestType
 from .clone_quote_step import CloneQuoteStep
 from .connect_link import ConnectLink
+from .connect_link_access import ConnectLinkAccess
 from .connect_link_account_type_0 import ConnectLinkAccountType0
 from .connect_link_create import ConnectLinkCreate
+from .connect_link_create_access import ConnectLinkCreateAccess
 from .connect_link_error_type_0 import ConnectLinkErrorType0
 from .connect_link_object import ConnectLinkObject
 from .connect_link_status import ConnectLinkStatus
@@ -590,8 +592,10 @@ __all__ = (
     "ConnectionListObject",
     "ConnectionObject",
     "ConnectLink",
+    "ConnectLinkAccess",
     "ConnectLinkAccountType0",
     "ConnectLinkCreate",
+    "ConnectLinkCreateAccess",
     "ConnectLinkErrorType0",
     "ConnectLinkObject",
     "ConnectLinkStatus",

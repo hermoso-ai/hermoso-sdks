@@ -71,6 +71,7 @@ class ConnectLink implements ModelInterface, ArrayAccess, \JsonSerializable
         'connected_at' => '\DateTime',
         'account' => '\Hermoso\Model\ConnectLinkAccount',
         'external_id' => 'string',
+        'access' => 'string',
         'account_selection_required' => 'bool',
         'error' => '\Hermoso\Model\ConnectLinkError'
     ];
@@ -96,6 +97,7 @@ class ConnectLink implements ModelInterface, ArrayAccess, \JsonSerializable
         'connected_at' => 'date-time',
         'account' => null,
         'external_id' => null,
+        'access' => null,
         'account_selection_required' => null,
         'error' => null
     ];
@@ -119,6 +121,7 @@ class ConnectLink implements ModelInterface, ArrayAccess, \JsonSerializable
         'connected_at' => false,
         'account' => false,
         'external_id' => false,
+        'access' => false,
         'account_selection_required' => false,
         'error' => false
     ];
@@ -222,6 +225,7 @@ class ConnectLink implements ModelInterface, ArrayAccess, \JsonSerializable
         'connected_at' => 'connected_at',
         'account' => 'account',
         'external_id' => 'external_id',
+        'access' => 'access',
         'account_selection_required' => 'account_selection_required',
         'error' => 'error'
     ];
@@ -245,6 +249,7 @@ class ConnectLink implements ModelInterface, ArrayAccess, \JsonSerializable
         'connected_at' => 'setConnectedAt',
         'account' => 'setAccount',
         'external_id' => 'setExternalId',
+        'access' => 'setAccess',
         'account_selection_required' => 'setAccountSelectionRequired',
         'error' => 'setError'
     ];
@@ -268,6 +273,7 @@ class ConnectLink implements ModelInterface, ArrayAccess, \JsonSerializable
         'connected_at' => 'getConnectedAt',
         'account' => 'getAccount',
         'external_id' => 'getExternalId',
+        'access' => 'getAccess',
         'account_selection_required' => 'getAccountSelectionRequired',
         'error' => 'getError'
     ];
@@ -323,6 +329,9 @@ class ConnectLink implements ModelInterface, ArrayAccess, \JsonSerializable
     public const STATUS_EXPIRED = 'expired';
     public const STATUS_REVOKED = 'revoked';
     public const STATUS_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
+    public const ACCESS_FULL = 'full';
+    public const ACCESS_REPORTING = 'reporting';
+    public const ACCESS_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
     /**
      * Gets allowable values of the enum
@@ -357,6 +366,20 @@ class ConnectLink implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getAccessAllowableValues()
+    {
+        return [
+            self::ACCESS_FULL,
+            self::ACCESS_REPORTING,
+            self::ACCESS_UNKNOWN_DEFAULT_OPEN_API,
+        ];
+    }
+
+    /**
      * Associative array for storing property values
      *
      * @var mixed[]
@@ -384,6 +407,7 @@ class ConnectLink implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('connected_at', $data ?? [], null);
         $this->setIfExists('account', $data ?? [], null);
         $this->setIfExists('external_id', $data ?? [], null);
+        $this->setIfExists('access', $data ?? [], null);
         $this->setIfExists('account_selection_required', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
     }
@@ -429,6 +453,15 @@ class ConnectLink implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'status', must be one of '%s'",
                 $this->container['status'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getAccessAllowableValues();
+        if (!is_null($this->container['access']) && !in_array($this->container['access'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'access', must be one of '%s'",
+                $this->container['access'],
                 implode("', '", $allowedValues)
             );
         }
@@ -803,6 +836,37 @@ class ConnectLink implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable external_id cannot be null');
         }
         $this->container['external_id'] = $external_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets access
+     *
+     * @return string|null
+     */
+    public function getAccess()
+    {
+        return $this->container['access'];
+    }
+
+    /**
+     * Sets access
+     *
+     * @param string|null $access The access the link asks for: full, or reporting (read-only consent).
+     *
+     * @return self
+     */
+    public function setAccess($access)
+    {
+        if (is_null($access)) {
+            throw new \InvalidArgumentException('non-nullable access cannot be null');
+        }
+        $allowedValues = $this->getAccessAllowableValues();
+        if (!in_array($access, $allowedValues, true)) {
+            $access = self::ACCESS_UNKNOWN_DEFAULT_OPEN_API;
+        }
+        $this->container['access'] = $access;
 
         return $this;
     }

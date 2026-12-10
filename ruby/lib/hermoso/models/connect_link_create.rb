@@ -33,6 +33,31 @@ module Hermoso
     # true shows your saved welcome screen on this link, false shows the plain page; omitted follows the screen’s showByDefault.
     attr_accessor :welcome
 
+    # full (default): create, change and pause ads, plus reporting. reporting: Read only, for meta, linkedin and pinterest_ads: view and report only, can’t create, change or spend. Your customer sees a permission screen that only reads. Refused for any other provider.
+    attr_accessor :access
+
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -41,7 +66,8 @@ module Hermoso
         :'state' => :'state',
         :'expires_in_minutes' => :'expires_in_minutes',
         :'external_id' => :'external_id',
-        :'welcome' => :'welcome'
+        :'welcome' => :'welcome',
+        :'access' => :'access'
       }
     end
 
@@ -63,7 +89,8 @@ module Hermoso
         :'state' => :'String',
         :'expires_in_minutes' => :'Integer',
         :'external_id' => :'String',
-        :'welcome' => :'Boolean'
+        :'welcome' => :'Boolean',
+        :'access' => :'String'
       }
     end
 
@@ -124,6 +151,10 @@ module Hermoso
       if attributes.key?(:'welcome')
         self.welcome = attributes[:'welcome']
       end
+
+      if attributes.key?(:'access')
+        self.access = attributes[:'access']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -153,6 +184,8 @@ module Hermoso
       return false if @provider.nil?
       return false if !@expires_in_minutes.nil? && @expires_in_minutes > 2880
       return false if !@expires_in_minutes.nil? && @expires_in_minutes < 5
+      access_validator = EnumAttributeValidator.new('String', ["full", "reporting", "unknown_default_open_api"])
+      return false unless access_validator.valid?(@access)
       true
     end
 
@@ -184,6 +217,14 @@ module Hermoso
       @expires_in_minutes = expires_in_minutes
     end
 
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] access Object to be assigned
+    def access=(access)
+      validator = EnumAttributeValidator.new('String', ["full", "reporting", "unknown_default_open_api"])
+      access = 'unknown_default_open_api' unless validator.valid?(access)
+      @access = access
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -194,7 +235,8 @@ module Hermoso
           state == o.state &&
           expires_in_minutes == o.expires_in_minutes &&
           external_id == o.external_id &&
-          welcome == o.welcome
+          welcome == o.welcome &&
+          access == o.access
     end
 
     # @see the `==` method
@@ -206,7 +248,7 @@ module Hermoso
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [provider, redirect_url, state, expires_in_minutes, external_id, welcome].hash
+      [provider, redirect_url, state, expires_in_minutes, external_id, welcome, access].hash
     end
 
     # Builds the object from hash

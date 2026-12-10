@@ -43,6 +43,9 @@ module Hermoso
     # Your own customer id, when the link was created with one.
     attr_accessor :external_id
 
+    # The access the link asks for: full, or reporting (read-only consent).
+    attr_accessor :access
+
     # True for Facebook/Instagram (meta) and LinkedIn: choose which Pages the brand may use with list_connector_accounts + set_connector_accounts before posting.
     attr_accessor :account_selection_required
 
@@ -86,6 +89,7 @@ module Hermoso
         :'connected_at' => :'connected_at',
         :'account' => :'account',
         :'external_id' => :'external_id',
+        :'access' => :'access',
         :'account_selection_required' => :'account_selection_required',
         :'error' => :'error'
       }
@@ -117,6 +121,7 @@ module Hermoso
         :'connected_at' => :'Time',
         :'account' => :'ConnectLinkAccount',
         :'external_id' => :'String',
+        :'access' => :'String',
         :'account_selection_required' => :'Boolean',
         :'error' => :'ConnectLinkError'
       }
@@ -206,6 +211,10 @@ module Hermoso
         self.external_id = attributes[:'external_id']
       end
 
+      if attributes.key?(:'access')
+        self.access = attributes[:'access']
+      end
+
       if attributes.key?(:'account_selection_required')
         self.account_selection_required = attributes[:'account_selection_required']
       end
@@ -231,6 +240,8 @@ module Hermoso
       return false unless object_validator.valid?(@object)
       status_validator = EnumAttributeValidator.new('String', ["pending", "opened", "connected", "cancelled", "failed", "expired", "revoked", "unknown_default_open_api"])
       return false unless status_validator.valid?(@status)
+      access_validator = EnumAttributeValidator.new('String', ["full", "reporting", "unknown_default_open_api"])
+      return false unless access_validator.valid?(@access)
       true
     end
 
@@ -248,6 +259,14 @@ module Hermoso
       validator = EnumAttributeValidator.new('String', ["pending", "opened", "connected", "cancelled", "failed", "expired", "revoked", "unknown_default_open_api"])
       status = 'unknown_default_open_api' unless validator.valid?(status)
       @status = status
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] access Object to be assigned
+    def access=(access)
+      validator = EnumAttributeValidator.new('String', ["full", "reporting", "unknown_default_open_api"])
+      access = 'unknown_default_open_api' unless validator.valid?(access)
+      @access = access
     end
 
     # Checks equality by comparing each attribute.
@@ -268,6 +287,7 @@ module Hermoso
           connected_at == o.connected_at &&
           account == o.account &&
           external_id == o.external_id &&
+          access == o.access &&
           account_selection_required == o.account_selection_required &&
           error == o.error
     end
@@ -281,7 +301,7 @@ module Hermoso
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [object, id, url, provider, brand, status, redirect_url, state, created_at, expires_at, connected_at, account, external_id, account_selection_required, error].hash
+      [object, id, url, provider, brand, status, redirect_url, state, created_at, expires_at, connected_at, account, external_id, access, account_selection_required, error].hash
     end
 
     # Builds the object from hash

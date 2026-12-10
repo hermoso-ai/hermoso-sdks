@@ -504,6 +504,24 @@ func (e CloneQuoteRequestType) Valid() bool {
 	}
 }
 
+// Defines values for ConnectLinkAccess.
+const (
+	ConnectLinkAccessFull      ConnectLinkAccess = "full"
+	ConnectLinkAccessReporting ConnectLinkAccess = "reporting"
+)
+
+// Valid indicates whether the value is a known member of the ConnectLinkAccess enum.
+func (e ConnectLinkAccess) Valid() bool {
+	switch e {
+	case ConnectLinkAccessFull:
+		return true
+	case ConnectLinkAccessReporting:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ConnectLinkObject.
 const (
 	ConnectLinkObjectConnectLink ConnectLinkObject = "connect_link"
@@ -546,6 +564,24 @@ func (e ConnectLinkStatus) Valid() bool {
 	case ConnectLinkStatusPending:
 		return true
 	case ConnectLinkStatusRevoked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConnectLinkCreateAccess.
+const (
+	ConnectLinkCreateAccessFull      ConnectLinkCreateAccess = "full"
+	ConnectLinkCreateAccessReporting ConnectLinkCreateAccess = "reporting"
+)
+
+// Valid indicates whether the value is a known member of the ConnectLinkCreateAccess enum.
+func (e ConnectLinkCreateAccess) Valid() bool {
+	switch e {
+	case ConnectLinkCreateAccessFull:
+		return true
+	case ConnectLinkCreateAccessReporting:
 		return true
 	default:
 		return false
@@ -2698,6 +2734,8 @@ type CloneQuoteStep struct {
 
 // ConnectLink defines model for ConnectLink.
 type ConnectLink struct {
+	// Access The access the link asks for: full, or reporting (read-only consent).
+	Access  *ConnectLinkAccess `json:"access,omitempty"`
 	Account *struct {
 		Handle *string `json:"handle,omitempty"`
 		Id     *string `json:"id,omitempty"`
@@ -2728,6 +2766,9 @@ type ConnectLink struct {
 	Url *string `json:"url,omitempty"`
 }
 
+// ConnectLinkAccess The access the link asks for: full, or reporting (read-only consent).
+type ConnectLinkAccess string
+
 // ConnectLinkObject defines model for ConnectLink.Object.
 type ConnectLinkObject string
 
@@ -2736,6 +2777,9 @@ type ConnectLinkStatus string
 
 // ConnectLinkCreate defines model for ConnectLinkCreate.
 type ConnectLinkCreate struct {
+	// Access full (default): create, change and pause ads, plus reporting. reporting: Read only, for meta, linkedin and pinterest_ads: view and report only, can’t create, change or spend. Your customer sees a permission screen that only reads. Refused for any other provider.
+	Access *ConnectLinkCreateAccess `json:"access,omitempty"`
+
 	// ExpiresInMinutes Default 60, at most 2880 (48 hours).
 	ExpiresInMinutes *int `json:"expires_in_minutes,omitempty"`
 
@@ -2754,6 +2798,9 @@ type ConnectLinkCreate struct {
 	// Welcome true shows your saved welcome screen on this link, false shows the plain page; omitted follows the screen’s showByDefault.
 	Welcome *bool `json:"welcome,omitempty"`
 }
+
+// ConnectLinkCreateAccess full (default): create, change and pause ads, plus reporting. reporting: Read only, for meta, linkedin and pinterest_ads: view and report only, can’t create, change or spend. Your customer sees a permission screen that only reads. Refused for any other provider.
+type ConnectLinkCreateAccess string
 
 // ConnectRedirects defines model for ConnectRedirects.
 type ConnectRedirects struct {

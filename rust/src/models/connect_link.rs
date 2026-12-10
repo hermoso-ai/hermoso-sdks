@@ -41,6 +41,9 @@ pub struct ConnectLink {
     /// Your own customer id, when the link was created with one.
     #[serde(rename = "external_id", skip_serializing_if = "Option::is_none")]
     pub external_id: Option<String>,
+    /// The access the link asks for: full, or reporting (read-only consent).
+    #[serde(rename = "access", skip_serializing_if = "Option::is_none")]
+    pub access: Option<Access>,
     /// True for Facebook/Instagram (meta) and LinkedIn: choose which Pages the brand may use with list_connector_accounts + set_connector_accounts before posting.
     #[serde(rename = "account_selection_required", skip_serializing_if = "Option::is_none")]
     pub account_selection_required: Option<bool>,
@@ -64,6 +67,7 @@ impl ConnectLink {
             connected_at: None,
             account: None,
             external_id: None,
+            access: None,
             account_selection_required: None,
             error: None,
         }
@@ -107,6 +111,22 @@ pub enum Status {
 impl Default for Status {
     fn default() -> Status {
         Self::Pending
+    }
+}
+/// The access the link asks for: full, or reporting (read-only consent).
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Access {
+    #[serde(rename = "full")]
+    Full,
+    #[serde(rename = "reporting")]
+    Reporting,
+    #[serde(other)]
+    UnknownDefaultOpenApi,
+}
+
+impl Default for Access {
+    fn default() -> Access {
+        Self::Full
     }
 }
 

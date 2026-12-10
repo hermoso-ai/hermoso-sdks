@@ -38,7 +38,8 @@ import ai.hermoso.sdk.ApiClient;
   ConnectLinkCreate.JSON_PROPERTY_STATE,
   ConnectLinkCreate.JSON_PROPERTY_EXPIRES_IN_MINUTES,
   ConnectLinkCreate.JSON_PROPERTY_EXTERNAL_ID,
-  ConnectLinkCreate.JSON_PROPERTY_WELCOME
+  ConnectLinkCreate.JSON_PROPERTY_WELCOME,
+  ConnectLinkCreate.JSON_PROPERTY_ACCESS
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
 public class ConnectLinkCreate {
@@ -65,6 +66,47 @@ public class ConnectLinkCreate {
   public static final String JSON_PROPERTY_WELCOME = "welcome";
   @javax.annotation.Nullable
   private Boolean welcome;
+
+  /**
+   * full (default): create, change and pause ads, plus reporting. reporting: Read only, for meta, linkedin and pinterest_ads: view and report only, can’t create, change or spend. Your customer sees a permission screen that only reads. Refused for any other provider.
+   */
+  public enum AccessEnum {
+    FULL(String.valueOf("full")),
+    
+    REPORTING(String.valueOf("reporting")),
+    
+    UNKNOWN_DEFAULT_OPEN_API(String.valueOf("unknown_default_open_api"));
+
+    private String value;
+
+    AccessEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static AccessEnum fromValue(String value) {
+      for (AccessEnum b : AccessEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+  }
+
+  public static final String JSON_PROPERTY_ACCESS = "access";
+  @javax.annotation.Nullable
+  private AccessEnum access;
 
   public ConnectLinkCreate() { 
   }
@@ -215,6 +257,30 @@ public class ConnectLinkCreate {
   }
 
 
+  public ConnectLinkCreate access(@javax.annotation.Nullable AccessEnum access) {
+    this.access = access;
+    return this;
+  }
+
+  /**
+   * full (default): create, change and pause ads, plus reporting. reporting: Read only, for meta, linkedin and pinterest_ads: view and report only, can’t create, change or spend. Your customer sees a permission screen that only reads. Refused for any other provider.
+   * @return access
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_ACCESS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public AccessEnum getAccess() {
+    return access;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ACCESS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAccess(@javax.annotation.Nullable AccessEnum access) {
+    this.access = access;
+  }
+
+
   /**
    * Return true if this ConnectLinkCreate object is equal to o.
    */
@@ -232,12 +298,13 @@ public class ConnectLinkCreate {
         Objects.equals(this.state, connectLinkCreate.state) &&
         Objects.equals(this.expiresInMinutes, connectLinkCreate.expiresInMinutes) &&
         Objects.equals(this.externalId, connectLinkCreate.externalId) &&
-        Objects.equals(this.welcome, connectLinkCreate.welcome);
+        Objects.equals(this.welcome, connectLinkCreate.welcome) &&
+        Objects.equals(this.access, connectLinkCreate.access);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(provider, redirectUrl, state, expiresInMinutes, externalId, welcome);
+    return Objects.hash(provider, redirectUrl, state, expiresInMinutes, externalId, welcome, access);
   }
 
   @Override
@@ -250,6 +317,7 @@ public class ConnectLinkCreate {
     sb.append("    expiresInMinutes: ").append(toIndentedString(expiresInMinutes)).append("\n");
     sb.append("    externalId: ").append(toIndentedString(externalId)).append("\n");
     sb.append("    welcome: ").append(toIndentedString(welcome)).append("\n");
+    sb.append("    access: ").append(toIndentedString(access)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -322,6 +390,11 @@ public class ConnectLinkCreate {
     // add `welcome` to the URL query string
     if (getWelcome() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%swelcome%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getWelcome()))));
+    }
+
+    // add `access` to the URL query string
+    if (getAccess() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%saccess%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getAccess()))));
     }
 
     return joiner.toString();

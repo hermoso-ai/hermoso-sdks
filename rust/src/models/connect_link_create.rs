@@ -31,6 +31,9 @@ pub struct ConnectLinkCreate {
     /// true shows your saved welcome screen on this link, false shows the plain page; omitted follows the screen’s showByDefault.
     #[serde(rename = "welcome", skip_serializing_if = "Option::is_none")]
     pub welcome: Option<bool>,
+    /// full (default): create, change and pause ads, plus reporting. reporting: Read only, for meta, linkedin and pinterest_ads: view and report only, can’t create, change or spend. Your customer sees a permission screen that only reads. Refused for any other provider.
+    #[serde(rename = "access", skip_serializing_if = "Option::is_none")]
+    pub access: Option<Access>,
 }
 
 impl ConnectLinkCreate {
@@ -42,7 +45,24 @@ impl ConnectLinkCreate {
             expires_in_minutes: None,
             external_id: None,
             welcome: None,
+            access: None,
         }
+    }
+}
+/// full (default): create, change and pause ads, plus reporting. reporting: Read only, for meta, linkedin and pinterest_ads: view and report only, can’t create, change or spend. Your customer sees a permission screen that only reads. Refused for any other provider.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Access {
+    #[serde(rename = "full")]
+    Full,
+    #[serde(rename = "reporting")]
+    Reporting,
+    #[serde(other)]
+    UnknownDefaultOpenApi,
+}
+
+impl Default for Access {
+    fn default() -> Access {
+        Self::Full
     }
 }
 

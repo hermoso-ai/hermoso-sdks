@@ -49,6 +49,7 @@ import ai.hermoso.sdk.ApiClient;
   ConnectLink.JSON_PROPERTY_CONNECTED_AT,
   ConnectLink.JSON_PROPERTY_ACCOUNT,
   ConnectLink.JSON_PROPERTY_EXTERNAL_ID,
+  ConnectLink.JSON_PROPERTY_ACCESS,
   ConnectLink.JSON_PROPERTY_ACCOUNT_SELECTION_REQUIRED,
   ConnectLink.JSON_PROPERTY_ERROR
 })
@@ -187,6 +188,47 @@ public class ConnectLink {
   public static final String JSON_PROPERTY_EXTERNAL_ID = "external_id";
   @javax.annotation.Nullable
   private String externalId;
+
+  /**
+   * The access the link asks for: full, or reporting (read-only consent).
+   */
+  public enum AccessEnum {
+    FULL(String.valueOf("full")),
+    
+    REPORTING(String.valueOf("reporting")),
+    
+    UNKNOWN_DEFAULT_OPEN_API(String.valueOf("unknown_default_open_api"));
+
+    private String value;
+
+    AccessEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static AccessEnum fromValue(String value) {
+      for (AccessEnum b : AccessEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      return UNKNOWN_DEFAULT_OPEN_API;
+    }
+  }
+
+  public static final String JSON_PROPERTY_ACCESS = "access";
+  @javax.annotation.Nullable
+  private AccessEnum access;
 
   public static final String JSON_PROPERTY_ACCOUNT_SELECTION_REQUIRED = "account_selection_required";
   @javax.annotation.Nullable
@@ -511,6 +553,30 @@ public class ConnectLink {
   }
 
 
+  public ConnectLink access(@javax.annotation.Nullable AccessEnum access) {
+    this.access = access;
+    return this;
+  }
+
+  /**
+   * The access the link asks for: full, or reporting (read-only consent).
+   * @return access
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_ACCESS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public AccessEnum getAccess() {
+    return access;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ACCESS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAccess(@javax.annotation.Nullable AccessEnum access) {
+    this.access = access;
+  }
+
+
   public ConnectLink accountSelectionRequired(@javax.annotation.Nullable Boolean accountSelectionRequired) {
     this.accountSelectionRequired = accountSelectionRequired;
     return this;
@@ -584,13 +650,14 @@ public class ConnectLink {
         Objects.equals(this.connectedAt, connectLink.connectedAt) &&
         Objects.equals(this.account, connectLink.account) &&
         Objects.equals(this.externalId, connectLink.externalId) &&
+        Objects.equals(this.access, connectLink.access) &&
         Objects.equals(this.accountSelectionRequired, connectLink.accountSelectionRequired) &&
         Objects.equals(this.error, connectLink.error);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(_object, id, url, provider, brand, status, redirectUrl, state, createdAt, expiresAt, connectedAt, account, externalId, accountSelectionRequired, error);
+    return Objects.hash(_object, id, url, provider, brand, status, redirectUrl, state, createdAt, expiresAt, connectedAt, account, externalId, access, accountSelectionRequired, error);
   }
 
   @Override
@@ -610,6 +677,7 @@ public class ConnectLink {
     sb.append("    connectedAt: ").append(toIndentedString(connectedAt)).append("\n");
     sb.append("    account: ").append(toIndentedString(account)).append("\n");
     sb.append("    externalId: ").append(toIndentedString(externalId)).append("\n");
+    sb.append("    access: ").append(toIndentedString(access)).append("\n");
     sb.append("    accountSelectionRequired: ").append(toIndentedString(accountSelectionRequired)).append("\n");
     sb.append("    error: ").append(toIndentedString(error)).append("\n");
     sb.append("}");
@@ -719,6 +787,11 @@ public class ConnectLink {
     // add `external_id` to the URL query string
     if (getExternalId() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sexternal_id%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getExternalId()))));
+    }
+
+    // add `access` to the URL query string
+    if (getAccess() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%saccess%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getAccess()))));
     }
 
     // add `account_selection_required` to the URL query string

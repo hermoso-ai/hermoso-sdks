@@ -5174,6 +5174,14 @@
           "welcome": {
             "type": "boolean",
             "description": "true shows your saved welcome screen on this link, false shows the plain page; omitted follows the screen’s showByDefault."
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "full",
+              "reporting"
+            ],
+            "description": "full (default): create, change and pause ads, plus reporting. reporting: Read only, for meta, linkedin and pinterest_ads: view and report only, can’t create, change or spend. Your customer sees a permission screen that only reads. Refused for any other provider."
           }
         }
       },
@@ -5254,6 +5262,14 @@
             "type": "string",
             "nullable": true,
             "description": "Your own customer id, when the link was created with one."
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "full",
+              "reporting"
+            ],
+            "description": "The access the link asks for: full, or reporting (read-only consent)."
           },
           "account_selection_required": {
             "type": "boolean",

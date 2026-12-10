@@ -8,6 +8,8 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..models.connect_link_create_access import ConnectLinkCreateAccess
+
 
 T = TypeVar("T", bound="ConnectLinkCreate")
 
@@ -28,6 +30,9 @@ class ConnectLinkCreate:
             to this brand and returned on the link.
         welcome (bool | Unset): true shows your saved welcome screen on this link, false shows the plain page; omitted
             follows the screen’s showByDefault.
+        access (ConnectLinkCreateAccess | Unset): full (default): create, change and pause ads, plus reporting.
+            reporting: Read only, for meta, linkedin and pinterest_ads: view and report only, can’t create, change or spend.
+            Your customer sees a permission screen that only reads. Refused for any other provider.
     """
 
     provider: str
@@ -36,6 +41,7 @@ class ConnectLinkCreate:
     expires_in_minutes: int | Unset = UNSET
     external_id: str | Unset = UNSET
     welcome: bool | Unset = UNSET
+    access: ConnectLinkCreateAccess | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -50,6 +56,10 @@ class ConnectLinkCreate:
         external_id = self.external_id
 
         welcome = self.welcome
+
+        access: str | Unset = UNSET
+        if not isinstance(self.access, Unset):
+            access = self.access.value
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -68,6 +78,8 @@ class ConnectLinkCreate:
             field_dict["external_id"] = external_id
         if welcome is not UNSET:
             field_dict["welcome"] = welcome
+        if access is not UNSET:
+            field_dict["access"] = access
 
         return field_dict
 
@@ -86,6 +98,13 @@ class ConnectLinkCreate:
 
         welcome = d.pop("welcome", UNSET)
 
+        _access = d.pop("access", UNSET)
+        access: ConnectLinkCreateAccess | Unset
+        if isinstance(_access, Unset):
+            access = UNSET
+        else:
+            access = ConnectLinkCreateAccess(_access)
+
         connect_link_create = cls(
             provider=provider,
             redirect_url=redirect_url,
@@ -93,6 +112,7 @@ class ConnectLinkCreate:
             expires_in_minutes=expires_in_minutes,
             external_id=external_id,
             welcome=welcome,
+            access=access,
         )
 
         connect_link_create.additional_properties = d

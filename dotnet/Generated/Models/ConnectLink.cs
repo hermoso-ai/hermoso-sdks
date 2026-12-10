@@ -12,6 +12,8 @@ namespace Hermoso.Sdk.Generated.Models
     public partial class ConnectLink : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>The access the link asks for: full, or reporting (read-only consent).</summary>
+        public global::Hermoso.Sdk.Generated.Models.ConnectLink_access? Access { get; set; }
         /// <summary>The account property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -123,6 +125,7 @@ namespace Hermoso.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "access", n => { Access = n.GetEnumValue<global::Hermoso.Sdk.Generated.Models.ConnectLink_access>(); } },
                 { "account", n => { Account = n.GetObjectValue<global::Hermoso.Sdk.Generated.Models.ConnectLink_account>(global::Hermoso.Sdk.Generated.Models.ConnectLink_account.CreateFromDiscriminatorValue); } },
                 { "account_selection_required", n => { AccountSelectionRequired = n.GetBoolValue(); } },
                 { "brand", n => { Brand = n.GetStringValue(); } },
@@ -147,6 +150,7 @@ namespace Hermoso.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::Hermoso.Sdk.Generated.Models.ConnectLink_access>("access", Access);
             writer.WriteObjectValue<global::Hermoso.Sdk.Generated.Models.ConnectLink_account>("account", Account);
             writer.WriteBoolValue("account_selection_required", AccountSelectionRequired);
             writer.WriteStringValue("brand", Brand);
