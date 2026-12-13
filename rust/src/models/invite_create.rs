@@ -87,6 +87,8 @@ pub enum DisabledAreas {
     Research,
     #[serde(rename = "creators")]
     Creators,
+    #[serde(rename = "seo")]
+    Seo,
     #[serde(other)]
     UnknownDefaultOpenApi,
 }

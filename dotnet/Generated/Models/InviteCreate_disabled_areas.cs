@@ -64,5 +64,9 @@ namespace Hermoso.Sdk.Generated.Models
         #pragma warning disable CS1591
         Creators,
         #pragma warning restore CS1591
+        [EnumMember(Value = "seo")]
+        #pragma warning disable CS1591
+        Seo,
+        #pragma warning restore CS1591
     }
 }

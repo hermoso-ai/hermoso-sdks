@@ -1751,7 +1751,7 @@ export type InviteCreate = {
     /**
      * Areas they may not use. Ignored for admin.
      */
-    disabled_areas?: Array<'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creative' | 'research' | 'creators'>;
+    disabled_areas?: Array<'publishing' | 'engagement' | 'messages' | 'contacts' | 'analytics' | 'ads' | 'telephony' | 'accounts' | 'billing' | 'webhooks' | 'commerce' | 'creative' | 'research' | 'creators' | 'seo'>;
     /**
      * false = return invite_url instead of emailing it.
      */
@@ -2537,6 +2537,10 @@ export type Connection = {
         id?: string;
         label?: string;
         handle?: string;
+        /**
+         * This one account stopped working and its owner has to sign in to it again. The other accounts on the connection are not affected.
+         */
+        needs_reconnect?: boolean;
     }>;
     needs_reconnect?: boolean;
     /**

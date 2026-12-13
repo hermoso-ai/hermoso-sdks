@@ -19,6 +19,9 @@ pub struct ConnectionAccountsInner {
     pub label: Option<String>,
     #[serde(rename = "handle", skip_serializing_if = "Option::is_none")]
     pub handle: Option<String>,
+    /// This one account stopped working and its owner has to sign in to it again. The other accounts on the connection are not affected.
+    #[serde(rename = "needs_reconnect", skip_serializing_if = "Option::is_none")]
+    pub needs_reconnect: Option<bool>,
 }
 
 impl ConnectionAccountsInner {
@@ -27,6 +30,7 @@ impl ConnectionAccountsInner {
             id: None,
             label: None,
             handle: None,
+            needs_reconnect: None,
         }
     }
 }

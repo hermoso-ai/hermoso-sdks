@@ -38,6 +38,8 @@ namespace Hermoso.Sdk.Generated.Models
 #else
         public string Label { get; set; }
 #endif
+        /// <summary>This one account stopped working and its owner has to sign in to it again. The other accounts on the connection are not affected.</summary>
+        public bool? NeedsReconnect { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Hermoso.Sdk.Generated.Models.Connection_accounts"/> and sets the default values.
         /// </summary>
@@ -66,6 +68,7 @@ namespace Hermoso.Sdk.Generated.Models
                 { "handle", n => { Handle = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
+                { "needs_reconnect", n => { NeedsReconnect = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -78,6 +81,7 @@ namespace Hermoso.Sdk.Generated.Models
             writer.WriteStringValue("handle", Handle);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("label", Label);
+            writer.WriteBoolValue("needs_reconnect", NeedsReconnect);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -21,12 +21,16 @@ module Hermoso
 
     attr_accessor :handle
 
+    # This one account stopped working and its owner has to sign in to it again. The other accounts on the connection are not affected.
+    attr_accessor :needs_reconnect
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'id' => :'id',
         :'label' => :'label',
-        :'handle' => :'handle'
+        :'handle' => :'handle',
+        :'needs_reconnect' => :'needs_reconnect'
       }
     end
 
@@ -45,7 +49,8 @@ module Hermoso
       {
         :'id' => :'String',
         :'label' => :'String',
-        :'handle' => :'String'
+        :'handle' => :'String',
+        :'needs_reconnect' => :'Boolean'
       }
     end
 
@@ -92,6 +97,10 @@ module Hermoso
       if attributes.key?(:'handle')
         self.handle = attributes[:'handle']
       end
+
+      if attributes.key?(:'needs_reconnect')
+        self.needs_reconnect = attributes[:'needs_reconnect']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -116,7 +125,8 @@ module Hermoso
       self.class == o.class &&
           id == o.id &&
           label == o.label &&
-          handle == o.handle
+          handle == o.handle &&
+          needs_reconnect == o.needs_reconnect
     end
 
     # @see the `==` method
@@ -128,7 +138,7 @@ module Hermoso
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, label, handle].hash
+      [id, label, handle, needs_reconnect].hash
     end
 
     # Builds the object from hash

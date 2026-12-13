@@ -14,6 +14,7 @@ class InviteCreateDisabledAreasItem(StrEnum):
     MESSAGES = "messages"
     PUBLISHING = "publishing"
     RESEARCH = "research"
+    SEO = "seo"
     TELEPHONY = "telephony"
     WEBHOOKS = "webhooks"
 

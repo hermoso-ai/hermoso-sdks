@@ -35,7 +35,8 @@ import ai.hermoso.sdk.ApiClient;
 @JsonPropertyOrder({
   ConnectionAccountsInner.JSON_PROPERTY_ID,
   ConnectionAccountsInner.JSON_PROPERTY_LABEL,
-  ConnectionAccountsInner.JSON_PROPERTY_HANDLE
+  ConnectionAccountsInner.JSON_PROPERTY_HANDLE,
+  ConnectionAccountsInner.JSON_PROPERTY_NEEDS_RECONNECT
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
 public class ConnectionAccountsInner {
@@ -50,6 +51,10 @@ public class ConnectionAccountsInner {
   public static final String JSON_PROPERTY_HANDLE = "handle";
   @javax.annotation.Nullable
   private String handle;
+
+  public static final String JSON_PROPERTY_NEEDS_RECONNECT = "needs_reconnect";
+  @javax.annotation.Nullable
+  private Boolean needsReconnect;
 
   public ConnectionAccountsInner() { 
   }
@@ -126,6 +131,30 @@ public class ConnectionAccountsInner {
   }
 
 
+  public ConnectionAccountsInner needsReconnect(@javax.annotation.Nullable Boolean needsReconnect) {
+    this.needsReconnect = needsReconnect;
+    return this;
+  }
+
+  /**
+   * This one account stopped working and its owner has to sign in to it again. The other accounts on the connection are not affected.
+   * @return needsReconnect
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_NEEDS_RECONNECT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getNeedsReconnect() {
+    return needsReconnect;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_NEEDS_RECONNECT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setNeedsReconnect(@javax.annotation.Nullable Boolean needsReconnect) {
+    this.needsReconnect = needsReconnect;
+  }
+
+
   /**
    * Return true if this Connection_accounts_inner object is equal to o.
    */
@@ -140,12 +169,13 @@ public class ConnectionAccountsInner {
     ConnectionAccountsInner connectionAccountsInner = (ConnectionAccountsInner) o;
     return Objects.equals(this.id, connectionAccountsInner.id) &&
         Objects.equals(this.label, connectionAccountsInner.label) &&
-        Objects.equals(this.handle, connectionAccountsInner.handle);
+        Objects.equals(this.handle, connectionAccountsInner.handle) &&
+        Objects.equals(this.needsReconnect, connectionAccountsInner.needsReconnect);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, label, handle);
+    return Objects.hash(id, label, handle, needsReconnect);
   }
 
   @Override
@@ -155,6 +185,7 @@ public class ConnectionAccountsInner {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    label: ").append(toIndentedString(label)).append("\n");
     sb.append("    handle: ").append(toIndentedString(handle)).append("\n");
+    sb.append("    needsReconnect: ").append(toIndentedString(needsReconnect)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -212,6 +243,11 @@ public class ConnectionAccountsInner {
     // add `handle` to the URL query string
     if (getHandle() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%shandle%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getHandle()))));
+    }
+
+    // add `needs_reconnect` to the URL query string
+    if (getNeedsReconnect() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sneeds_reconnect%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getNeedsReconnect()))));
     }
 
     return joiner.toString();

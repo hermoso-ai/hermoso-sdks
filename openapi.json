@@ -3436,7 +3436,8 @@
                 "commerce",
                 "creative",
                 "research",
-                "creators"
+                "creators",
+                "seo"
               ]
             },
             "description": "Areas they may not use. Ignored for admin."
@@ -5324,6 +5325,10 @@
                 "handle": {
                   "type": "string",
                   "nullable": true
+                },
+                "needs_reconnect": {
+                  "type": "boolean",
+                  "description": "This one account stopped working and its owner has to sign in to it again. The other accounts on the connection are not affected."
                 }
               }
             },

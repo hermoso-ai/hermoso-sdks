@@ -60,7 +60,8 @@ class ConnectionAccountsInner implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPITypes = [
         'id' => 'string',
         'label' => 'string',
-        'handle' => 'string'
+        'handle' => 'string',
+        'needs_reconnect' => 'bool'
     ];
 
     /**
@@ -73,7 +74,8 @@ class ConnectionAccountsInner implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPIFormats = [
         'id' => null,
         'label' => null,
-        'handle' => null
+        'handle' => null,
+        'needs_reconnect' => null
     ];
 
     /**
@@ -84,7 +86,8 @@ class ConnectionAccountsInner implements ModelInterface, ArrayAccess, \JsonSeria
     protected static array $openAPINullables = [
         'id' => false,
         'label' => false,
-        'handle' => false
+        'handle' => false,
+        'needs_reconnect' => false
     ];
 
     /**
@@ -175,7 +178,8 @@ class ConnectionAccountsInner implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $attributeMap = [
         'id' => 'id',
         'label' => 'label',
-        'handle' => 'handle'
+        'handle' => 'handle',
+        'needs_reconnect' => 'needs_reconnect'
     ];
 
     /**
@@ -186,7 +190,8 @@ class ConnectionAccountsInner implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $setters = [
         'id' => 'setId',
         'label' => 'setLabel',
-        'handle' => 'setHandle'
+        'handle' => 'setHandle',
+        'needs_reconnect' => 'setNeedsReconnect'
     ];
 
     /**
@@ -197,7 +202,8 @@ class ConnectionAccountsInner implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $getters = [
         'id' => 'getId',
         'label' => 'getLabel',
-        'handle' => 'getHandle'
+        'handle' => 'getHandle',
+        'needs_reconnect' => 'getNeedsReconnect'
     ];
 
     /**
@@ -260,6 +266,7 @@ class ConnectionAccountsInner implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('label', $data ?? [], null);
         $this->setIfExists('handle', $data ?? [], null);
+        $this->setIfExists('needs_reconnect', $data ?? [], null);
     }
 
     /**
@@ -381,6 +388,33 @@ class ConnectionAccountsInner implements ModelInterface, ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable handle cannot be null');
         }
         $this->container['handle'] = $handle;
+
+        return $this;
+    }
+
+    /**
+     * Gets needs_reconnect
+     *
+     * @return bool|null
+     */
+    public function getNeedsReconnect()
+    {
+        return $this->container['needs_reconnect'];
+    }
+
+    /**
+     * Sets needs_reconnect
+     *
+     * @param bool|null $needs_reconnect This one account stopped working and its owner has to sign in to it again. The other accounts on the connection are not affected.
+     *
+     * @return self
+     */
+    public function setNeedsReconnect($needs_reconnect)
+    {
+        if (is_null($needs_reconnect)) {
+            throw new \InvalidArgumentException('non-nullable needs_reconnect cannot be null');
+        }
+        $this->container['needs_reconnect'] = $needs_reconnect;
 
         return $this;
     }

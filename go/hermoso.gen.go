@@ -1295,6 +1295,7 @@ const (
 	Messages   InviteCreateDisabledAreas = "messages"
 	Publishing InviteCreateDisabledAreas = "publishing"
 	Research   InviteCreateDisabledAreas = "research"
+	Seo        InviteCreateDisabledAreas = "seo"
 	Telephony  InviteCreateDisabledAreas = "telephony"
 	Webhooks   InviteCreateDisabledAreas = "webhooks"
 )
@@ -1325,6 +1326,8 @@ func (e InviteCreateDisabledAreas) Valid() bool {
 	case Publishing:
 		return true
 	case Research:
+		return true
+	case Seo:
 		return true
 	case Telephony:
 		return true
@@ -2863,6 +2866,9 @@ type Connection struct {
 		Handle *string `json:"handle,omitempty"`
 		Id     *string `json:"id,omitempty"`
 		Label  *string `json:"label,omitempty"`
+
+		// NeedsReconnect This one account stopped working and its owner has to sign in to it again. The other accounts on the connection are not affected.
+		NeedsReconnect *bool `json:"needs_reconnect,omitempty"`
 	} `json:"accounts,omitempty"`
 	Name           *string           `json:"name,omitempty"`
 	NeedsReconnect *bool             `json:"needs_reconnect,omitempty"`

@@ -21,11 +21,14 @@ class ConnectionAccountsItem:
         id (str | Unset):
         label (None | str | Unset):
         handle (None | str | Unset):
+        needs_reconnect (bool | Unset): This one account stopped working and its owner has to sign in to it again. The
+            other accounts on the connection are not affected.
     """
 
     id: str | Unset = UNSET
     label: None | str | Unset = UNSET
     handle: None | str | Unset = UNSET
+    needs_reconnect: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -43,6 +46,8 @@ class ConnectionAccountsItem:
         else:
             handle = self.handle
 
+        needs_reconnect = self.needs_reconnect
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -52,6 +57,8 @@ class ConnectionAccountsItem:
             field_dict["label"] = label
         if handle is not UNSET:
             field_dict["handle"] = handle
+        if needs_reconnect is not UNSET:
+            field_dict["needs_reconnect"] = needs_reconnect
 
         return field_dict
 
@@ -78,10 +85,13 @@ class ConnectionAccountsItem:
 
         handle = _parse_handle(d.pop("handle", UNSET))
 
+        needs_reconnect = d.pop("needs_reconnect", UNSET)
+
         connection_accounts_item = cls(
             id=id,
             label=label,
             handle=handle,
+            needs_reconnect=needs_reconnect,
         )
 
         connection_accounts_item.additional_properties = d

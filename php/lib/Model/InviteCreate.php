@@ -266,6 +266,7 @@ class InviteCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     public const DISABLED_AREAS_CREATIVE = 'creative';
     public const DISABLED_AREAS_RESEARCH = 'research';
     public const DISABLED_AREAS_CREATORS = 'creators';
+    public const DISABLED_AREAS_SEO = 'seo';
     public const DISABLED_AREAS_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
     /**
@@ -306,6 +307,7 @@ class InviteCreate implements ModelInterface, ArrayAccess, \JsonSerializable
             self::DISABLED_AREAS_CREATIVE,
             self::DISABLED_AREAS_RESEARCH,
             self::DISABLED_AREAS_CREATORS,
+            self::DISABLED_AREAS_SEO,
             self::DISABLED_AREAS_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }

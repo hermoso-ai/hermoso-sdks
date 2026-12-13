@@ -123,6 +123,8 @@ public class InviteCreate {
     
     CREATORS(String.valueOf("creators")),
     
+    SEO(String.valueOf("seo")),
+    
     UNKNOWN_DEFAULT_OPEN_API(String.valueOf("unknown_default_open_api"));
 
     private String value;
