@@ -2486,8 +2486,10 @@ type Binary = openapi_types.File
 
 // BoostAutomationCreate defines model for BoostAutomationCreate.
 type BoostAutomationCreate struct {
-	AdAccountId string                 `json:"adAccountId"`
-	Boost       map[string]interface{} `json:"boost"`
+	AdAccountId string `json:"adAccountId"`
+
+	// Boost dailyBudget (ad account currency), days (default 3), minPostAgeMinutes (default 120), and where it runs: countries (ISO codes), cities (names like "Austin, TX", or { key, radius, distanceUnit }; radius 10-50 miles or 17-80 km) and regions (names like "Texas", or { key }). Names are looked up on Meta when saved and stored with Meta's key; a name that is several places is refused with the options.
+	Boost map[string]interface{} `json:"boost"`
 
 	// Channel facebook or instagram today. NOT AN ENUM: a channel boost automations reach later is another value here; the server refuses one it cannot boost, by name.
 	Channel string                       `json:"channel"`
@@ -2495,6 +2497,9 @@ type BoostAutomationCreate struct {
 	Filter  map[string]interface{}       `json:"filter"`
 	Launch  *BoostAutomationCreateLaunch `json:"launch,omitempty"`
 	Name    *string                      `json:"name,omitempty"`
+
+	// Validate true: Meta checks the exact targeting with a free validate_only ad-set create before it is saved. Nothing is created; a refusal saves nothing.
+	Validate *bool `json:"validate,omitempty"`
 }
 
 // BoostAutomationCreateEvery defines model for BoostAutomationCreate.Every.

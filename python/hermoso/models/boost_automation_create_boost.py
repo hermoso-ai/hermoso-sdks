@@ -12,6 +12,13 @@ T = TypeVar("T", bound="BoostAutomationCreateBoost")
 
 @_attrs_define
 class BoostAutomationCreateBoost:
+    """dailyBudget (ad account currency), days (default 3), minPostAgeMinutes (default 120), and where it runs: countries
+    (ISO codes), cities (names like "Austin, TX", or { key, radius, distanceUnit }; radius 10-50 miles or 17-80 km) and
+    regions (names like "Texas", or { key }). Names are looked up on Meta when saved and stored with Meta's key; a name
+    that is several places is refused with the options.
+
+    """
+
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

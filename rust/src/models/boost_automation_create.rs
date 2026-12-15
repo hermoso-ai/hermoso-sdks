@@ -24,8 +24,12 @@ pub struct BoostAutomationCreate {
     pub every: Option<Every>,
     #[serde(rename = "filter")]
     pub filter: std::collections::HashMap<String, serde_json::Value>,
+    /// dailyBudget (ad account currency), days (default 3), minPostAgeMinutes (default 120), and where it runs: countries (ISO codes), cities (names like \"Austin, TX\", or { key, radius, distanceUnit }; radius 10-50 miles or 17-80 km) and regions (names like \"Texas\", or { key }). Names are looked up on Meta when saved and stored with Meta's key; a name that is several places is refused with the options.
     #[serde(rename = "boost")]
     pub boost: std::collections::HashMap<String, serde_json::Value>,
+    /// true: Meta checks the exact targeting with a free validate_only ad-set create before it is saved. Nothing is created; a refusal saves nothing.
+    #[serde(rename = "validate", skip_serializing_if = "Option::is_none")]
+    pub validate: Option<bool>,
     #[serde(rename = "launch", skip_serializing_if = "Option::is_none")]
     pub launch: Option<Launch>,
 }
@@ -39,6 +43,7 @@ impl BoostAutomationCreate {
             every: None,
             filter,
             boost,
+            validate: None,
             launch: None,
         }
     }

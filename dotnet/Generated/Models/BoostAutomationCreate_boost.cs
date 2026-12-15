@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Hermoso.Sdk.Generated.Models
 {
+    /// <summary>
+    /// dailyBudget (ad account currency), days (default 3), minPostAgeMinutes (default 120), and where it runs: countries (ISO codes), cities (names like &quot;Austin, TX&quot;, or { key, radius, distanceUnit }; radius 10-50 miles or 17-80 km) and regions (names like &quot;Texas&quot;, or { key }). Names are looked up on Meta when saved and stored with Meta&apos;s key; a name that is several places is refused with the options.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class BoostAutomationCreate_boost : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }

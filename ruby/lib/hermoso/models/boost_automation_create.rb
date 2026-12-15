@@ -26,7 +26,11 @@ module Hermoso
 
     attr_accessor :filter
 
+    # dailyBudget (ad account currency), days (default 3), minPostAgeMinutes (default 120), and where it runs: countries (ISO codes), cities (names like \"Austin, TX\", or { key, radius, distanceUnit }; radius 10-50 miles or 17-80 km) and regions (names like \"Texas\", or { key }). Names are looked up on Meta when saved and stored with Meta's key; a name that is several places is refused with the options.
     attr_accessor :boost
+
+    # true: Meta checks the exact targeting with a free validate_only ad-set create before it is saved. Nothing is created; a refusal saves nothing.
+    attr_accessor :validate
 
     attr_accessor :launch
 
@@ -61,6 +65,7 @@ module Hermoso
         :'every' => :'every',
         :'filter' => :'filter',
         :'boost' => :'boost',
+        :'validate' => :'validate',
         :'launch' => :'launch'
       }
     end
@@ -84,6 +89,7 @@ module Hermoso
         :'every' => :'String',
         :'filter' => :'Hash<String, Object>',
         :'boost' => :'Hash<String, Object>',
+        :'validate' => :'Boolean',
         :'launch' => :'String'
       }
     end
@@ -154,6 +160,10 @@ module Hermoso
         end
       else
         self.boost = nil
+      end
+
+      if attributes.key?(:'validate')
+        self.validate = attributes[:'validate']
       end
 
       if attributes.key?(:'launch')
@@ -267,6 +277,7 @@ module Hermoso
           every == o.every &&
           filter == o.filter &&
           boost == o.boost &&
+          validate == o.validate &&
           launch == o.launch
     end
 
@@ -279,7 +290,7 @@ module Hermoso
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, channel, ad_account_id, every, filter, boost, launch].hash
+      [name, channel, ad_account_id, every, filter, boost, validate, launch].hash
     end
 
     # Builds the object from hash

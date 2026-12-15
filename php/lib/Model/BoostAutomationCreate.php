@@ -64,6 +64,7 @@ class BoostAutomationCreate implements ModelInterface, ArrayAccess, \JsonSeriali
         'every' => 'string',
         'filter' => 'array<string,mixed>',
         'boost' => 'array<string,mixed>',
+        'validate' => 'bool',
         'launch' => 'string'
     ];
 
@@ -81,6 +82,7 @@ class BoostAutomationCreate implements ModelInterface, ArrayAccess, \JsonSeriali
         'every' => null,
         'filter' => null,
         'boost' => null,
+        'validate' => null,
         'launch' => null
     ];
 
@@ -96,6 +98,7 @@ class BoostAutomationCreate implements ModelInterface, ArrayAccess, \JsonSeriali
         'every' => false,
         'filter' => false,
         'boost' => false,
+        'validate' => false,
         'launch' => false
     ];
 
@@ -191,6 +194,7 @@ class BoostAutomationCreate implements ModelInterface, ArrayAccess, \JsonSeriali
         'every' => 'every',
         'filter' => 'filter',
         'boost' => 'boost',
+        'validate' => 'validate',
         'launch' => 'launch'
     ];
 
@@ -206,6 +210,7 @@ class BoostAutomationCreate implements ModelInterface, ArrayAccess, \JsonSeriali
         'every' => 'setEvery',
         'filter' => 'setFilter',
         'boost' => 'setBoost',
+        'validate' => 'setValidate',
         'launch' => 'setLaunch'
     ];
 
@@ -221,6 +226,7 @@ class BoostAutomationCreate implements ModelInterface, ArrayAccess, \JsonSeriali
         'every' => 'getEvery',
         'filter' => 'getFilter',
         'boost' => 'getBoost',
+        'validate' => 'getValidate',
         'launch' => 'getLaunch'
     ];
 
@@ -321,6 +327,7 @@ class BoostAutomationCreate implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('every', $data ?? [], null);
         $this->setIfExists('filter', $data ?? [], null);
         $this->setIfExists('boost', $data ?? [], null);
+        $this->setIfExists('validate', $data ?? [], null);
         $this->setIfExists('launch', $data ?? [], null);
     }
 
@@ -548,7 +555,7 @@ class BoostAutomationCreate implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets boost
      *
-     * @param array<string,mixed> $boost boost
+     * @param array<string,mixed> $boost dailyBudget (ad account currency), days (default 3), minPostAgeMinutes (default 120), and where it runs: countries (ISO codes), cities (names like \"Austin, TX\", or { key, radius, distanceUnit }; radius 10-50 miles or 17-80 km) and regions (names like \"Texas\", or { key }). Names are looked up on Meta when saved and stored with Meta's key; a name that is several places is refused with the options.
      *
      * @return self
      */
@@ -558,6 +565,33 @@ class BoostAutomationCreate implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable boost cannot be null');
         }
         $this->container['boost'] = $boost;
+
+        return $this;
+    }
+
+    /**
+     * Gets validate
+     *
+     * @return bool|null
+     */
+    public function getValidate()
+    {
+        return $this->container['validate'];
+    }
+
+    /**
+     * Sets validate
+     *
+     * @param bool|null $validate true: Meta checks the exact targeting with a free validate_only ad-set create before it is saved. Nothing is created; a refusal saves nothing.
+     *
+     * @return self
+     */
+    public function setValidate($validate)
+    {
+        if (is_null($validate)) {
+            throw new \InvalidArgumentException('non-nullable validate cannot be null');
+        }
+        $this->container['validate'] = $validate;
 
         return $this;
     }

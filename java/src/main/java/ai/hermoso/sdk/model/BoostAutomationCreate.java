@@ -41,6 +41,7 @@ import ai.hermoso.sdk.ApiClient;
   BoostAutomationCreate.JSON_PROPERTY_EVERY,
   BoostAutomationCreate.JSON_PROPERTY_FILTER,
   BoostAutomationCreate.JSON_PROPERTY_BOOST,
+  BoostAutomationCreate.JSON_PROPERTY_VALIDATE,
   BoostAutomationCreate.JSON_PROPERTY_LAUNCH
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
@@ -105,6 +106,10 @@ public class BoostAutomationCreate {
   public static final String JSON_PROPERTY_BOOST = "boost";
   @javax.annotation.Nonnull
   private Map<String, Object> boost = new HashMap<>();
+
+  public static final String JSON_PROPERTY_VALIDATE = "validate";
+  @javax.annotation.Nullable
+  private Boolean validate;
 
   /**
    * Gets or Sets launch
@@ -292,7 +297,7 @@ public class BoostAutomationCreate {
   }
 
   /**
-   * Get boost
+   * dailyBudget (ad account currency), days (default 3), minPostAgeMinutes (default 120), and where it runs: countries (ISO codes), cities (names like \&quot;Austin, TX\&quot;, or { key, radius, distanceUnit }; radius 10-50 miles or 17-80 km) and regions (names like \&quot;Texas\&quot;, or { key }). Names are looked up on Meta when saved and stored with Meta&#39;s key; a name that is several places is refused with the options.
    * @return boost
    */
   @javax.annotation.Nonnull
@@ -307,6 +312,30 @@ public class BoostAutomationCreate {
   @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.ALWAYS)
   public void setBoost(@javax.annotation.Nonnull Map<String, Object> boost) {
     this.boost = boost;
+  }
+
+
+  public BoostAutomationCreate validate(@javax.annotation.Nullable Boolean validate) {
+    this.validate = validate;
+    return this;
+  }
+
+  /**
+   * true: Meta checks the exact targeting with a free validate_only ad-set create before it is saved. Nothing is created; a refusal saves nothing.
+   * @return validate
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_VALIDATE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getValidate() {
+    return validate;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_VALIDATE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setValidate(@javax.annotation.Nullable Boolean validate) {
+    this.validate = validate;
   }
 
 
@@ -352,12 +381,13 @@ public class BoostAutomationCreate {
         Objects.equals(this.every, boostAutomationCreate.every) &&
         Objects.equals(this.filter, boostAutomationCreate.filter) &&
         Objects.equals(this.boost, boostAutomationCreate.boost) &&
+        Objects.equals(this.validate, boostAutomationCreate.validate) &&
         Objects.equals(this.launch, boostAutomationCreate.launch);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, channel, adAccountId, every, filter, boost, launch);
+    return Objects.hash(name, channel, adAccountId, every, filter, boost, validate, launch);
   }
 
   @Override
@@ -370,6 +400,7 @@ public class BoostAutomationCreate {
     sb.append("    every: ").append(toIndentedString(every)).append("\n");
     sb.append("    filter: ").append(toIndentedString(filter)).append("\n");
     sb.append("    boost: ").append(toIndentedString(boost)).append("\n");
+    sb.append("    validate: ").append(toIndentedString(validate)).append("\n");
     sb.append("    launch: ").append(toIndentedString(launch)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -451,6 +482,11 @@ public class BoostAutomationCreate {
             "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, _key, containerSuffix),
             getBoost().get(_key), ApiClient.urlEncode(ApiClient.valueToString(getBoost().get(_key)))));
       }
+    }
+
+    // add `validate` to the URL query string
+    if (getValidate() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%svalidate%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getValidate()))));
     }
 
     // add `launch` to the URL query string

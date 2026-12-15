@@ -27,9 +27,14 @@ class BoostAutomationCreate:
             value here; the server refuses one it cannot boost, by name.
         ad_account_id (str):
         filter_ (BoostAutomationCreateFilter):
-        boost (BoostAutomationCreateBoost):
+        boost (BoostAutomationCreateBoost): dailyBudget (ad account currency), days (default 3), minPostAgeMinutes
+            (default 120), and where it runs: countries (ISO codes), cities (names like "Austin, TX", or { key, radius,
+            distanceUnit }; radius 10-50 miles or 17-80 km) and regions (names like "Texas", or { key }). Names are looked
+            up on Meta when saved and stored with Meta's key; a name that is several places is refused with the options.
         name (str | Unset):
         every (BoostAutomationCreateEvery | Unset):
+        validate (bool | Unset): true: Meta checks the exact targeting with a free validate_only ad-set create before it
+            is saved. Nothing is created; a refusal saves nothing.
         launch (BoostAutomationCreateLaunch | Unset):
     """
 
@@ -39,6 +44,7 @@ class BoostAutomationCreate:
     boost: BoostAutomationCreateBoost
     name: str | Unset = UNSET
     every: BoostAutomationCreateEvery | Unset = UNSET
+    validate: bool | Unset = UNSET
     launch: BoostAutomationCreateLaunch | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -56,6 +62,8 @@ class BoostAutomationCreate:
         every: str | Unset = UNSET
         if not isinstance(self.every, Unset):
             every = self.every.value
+
+        validate = self.validate
 
         launch: str | Unset = UNSET
         if not isinstance(self.launch, Unset):
@@ -75,6 +83,8 @@ class BoostAutomationCreate:
             field_dict["name"] = name
         if every is not UNSET:
             field_dict["every"] = every
+        if validate is not UNSET:
+            field_dict["validate"] = validate
         if launch is not UNSET:
             field_dict["launch"] = launch
 
@@ -103,6 +113,8 @@ class BoostAutomationCreate:
         else:
             every = BoostAutomationCreateEvery(_every)
 
+        validate = d.pop("validate", UNSET)
+
         _launch = d.pop("launch", UNSET)
         launch: BoostAutomationCreateLaunch | Unset
         if isinstance(_launch, Unset):
@@ -117,6 +129,7 @@ class BoostAutomationCreate:
             boost=boost,
             name=name,
             every=every,
+            validate=validate,
             launch=launch,
         )
 

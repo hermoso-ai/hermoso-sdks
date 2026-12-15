@@ -22,7 +22,7 @@ namespace Hermoso.Sdk.Generated.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The boost property</summary>
+        /// <summary>dailyBudget (ad account currency), days (default 3), minPostAgeMinutes (default 120), and where it runs: countries (ISO codes), cities (names like &quot;Austin, TX&quot;, or { key, radius, distanceUnit }; radius 10-50 miles or 17-80 km) and regions (names like &quot;Texas&quot;, or { key }). Names are looked up on Meta when saved and stored with Meta&apos;s key; a name that is several places is refused with the options.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Hermoso.Sdk.Generated.Models.BoostAutomationCreate_boost? Boost { get; set; }
@@ -58,6 +58,8 @@ namespace Hermoso.Sdk.Generated.Models
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>true: Meta checks the exact targeting with a free validate_only ad-set create before it is saved. Nothing is created; a refusal saves nothing.</summary>
+        public bool? Validate { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Hermoso.Sdk.Generated.Models.BoostAutomationCreate"/> and sets the default values.
         /// </summary>
@@ -90,6 +92,7 @@ namespace Hermoso.Sdk.Generated.Models
                 { "filter", n => { Filter = n.GetObjectValue<global::Hermoso.Sdk.Generated.Models.BoostAutomationCreate_filter>(global::Hermoso.Sdk.Generated.Models.BoostAutomationCreate_filter.CreateFromDiscriminatorValue); } },
                 { "launch", n => { Launch = n.GetEnumValue<global::Hermoso.Sdk.Generated.Models.BoostAutomationCreate_launch>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "validate", n => { Validate = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -106,6 +109,7 @@ namespace Hermoso.Sdk.Generated.Models
             writer.WriteObjectValue<global::Hermoso.Sdk.Generated.Models.BoostAutomationCreate_filter>("filter", Filter);
             writer.WriteEnumValue<global::Hermoso.Sdk.Generated.Models.BoostAutomationCreate_launch>("launch", Launch);
             writer.WriteStringValue("name", Name);
+            writer.WriteBoolValue("validate", Validate);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

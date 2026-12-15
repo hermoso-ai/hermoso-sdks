@@ -1889,9 +1889,16 @@ export type BoostAutomationCreate = {
     filter: {
         [key: string]: unknown;
     };
+    /**
+     * dailyBudget (ad account currency), days (default 3), minPostAgeMinutes (default 120), and where it runs: countries (ISO codes), cities (names like "Austin, TX", or { key, radius, distanceUnit }; radius 10-50 miles or 17-80 km) and regions (names like "Texas", or { key }). Names are looked up on Meta when saved and stored with Meta's key; a name that is several places is refused with the options.
+     */
     boost: {
         [key: string]: unknown;
     };
+    /**
+     * true: Meta checks the exact targeting with a free validate_only ad-set create before it is saved. Nothing is created; a refusal saves nothing.
+     */
+    validate?: boolean;
     launch?: 'review' | 'live';
 };
 
