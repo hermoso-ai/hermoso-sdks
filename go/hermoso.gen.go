@@ -2712,14 +2712,14 @@ type CloneQuoteObject string
 
 // CloneQuoteRequest defines model for CloneQuoteRequest.
 type CloneQuoteRequest struct {
-	// Type image = a static ad image to clone; video = a TikTok, Reel, Facebook, X or YouTube link (or a direct video file). This enum MAY GROW.
+	// Type image = a static ad image to clone; video = a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload a YouTube video as a file with POST /v1/media). This enum MAY GROW.
 	Type CloneQuoteRequestType `json:"type"`
 
 	// Url The https URL of the ad image (image) or of the post or video file (video).
 	Url string `json:"url"`
 }
 
-// CloneQuoteRequestType image = a static ad image to clone; video = a TikTok, Reel, Facebook, X or YouTube link (or a direct video file). This enum MAY GROW.
+// CloneQuoteRequestType image = a static ad image to clone; video = a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload a YouTube video as a file with POST /v1/media). This enum MAY GROW.
 type CloneQuoteRequestType string
 
 // CloneQuoteStep defines model for CloneQuoteStep.
@@ -4129,7 +4129,7 @@ type RecastCreate struct {
 	// Start Optional. Where the recast window starts, in seconds. Default 0.
 	Start *float32 `json:"start,omitempty"`
 
-	// Video The video the person goes into: a public https link to a video file, a TikTok, Reel, Facebook, X or YouTube post link (read once, through one lookup), or a Hermoso file URL (`POST /v1/media`, `GET /v1/library`, a job `url`).
+	// Video The video the person goes into: a public https link to a video file, a TikTok, Reel, Facebook or X post link (read once, through one lookup), or a Hermoso file URL (`POST /v1/media`, `GET /v1/library`, a job `url`). A YouTube link is refused (YouTube does not let us download its videos): upload the file with `POST /v1/media`.
 	Video string `json:"video"`
 
 	// Voice Optional. A NEW voice for the new person, keeping the original words and timing: `match` (a voice that fits them), `female`, `male`, or a stock voice name (Aria, Sarah, Charlotte, George, Brian, Charlie). Omit to keep the video's own sound. Never the original speaker's voice or a cloned one.

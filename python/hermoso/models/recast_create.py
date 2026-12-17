@@ -20,9 +20,10 @@ T = TypeVar("T", bound="RecastCreate")
 class RecastCreate:
     """
     Attributes:
-        video (str): The video the person goes into: a public https link to a video file, a TikTok, Reel, Facebook, X or
-            YouTube post link (read once, through one lookup), or a Hermoso file URL (`POST /v1/media`, `GET /v1/library`, a
-            job `url`).
+        video (str): The video the person goes into: a public https link to a video file, a TikTok, Reel, Facebook or X
+            post link (read once, through one lookup), or a Hermoso file URL (`POST /v1/media`, `GET /v1/library`, a job
+            `url`). A YouTube link is refused (YouTube does not let us download its videos): upload the file with `POST
+            /v1/media`.
         person (RecastPerson): Who goes into the video. Send exactly ONE of the three.
         voice (str | Unset): Optional. A NEW voice for the new person, keeping the original words and timing: `match` (a
             voice that fits them), `female`, `male`, or a stock voice name (Aria, Sarah, Charlotte, George, Brian, Charlie).

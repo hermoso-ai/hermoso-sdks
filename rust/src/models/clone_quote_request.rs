@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CloneQuoteRequest {
-    /// image = a static ad image to clone; video = a TikTok, Reel, Facebook, X or YouTube link (or a direct video file). This enum MAY GROW.
+    /// image = a static ad image to clone; video = a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload a YouTube video as a file with POST /v1/media). This enum MAY GROW.
     #[serde(rename = "type")]
     pub r#type: Type,
     /// The https URL of the ad image (image) or of the post or video file (video).
@@ -29,7 +29,7 @@ impl CloneQuoteRequest {
         }
     }
 }
-/// image = a static ad image to clone; video = a TikTok, Reel, Facebook, X or YouTube link (or a direct video file). This enum MAY GROW.
+/// image = a static ad image to clone; video = a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload a YouTube video as a file with POST /v1/media). This enum MAY GROW.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Type {
     #[serde(rename = "image")]
