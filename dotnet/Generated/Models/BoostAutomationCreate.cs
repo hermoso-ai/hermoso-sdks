@@ -22,7 +22,7 @@ namespace Hermoso.Sdk.Generated.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>dailyBudget (ad account currency), days (default 3), minPostAgeMinutes (default 120), and where it runs: countries (ISO codes), cities (names like &quot;Austin, TX&quot;, or { key, radius, distanceUnit }; radius 10-50 miles or 17-80 km) and regions (names like &quot;Texas&quot;, or { key }). Names are looked up on Meta when saved and stored with Meta&apos;s key; a name that is several places is refused with the options.</summary>
+        /// <summary>dailyBudget (ad account currency), days (default 3), minPostAgeMinutes (default 120), and where it runs: countries (ISO codes), cities (names like &quot;Austin, TX&quot;, or { key, radius, distanceUnit }; radius 10-50 miles or 17-80 km) and regions (names like &quot;Texas&quot;, or { key }); and who it reaches: genders (all, men or women), ageMin and ageMax (13-65) and interests (Meta interest ids, or { id, name }, from find_meta_audiences type &quot;adinterest&quot;). Names are looked up on Meta when saved and stored with Meta&apos;s key; a name that is several places is refused with the options.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Hermoso.Sdk.Generated.Models.BoostAutomationCreate_boost? Boost { get; set; }

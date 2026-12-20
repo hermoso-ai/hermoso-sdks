@@ -555,7 +555,7 @@ class BoostAutomationCreate implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets boost
      *
-     * @param array<string,mixed> $boost dailyBudget (ad account currency), days (default 3), minPostAgeMinutes (default 120), and where it runs: countries (ISO codes), cities (names like \"Austin, TX\", or { key, radius, distanceUnit }; radius 10-50 miles or 17-80 km) and regions (names like \"Texas\", or { key }). Names are looked up on Meta when saved and stored with Meta's key; a name that is several places is refused with the options.
+     * @param array<string,mixed> $boost dailyBudget (ad account currency), days (default 3), minPostAgeMinutes (default 120), and where it runs: countries (ISO codes), cities (names like \"Austin, TX\", or { key, radius, distanceUnit }; radius 10-50 miles or 17-80 km) and regions (names like \"Texas\", or { key }); and who it reaches: genders (all, men or women), ageMin and ageMax (13-65) and interests (Meta interest ids, or { id, name }, from find_meta_audiences type \"adinterest\"). Names are looked up on Meta when saved and stored with Meta's key; a name that is several places is refused with the options.
      *
      * @return self
      */

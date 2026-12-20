@@ -8,7 +8,7 @@ using System;
 namespace Hermoso.Sdk.Generated.Models
 {
     /// <summary>
-    /// dailyBudget (ad account currency), days (default 3), minPostAgeMinutes (default 120), and where it runs: countries (ISO codes), cities (names like &quot;Austin, TX&quot;, or { key, radius, distanceUnit }; radius 10-50 miles or 17-80 km) and regions (names like &quot;Texas&quot;, or { key }). Names are looked up on Meta when saved and stored with Meta&apos;s key; a name that is several places is refused with the options.
+    /// dailyBudget (ad account currency), days (default 3), minPostAgeMinutes (default 120), and where it runs: countries (ISO codes), cities (names like &quot;Austin, TX&quot;, or { key, radius, distanceUnit }; radius 10-50 miles or 17-80 km) and regions (names like &quot;Texas&quot;, or { key }); and who it reaches: genders (all, men or women), ageMin and ageMax (13-65) and interests (Meta interest ids, or { id, name }, from find_meta_audiences type &quot;adinterest&quot;). Names are looked up on Meta when saved and stored with Meta&apos;s key; a name that is several places is refused with the options.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BoostAutomationCreate_boost : IAdditionalDataHolder, IParsable
