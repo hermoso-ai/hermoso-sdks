@@ -60,6 +60,15 @@ module Hermoso
 
     attr_accessor :content_lost
 
+    # On create only: a channel refused the post, or already had it. The post is scheduled on the others; the sentence says which channel, why and how to fix it. Send the post again for that channel ONLY.
+    attr_accessor :warning
+
+    # On create only: each channel that refused. `code` is a stable reason and the set may grow.
+    attr_accessor :left_off
+
+    # On create only: channels that already had this same post for this time, so it was not added twice.
+    attr_accessor :already_on
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -104,7 +113,10 @@ module Hermoso
         :'results' => :'results',
         :'retry_of' => :'retry_of',
         :'status_detail' => :'status_detail',
-        :'content_lost' => :'content_lost'
+        :'content_lost' => :'content_lost',
+        :'warning' => :'warning',
+        :'left_off' => :'left_off',
+        :'already_on' => :'already_on'
       }
     end
 
@@ -140,7 +152,10 @@ module Hermoso
         :'results' => :'Array<PostResultsInner>',
         :'retry_of' => :'String',
         :'status_detail' => :'String',
-        :'content_lost' => :'Boolean'
+        :'content_lost' => :'Boolean',
+        :'warning' => :'String',
+        :'left_off' => :'Array<PostLeftOffInner>',
+        :'already_on' => :'Array<PostAlreadyOnInner>'
       }
     end
 
@@ -269,6 +284,22 @@ module Hermoso
       if attributes.key?(:'content_lost')
         self.content_lost = attributes[:'content_lost']
       end
+
+      if attributes.key?(:'warning')
+        self.warning = attributes[:'warning']
+      end
+
+      if attributes.key?(:'left_off')
+        if (value = attributes[:'left_off']).is_a?(Array)
+          self.left_off = value
+        end
+      end
+
+      if attributes.key?(:'already_on')
+        if (value = attributes[:'already_on']).is_a?(Array)
+          self.already_on = value
+        end
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -320,7 +351,10 @@ module Hermoso
           results == o.results &&
           retry_of == o.retry_of &&
           status_detail == o.status_detail &&
-          content_lost == o.content_lost
+          content_lost == o.content_lost &&
+          warning == o.warning &&
+          left_off == o.left_off &&
+          already_on == o.already_on
     end
 
     # @see the `==` method
@@ -332,7 +366,7 @@ module Hermoso
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [object, id, status, scheduled_at, created_at, channels, caption, title, title_effective, link, media, captions_by_channel, visibility, visibility_by_channel, targets, options, results, retry_of, status_detail, content_lost].hash
+      [object, id, status, scheduled_at, created_at, channels, caption, title, title_effective, link, media, captions_by_channel, visibility, visibility_by_channel, targets, options, results, retry_of, status_detail, content_lost, warning, left_off, already_on].hash
     end
 
     # Builds the object from hash

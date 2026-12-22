@@ -19,6 +19,8 @@ import java.util.StringJoiner;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
+import ai.hermoso.sdk.model.PostAlreadyOnInner;
+import ai.hermoso.sdk.model.PostLeftOffInner;
 import ai.hermoso.sdk.model.PostMediaInner;
 import ai.hermoso.sdk.model.PostResultsInner;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -59,7 +61,10 @@ import ai.hermoso.sdk.ApiClient;
   Post.JSON_PROPERTY_RESULTS,
   Post.JSON_PROPERTY_RETRY_OF,
   Post.JSON_PROPERTY_STATUS_DETAIL,
-  Post.JSON_PROPERTY_CONTENT_LOST
+  Post.JSON_PROPERTY_CONTENT_LOST,
+  Post.JSON_PROPERTY_WARNING,
+  Post.JSON_PROPERTY_LEFT_OFF,
+  Post.JSON_PROPERTY_ALREADY_ON
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
 public class Post {
@@ -177,6 +182,18 @@ public class Post {
   public static final String JSON_PROPERTY_CONTENT_LOST = "content_lost";
   @javax.annotation.Nullable
   private Boolean contentLost;
+
+  public static final String JSON_PROPERTY_WARNING = "warning";
+  @javax.annotation.Nullable
+  private String warning;
+
+  public static final String JSON_PROPERTY_LEFT_OFF = "left_off";
+  @javax.annotation.Nullable
+  private List<PostLeftOffInner> leftOff = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_ALREADY_ON = "already_on";
+  @javax.annotation.Nullable
+  private List<PostAlreadyOnInner> alreadyOn = new ArrayList<>();
 
   public Post() { 
   }
@@ -717,6 +734,94 @@ public class Post {
   }
 
 
+  public Post warning(@javax.annotation.Nullable String warning) {
+    this.warning = warning;
+    return this;
+  }
+
+  /**
+   * On create only: a channel refused the post, or already had it. The post is scheduled on the others; the sentence says which channel, why and how to fix it. Send the post again for that channel ONLY.
+   * @return warning
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_WARNING, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getWarning() {
+    return warning;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_WARNING, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setWarning(@javax.annotation.Nullable String warning) {
+    this.warning = warning;
+  }
+
+
+  public Post leftOff(@javax.annotation.Nullable List<PostLeftOffInner> leftOff) {
+    this.leftOff = leftOff;
+    return this;
+  }
+
+  public Post addLeftOffItem(PostLeftOffInner leftOffItem) {
+    if (this.leftOff == null) {
+      this.leftOff = new ArrayList<>();
+    }
+    this.leftOff.add(leftOffItem);
+    return this;
+  }
+
+  /**
+   * On create only: each channel that refused. &#x60;code&#x60; is a stable reason and the set may grow.
+   * @return leftOff
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_LEFT_OFF, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<PostLeftOffInner> getLeftOff() {
+    return leftOff;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_LEFT_OFF, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setLeftOff(@javax.annotation.Nullable List<PostLeftOffInner> leftOff) {
+    this.leftOff = leftOff;
+  }
+
+
+  public Post alreadyOn(@javax.annotation.Nullable List<PostAlreadyOnInner> alreadyOn) {
+    this.alreadyOn = alreadyOn;
+    return this;
+  }
+
+  public Post addAlreadyOnItem(PostAlreadyOnInner alreadyOnItem) {
+    if (this.alreadyOn == null) {
+      this.alreadyOn = new ArrayList<>();
+    }
+    this.alreadyOn.add(alreadyOnItem);
+    return this;
+  }
+
+  /**
+   * On create only: channels that already had this same post for this time, so it was not added twice.
+   * @return alreadyOn
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_ALREADY_ON, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<PostAlreadyOnInner> getAlreadyOn() {
+    return alreadyOn;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ALREADY_ON, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAlreadyOn(@javax.annotation.Nullable List<PostAlreadyOnInner> alreadyOn) {
+    this.alreadyOn = alreadyOn;
+  }
+
+
   /**
    * Return true if this Post object is equal to o.
    */
@@ -748,12 +853,15 @@ public class Post {
         Objects.equals(this.results, post.results) &&
         Objects.equals(this.retryOf, post.retryOf) &&
         Objects.equals(this.statusDetail, post.statusDetail) &&
-        Objects.equals(this.contentLost, post.contentLost);
+        Objects.equals(this.contentLost, post.contentLost) &&
+        Objects.equals(this.warning, post.warning) &&
+        Objects.equals(this.leftOff, post.leftOff) &&
+        Objects.equals(this.alreadyOn, post.alreadyOn);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(_object, id, status, scheduledAt, createdAt, channels, caption, title, titleEffective, link, media, captionsByChannel, visibility, visibilityByChannel, targets, options, results, retryOf, statusDetail, contentLost);
+    return Objects.hash(_object, id, status, scheduledAt, createdAt, channels, caption, title, titleEffective, link, media, captionsByChannel, visibility, visibilityByChannel, targets, options, results, retryOf, statusDetail, contentLost, warning, leftOff, alreadyOn);
   }
 
   @Override
@@ -780,6 +888,9 @@ public class Post {
     sb.append("    retryOf: ").append(toIndentedString(retryOf)).append("\n");
     sb.append("    statusDetail: ").append(toIndentedString(statusDetail)).append("\n");
     sb.append("    contentLost: ").append(toIndentedString(contentLost)).append("\n");
+    sb.append("    warning: ").append(toIndentedString(warning)).append("\n");
+    sb.append("    leftOff: ").append(toIndentedString(leftOff)).append("\n");
+    sb.append("    alreadyOn: ").append(toIndentedString(alreadyOn)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -952,6 +1063,31 @@ public class Post {
     // add `content_lost` to the URL query string
     if (getContentLost() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%scontent_lost%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getContentLost()))));
+    }
+
+    // add `warning` to the URL query string
+    if (getWarning() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%swarning%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getWarning()))));
+    }
+
+    // add `left_off` to the URL query string
+    if (getLeftOff() != null) {
+      for (int i = 0; i < getLeftOff().size(); i++) {
+        if (getLeftOff().get(i) != null) {
+          joiner.add(getLeftOff().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sleft_off%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
+    }
+
+    // add `already_on` to the URL query string
+    if (getAlreadyOn() != null) {
+      for (int i = 0; i < getAlreadyOn().size(); i++) {
+        if (getAlreadyOn().get(i) != null) {
+          joiner.add(getAlreadyOn().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%salready_on%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
     }
 
     return joiner.toString();

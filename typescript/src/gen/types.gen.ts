@@ -126,6 +126,26 @@ export type Post = {
      */
     status_detail?: string;
     content_lost?: boolean;
+    /**
+     * On create only: a channel refused the post, or already had it. The post is scheduled on the others; the sentence says which channel, why and how to fix it. Send the post again for that channel ONLY.
+     */
+    warning?: string;
+    /**
+     * On create only: each channel that refused. `code` is a stable reason and the set may grow.
+     */
+    left_off?: Array<{
+        channel?: string;
+        code?: string;
+        reason?: string;
+        fix?: string;
+    }>;
+    /**
+     * On create only: channels that already had this same post for this time, so it was not added twice.
+     */
+    already_on?: Array<{
+        channel?: string;
+        id?: string;
+    }>;
 };
 
 export type PostList = {

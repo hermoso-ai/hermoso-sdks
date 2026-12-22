@@ -77,7 +77,10 @@ class Post implements ModelInterface, ArrayAccess, \JsonSerializable
         'results' => '\Hermoso\Model\PostResultsInner[]',
         'retry_of' => 'string',
         'status_detail' => 'string',
-        'content_lost' => 'bool'
+        'content_lost' => 'bool',
+        'warning' => 'string',
+        'left_off' => '\Hermoso\Model\PostLeftOffInner[]',
+        'already_on' => '\Hermoso\Model\PostAlreadyOnInner[]'
     ];
 
     /**
@@ -107,7 +110,10 @@ class Post implements ModelInterface, ArrayAccess, \JsonSerializable
         'results' => null,
         'retry_of' => null,
         'status_detail' => null,
-        'content_lost' => null
+        'content_lost' => null,
+        'warning' => null,
+        'left_off' => null,
+        'already_on' => null
     ];
 
     /**
@@ -135,7 +141,10 @@ class Post implements ModelInterface, ArrayAccess, \JsonSerializable
         'results' => false,
         'retry_of' => false,
         'status_detail' => false,
-        'content_lost' => false
+        'content_lost' => false,
+        'warning' => false,
+        'left_off' => false,
+        'already_on' => false
     ];
 
     /**
@@ -243,7 +252,10 @@ class Post implements ModelInterface, ArrayAccess, \JsonSerializable
         'results' => 'results',
         'retry_of' => 'retry_of',
         'status_detail' => 'status_detail',
-        'content_lost' => 'content_lost'
+        'content_lost' => 'content_lost',
+        'warning' => 'warning',
+        'left_off' => 'left_off',
+        'already_on' => 'already_on'
     ];
 
     /**
@@ -271,7 +283,10 @@ class Post implements ModelInterface, ArrayAccess, \JsonSerializable
         'results' => 'setResults',
         'retry_of' => 'setRetryOf',
         'status_detail' => 'setStatusDetail',
-        'content_lost' => 'setContentLost'
+        'content_lost' => 'setContentLost',
+        'warning' => 'setWarning',
+        'left_off' => 'setLeftOff',
+        'already_on' => 'setAlreadyOn'
     ];
 
     /**
@@ -299,7 +314,10 @@ class Post implements ModelInterface, ArrayAccess, \JsonSerializable
         'results' => 'getResults',
         'retry_of' => 'getRetryOf',
         'status_detail' => 'getStatusDetail',
-        'content_lost' => 'getContentLost'
+        'content_lost' => 'getContentLost',
+        'warning' => 'getWarning',
+        'left_off' => 'getLeftOff',
+        'already_on' => 'getAlreadyOn'
     ];
 
     /**
@@ -394,6 +412,9 @@ class Post implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('retry_of', $data ?? [], null);
         $this->setIfExists('status_detail', $data ?? [], null);
         $this->setIfExists('content_lost', $data ?? [], null);
+        $this->setIfExists('warning', $data ?? [], null);
+        $this->setIfExists('left_off', $data ?? [], null);
+        $this->setIfExists('already_on', $data ?? [], null);
     }
 
     /**
@@ -987,6 +1008,87 @@ class Post implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable content_lost cannot be null');
         }
         $this->container['content_lost'] = $content_lost;
+
+        return $this;
+    }
+
+    /**
+     * Gets warning
+     *
+     * @return string|null
+     */
+    public function getWarning()
+    {
+        return $this->container['warning'];
+    }
+
+    /**
+     * Sets warning
+     *
+     * @param string|null $warning On create only: a channel refused the post, or already had it. The post is scheduled on the others; the sentence says which channel, why and how to fix it. Send the post again for that channel ONLY.
+     *
+     * @return self
+     */
+    public function setWarning($warning)
+    {
+        if (is_null($warning)) {
+            throw new \InvalidArgumentException('non-nullable warning cannot be null');
+        }
+        $this->container['warning'] = $warning;
+
+        return $this;
+    }
+
+    /**
+     * Gets left_off
+     *
+     * @return \Hermoso\Model\PostLeftOffInner[]|null
+     */
+    public function getLeftOff()
+    {
+        return $this->container['left_off'];
+    }
+
+    /**
+     * Sets left_off
+     *
+     * @param \Hermoso\Model\PostLeftOffInner[]|null $left_off On create only: each channel that refused. `code` is a stable reason and the set may grow.
+     *
+     * @return self
+     */
+    public function setLeftOff($left_off)
+    {
+        if (is_null($left_off)) {
+            throw new \InvalidArgumentException('non-nullable left_off cannot be null');
+        }
+        $this->container['left_off'] = $left_off;
+
+        return $this;
+    }
+
+    /**
+     * Gets already_on
+     *
+     * @return \Hermoso\Model\PostAlreadyOnInner[]|null
+     */
+    public function getAlreadyOn()
+    {
+        return $this->container['already_on'];
+    }
+
+    /**
+     * Sets already_on
+     *
+     * @param \Hermoso\Model\PostAlreadyOnInner[]|null $already_on On create only: channels that already had this same post for this time, so it was not added twice.
+     *
+     * @return self
+     */
+    public function setAlreadyOn($already_on)
+    {
+        if (is_null($already_on)) {
+            throw new \InvalidArgumentException('non-nullable already_on cannot be null');
+        }
+        $this->container['already_on'] = $already_on;
 
         return $this;
     }

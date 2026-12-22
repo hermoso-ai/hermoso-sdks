@@ -13,7 +13,9 @@ from typing import cast
 import datetime
 
 if TYPE_CHECKING:
+    from ..models.post_already_on_item import PostAlreadyOnItem
     from ..models.post_captions_by_channel_type_0 import PostCaptionsByChannelType0
+    from ..models.post_left_off_item import PostLeftOffItem
     from ..models.post_media_item import PostMediaItem
     from ..models.post_options import PostOptions
     from ..models.post_results_type_0_item import PostResultsType0Item
@@ -54,6 +56,12 @@ class Post:
         retry_of (None | str | Unset):
         status_detail (None | str | Unset): Present when the status alone would mislead. Set for `indeterminate`.
         content_lost (bool | Unset):
+        warning (str | Unset): On create only: a channel refused the post, or already had it. The post is scheduled on
+            the others; the sentence says which channel, why and how to fix it. Send the post again for that channel ONLY.
+        left_off (list[PostLeftOffItem] | Unset): On create only: each channel that refused. `code` is a stable reason
+            and the set may grow.
+        already_on (list[PostAlreadyOnItem] | Unset): On create only: channels that already had this same post for this
+            time, so it was not added twice.
     """
 
     object_: PostObject | Unset = UNSET
@@ -76,6 +84,9 @@ class Post:
     retry_of: None | str | Unset = UNSET
     status_detail: None | str | Unset = UNSET
     content_lost: bool | Unset = UNSET
+    warning: str | Unset = UNSET
+    left_off: list[PostLeftOffItem] | Unset = UNSET
+    already_on: list[PostAlreadyOnItem] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -179,6 +190,22 @@ class Post:
 
         content_lost = self.content_lost
 
+        warning = self.warning
+
+        left_off: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.left_off, Unset):
+            left_off = []
+            for left_off_item_data in self.left_off:
+                left_off_item = left_off_item_data.to_dict()
+                left_off.append(left_off_item)
+
+        already_on: list[dict[str, Any]] | Unset = UNSET
+        if not isinstance(self.already_on, Unset):
+            already_on = []
+            for already_on_item_data in self.already_on:
+                already_on_item = already_on_item_data.to_dict()
+                already_on.append(already_on_item)
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -222,12 +249,20 @@ class Post:
             field_dict["status_detail"] = status_detail
         if content_lost is not UNSET:
             field_dict["content_lost"] = content_lost
+        if warning is not UNSET:
+            field_dict["warning"] = warning
+        if left_off is not UNSET:
+            field_dict["left_off"] = left_off
+        if already_on is not UNSET:
+            field_dict["already_on"] = already_on
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.post_already_on_item import PostAlreadyOnItem  # noqa: PLC0415
         from ..models.post_captions_by_channel_type_0 import PostCaptionsByChannelType0  # noqa: PLC0415
+        from ..models.post_left_off_item import PostLeftOffItem  # noqa: PLC0415
         from ..models.post_media_item import PostMediaItem  # noqa: PLC0415
         from ..models.post_options import PostOptions  # noqa: PLC0415
         from ..models.post_results_type_0_item import PostResultsType0Item  # noqa: PLC0415
@@ -405,6 +440,26 @@ class Post:
 
         content_lost = d.pop("content_lost", UNSET)
 
+        warning = d.pop("warning", UNSET)
+
+        _left_off = d.pop("left_off", UNSET)
+        left_off: list[PostLeftOffItem] | Unset = UNSET
+        if _left_off is not UNSET:
+            left_off = []
+            for left_off_item_data in _left_off:
+                left_off_item = PostLeftOffItem.from_dict(left_off_item_data)
+
+                left_off.append(left_off_item)
+
+        _already_on = d.pop("already_on", UNSET)
+        already_on: list[PostAlreadyOnItem] | Unset = UNSET
+        if _already_on is not UNSET:
+            already_on = []
+            for already_on_item_data in _already_on:
+                already_on_item = PostAlreadyOnItem.from_dict(already_on_item_data)
+
+                already_on.append(already_on_item)
+
         post = cls(
             object_=object_,
             id=id,
@@ -426,6 +481,9 @@ class Post:
             retry_of=retry_of,
             status_detail=status_detail,
             content_lost=content_lost,
+            warning=warning,
+            left_off=left_off,
+            already_on=already_on,
         )
 
         post.additional_properties = d

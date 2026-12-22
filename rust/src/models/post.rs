@@ -58,6 +58,15 @@ pub struct Post {
     pub status_detail: Option<String>,
     #[serde(rename = "content_lost", skip_serializing_if = "Option::is_none")]
     pub content_lost: Option<bool>,
+    /// On create only: a channel refused the post, or already had it. The post is scheduled on the others; the sentence says which channel, why and how to fix it. Send the post again for that channel ONLY.
+    #[serde(rename = "warning", skip_serializing_if = "Option::is_none")]
+    pub warning: Option<String>,
+    /// On create only: each channel that refused. `code` is a stable reason and the set may grow.
+    #[serde(rename = "left_off", skip_serializing_if = "Option::is_none")]
+    pub left_off: Option<Vec<models::PostLeftOffInner>>,
+    /// On create only: channels that already had this same post for this time, so it was not added twice.
+    #[serde(rename = "already_on", skip_serializing_if = "Option::is_none")]
+    pub already_on: Option<Vec<models::PostAlreadyOnInner>>,
 }
 
 impl Post {
@@ -83,6 +92,9 @@ impl Post {
             retry_of: None,
             status_detail: None,
             content_lost: None,
+            warning: None,
+            left_off: None,
+            already_on: None,
         }
     }
 }

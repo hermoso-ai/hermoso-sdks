@@ -333,6 +333,7 @@ from .model_object import ModelObject
 from .o_auth_app_create import OAuthAppCreate
 from .o_auth_app_update import OAuthAppUpdate
 from .post import Post
+from .post_already_on_item import PostAlreadyOnItem
 from .post_captions_by_channel_type_0 import PostCaptionsByChannelType0
 from .post_create import PostCreate
 from .post_create_captions_by_channel import PostCreateCaptionsByChannel
@@ -342,6 +343,7 @@ from .post_create_metadata import PostCreateMetadata
 from .post_create_options import PostCreateOptions
 from .post_create_targets import PostCreateTargets
 from .post_create_visibility_by_channel import PostCreateVisibilityByChannel
+from .post_left_off_item import PostLeftOffItem
 from .post_list import PostList
 from .post_list_object import PostListObject
 from .post_media_item import PostMediaItem
@@ -764,6 +766,7 @@ __all__ = (
     "OAuthAppCreate",
     "OAuthAppUpdate",
     "Post",
+    "PostAlreadyOnItem",
     "PostCaptionsByChannelType0",
     "PostCreate",
     "PostCreateCaptionsByChannel",
@@ -777,6 +780,7 @@ __all__ = (
     "PostingFrequencyChannelsItem",
     "PostingFrequencyFrequencyItem",
     "PostingFrequencyObject",
+    "PostLeftOffItem",
     "PostList",
     "PostListObject",
     "PostMediaItem",

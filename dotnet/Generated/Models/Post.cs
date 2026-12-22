@@ -14,6 +14,14 @@ namespace Hermoso.Sdk.Generated.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>On create only: channels that already had this same post for this time, so it was not added twice.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Hermoso.Sdk.Generated.Models.Post_already_on>? AlreadyOn { get; set; }
+#nullable restore
+#else
+        public List<global::Hermoso.Sdk.Generated.Models.Post_already_on> AlreadyOn { get; set; }
+#endif
         /// <summary>The caption property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -49,6 +57,14 @@ namespace Hermoso.Sdk.Generated.Models
 #nullable restore
 #else
         public string Id { get; set; }
+#endif
+        /// <summary>On create only: each channel that refused. `code` is a stable reason and the set may grow.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Hermoso.Sdk.Generated.Models.Post_left_off>? LeftOff { get; set; }
+#nullable restore
+#else
+        public List<global::Hermoso.Sdk.Generated.Models.Post_left_off> LeftOff { get; set; }
 #endif
         /// <summary>The link property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -150,6 +166,14 @@ namespace Hermoso.Sdk.Generated.Models
 #else
         public global::Hermoso.Sdk.Generated.Models.Post_visibility_by_channel VisibilityByChannel { get; set; }
 #endif
+        /// <summary>On create only: a channel refused the post, or already had it. The post is scheduled on the others; the sentence says which channel, why and how to fix it. Send the post again for that channel ONLY.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Warning { get; set; }
+#nullable restore
+#else
+        public string Warning { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Hermoso.Sdk.Generated.Models.Post"/> and sets the default values.
         /// </summary>
@@ -175,12 +199,14 @@ namespace Hermoso.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "already_on", n => { AlreadyOn = n.GetCollectionOfObjectValues<global::Hermoso.Sdk.Generated.Models.Post_already_on>(global::Hermoso.Sdk.Generated.Models.Post_already_on.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "caption", n => { Caption = n.GetStringValue(); } },
                 { "captions_by_channel", n => { CaptionsByChannel = n.GetObjectValue<global::Hermoso.Sdk.Generated.Models.Post_captions_by_channel>(global::Hermoso.Sdk.Generated.Models.Post_captions_by_channel.CreateFromDiscriminatorValue); } },
                 { "channels", n => { Channels = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "content_lost", n => { ContentLost = n.GetBoolValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "left_off", n => { LeftOff = n.GetCollectionOfObjectValues<global::Hermoso.Sdk.Generated.Models.Post_left_off>(global::Hermoso.Sdk.Generated.Models.Post_left_off.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "link", n => { Link = n.GetStringValue(); } },
                 { "media", n => { Media = n.GetCollectionOfObjectValues<global::Hermoso.Sdk.Generated.Models.Post_media>(global::Hermoso.Sdk.Generated.Models.Post_media.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "object", n => { Object = n.GetEnumValue<global::Hermoso.Sdk.Generated.Models.Post_object>(); } },
@@ -195,6 +221,7 @@ namespace Hermoso.Sdk.Generated.Models
                 { "title_effective", n => { TitleEffective = n.GetStringValue(); } },
                 { "visibility", n => { Visibility = n.GetStringValue(); } },
                 { "visibility_by_channel", n => { VisibilityByChannel = n.GetObjectValue<global::Hermoso.Sdk.Generated.Models.Post_visibility_by_channel>(global::Hermoso.Sdk.Generated.Models.Post_visibility_by_channel.CreateFromDiscriminatorValue); } },
+                { "warning", n => { Warning = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -204,12 +231,14 @@ namespace Hermoso.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Hermoso.Sdk.Generated.Models.Post_already_on>("already_on", AlreadyOn);
             writer.WriteStringValue("caption", Caption);
             writer.WriteObjectValue<global::Hermoso.Sdk.Generated.Models.Post_captions_by_channel>("captions_by_channel", CaptionsByChannel);
             writer.WriteCollectionOfPrimitiveValues<string>("channels", Channels);
             writer.WriteBoolValue("content_lost", ContentLost);
             writer.WriteDateTimeOffsetValue("created_at", CreatedAt);
             writer.WriteStringValue("id", Id);
+            writer.WriteCollectionOfObjectValues<global::Hermoso.Sdk.Generated.Models.Post_left_off>("left_off", LeftOff);
             writer.WriteStringValue("link", Link);
             writer.WriteCollectionOfObjectValues<global::Hermoso.Sdk.Generated.Models.Post_media>("media", Media);
             writer.WriteEnumValue<global::Hermoso.Sdk.Generated.Models.Post_object>("object", Object);
@@ -224,6 +253,7 @@ namespace Hermoso.Sdk.Generated.Models
             writer.WriteStringValue("title_effective", TitleEffective);
             writer.WriteStringValue("visibility", Visibility);
             writer.WriteObjectValue<global::Hermoso.Sdk.Generated.Models.Post_visibility_by_channel>("visibility_by_channel", VisibilityByChannel);
+            writer.WriteStringValue("warning", Warning);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

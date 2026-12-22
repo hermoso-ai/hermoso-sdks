@@ -3890,14 +3890,27 @@ type OAuthAppUpdate struct {
 
 // Post defines model for Post.
 type Post struct {
+	// AlreadyOn On create only: channels that already had this same post for this time, so it was not added twice.
+	AlreadyOn *[]struct {
+		Channel *string `json:"channel,omitempty"`
+		Id      *string `json:"id,omitempty"`
+	} `json:"already_on,omitempty"`
 	Caption           *string            `json:"caption,omitempty"`
 	CaptionsByChannel *map[string]string `json:"captions_by_channel,omitempty"`
 	Channels          *[]string          `json:"channels,omitempty"`
 	ContentLost       *bool              `json:"content_lost,omitempty"`
 	CreatedAt         *time.Time         `json:"created_at,omitempty"`
 	Id                *string            `json:"id,omitempty"`
-	Link              *string            `json:"link,omitempty"`
-	Media             *[]struct {
+
+	// LeftOff On create only: each channel that refused. `code` is a stable reason and the set may grow.
+	LeftOff *[]struct {
+		Channel *string `json:"channel,omitempty"`
+		Code    *string `json:"code,omitempty"`
+		Fix     *string `json:"fix,omitempty"`
+		Reason  *string `json:"reason,omitempty"`
+	} `json:"left_off,omitempty"`
+	Link  *string `json:"link,omitempty"`
+	Media *[]struct {
 		Type *string `json:"type,omitempty"`
 		Url  *string `json:"url,omitempty"`
 	} `json:"media,omitempty"`
@@ -3937,6 +3950,9 @@ type Post struct {
 	TitleEffective      *string            `json:"title_effective,omitempty"`
 	Visibility          *string            `json:"visibility,omitempty"`
 	VisibilityByChannel *map[string]string `json:"visibility_by_channel,omitempty"`
+
+	// Warning On create only: a channel refused the post, or already had it. The post is scheduled on the others; the sentence says which channel, why and how to fix it. Send the post again for that channel ONLY.
+	Warning *string `json:"warning,omitempty"`
 }
 
 // PostObject defines model for Post.Object.
