@@ -34,7 +34,7 @@ namespace Hermoso.Sdk.Generated.V1.Analytics.Inbox
         {
         }
         /// <summary>
-        /// Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with `include_x=true`, which X bills per message read): messages received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&apos;s message to the brand&apos;s next reply in the same conversation), reply rate, the receiving accounts by load (`topAccounts`), per-conversation rows (`conversations`) and who is `waiting` now. Hermoso keeps each message&apos;s time and direction, never its text, from when the inbox was first read; `coverage` says since when and which channels could not be read.
+        /// Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with `include_x=true`, each message billed once per UTC day): messages received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&apos;s message to the brand&apos;s next reply in the same conversation), reply rate, the receiving accounts by load (`topAccounts`), per-conversation rows (`conversations`) and who is `waiting` now. Hermoso keeps each message&apos;s time and direction, never its text, from when the inbox was first read; `coverage` says since when and which channels could not be read.
         /// </summary>
         /// <returns>A <see cref="global::Hermoso.Sdk.Generated.Models.InboxStats"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace Hermoso.Sdk.Generated.V1.Analytics.Inbox
             return await RequestAdapter.SendAsync<global::Hermoso.Sdk.Generated.Models.InboxStats>(requestInfo, global::Hermoso.Sdk.Generated.Models.InboxStats.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with `include_x=true`, which X bills per message read): messages received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&apos;s message to the brand&apos;s next reply in the same conversation), reply rate, the receiving accounts by load (`topAccounts`), per-conversation rows (`conversations`) and who is `waiting` now. Hermoso keeps each message&apos;s time and direction, never its text, from when the inbox was first read; `coverage` says since when and which channels could not be read.
+        /// Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with `include_x=true`, each message billed once per UTC day): messages received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&apos;s message to the brand&apos;s next reply in the same conversation), reply rate, the receiving accounts by load (`topAccounts`), per-conversation rows (`conversations`) and who is `waiting` now. Hermoso keeps each message&apos;s time and direction, never its text, from when the inbox was first read; `coverage` says since when and which channels could not be read.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -91,7 +91,7 @@ namespace Hermoso.Sdk.Generated.V1.Analytics.Inbox
             return new global::Hermoso.Sdk.Generated.V1.Analytics.Inbox.InboxRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with `include_x=true`, which X bills per message read): messages received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&apos;s message to the brand&apos;s next reply in the same conversation), reply rate, the receiving accounts by load (`topAccounts`), per-conversation rows (`conversations`) and who is `waiting` now. Hermoso keeps each message&apos;s time and direction, never its text, from when the inbox was first read; `coverage` says since when and which channels could not be read.
+        /// Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with `include_x=true`, each message billed once per UTC day): messages received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&apos;s message to the brand&apos;s next reply in the same conversation), reply rate, the receiving accounts by load (`topAccounts`), per-conversation rows (`conversations`) and who is `waiting` now. Hermoso keeps each message&apos;s time and direction, never its text, from when the inbox was first read; `coverage` says since when and which channels could not be read.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class InboxRequestBuilderGetQueryParameters 
@@ -129,7 +129,7 @@ namespace Hermoso.Sdk.Generated.V1.Analytics.Inbox
             [QueryParameter("from")]
             public string From { get; set; }
 #endif
-            /// <summary>Also count X DMs (X bills per message read).</summary>
+            /// <summary>Also count X DMs (each one billed once per UTC day).</summary>
             [QueryParameter("include_x")]
             public bool? IncludeX { get; set; }
             /// <summary>Rows in `topAccounts` and per page of `conversations`.</summary>

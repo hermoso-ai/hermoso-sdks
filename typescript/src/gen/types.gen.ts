@@ -9581,7 +9581,7 @@ export type GetInboxStatsData = {
          */
         account?: string;
         /**
-         * Also count X DMs (X bills per message read).
+         * Also count X DMs (each one billed once per UTC day).
          */
         include_x?: boolean;
         /**

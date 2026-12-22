@@ -123,7 +123,7 @@ def sync_detailed(
     """Inbox stats
 
      Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE,
-    Slack, Discord, email; X only with `include_x=true`, which X bills per message read): messages
+    Slack, Discord, email; X only with `include_x=true`, each message billed once per UTC day): messages
     received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on
     `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean,
     fastest, slowest and a histogram, measured from the other person's message to the brand's next reply
@@ -189,7 +189,7 @@ def sync(
     """Inbox stats
 
      Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE,
-    Slack, Discord, email; X only with `include_x=true`, which X bills per message read): messages
+    Slack, Discord, email; X only with `include_x=true`, each message billed once per UTC day): messages
     received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on
     `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean,
     fastest, slowest and a histogram, measured from the other person's message to the brand's next reply
@@ -250,7 +250,7 @@ async def asyncio_detailed(
     """Inbox stats
 
      Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE,
-    Slack, Discord, email; X only with `include_x=true`, which X bills per message read): messages
+    Slack, Discord, email; X only with `include_x=true`, each message billed once per UTC day): messages
     received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on
     `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean,
     fastest, slowest and a histogram, measured from the other person's message to the brand's next reply
@@ -314,7 +314,7 @@ async def asyncio(
     """Inbox stats
 
      Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE,
-    Slack, Discord, email; X only with `include_x=true`, which X bills per message read): messages
+    Slack, Discord, email; X only with `include_x=true`, each message billed once per UTC day): messages
     received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on
     `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean,
     fastest, slowest and a histogram, measured from the other person's message to the brand's next reply

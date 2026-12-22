@@ -464,14 +464,14 @@ module Hermoso
     end
 
     # Inbox stats
-    # Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with `include_x=true`, which X bills per message read): messages received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person's message to the brand's next reply in the same conversation), reply rate, the receiving accounts by load (`topAccounts`), per-conversation rows (`conversations`) and who is `waiting` now. Hermoso keeps each message's time and direction, never its text, from when the inbox was first read; `coverage` says since when and which channels could not be read.
+    # Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with `include_x=true`, each message billed once per UTC day): messages received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person's message to the brand's next reply in the same conversation), reply rate, the receiving accounts by load (`topAccounts`), per-conversation rows (`conversations`) and who is `waiting` now. Hermoso keeps each message's time and direction, never its text, from when the inbox was first read; `coverage` says since when and which channels could not be read.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :days Last N days, 1-365. Default 30.
     # @option opts [String] :from YYYY-MM-DD.
     # @option opts [String] :to YYYY-MM-DD.
     # @option opts [String] :channel One channel: whatsapp, messenger, instagram, telegram, sms, line, slack, discord, email, x.
     # @option opts [String] :account One receiving account.
-    # @option opts [Boolean] :include_x Also count X DMs (X bills per message read).
+    # @option opts [Boolean] :include_x Also count X DMs (each one billed once per UTC day).
     # @option opts [String] :timezone IANA zone for days and hours. Default: the account&#39;s.
     # @option opts [Integer] :limit Rows in &#x60;topAccounts&#x60; and per page of &#x60;conversations&#x60;.
     # @option opts [Integer] :page Page of &#x60;conversations&#x60;, from 1.
@@ -483,14 +483,14 @@ module Hermoso
     end
 
     # Inbox stats
-    # Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, which X bills per message read): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
+    # Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, each message billed once per UTC day): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :days Last N days, 1-365. Default 30.
     # @option opts [String] :from YYYY-MM-DD.
     # @option opts [String] :to YYYY-MM-DD.
     # @option opts [String] :channel One channel: whatsapp, messenger, instagram, telegram, sms, line, slack, discord, email, x.
     # @option opts [String] :account One receiving account.
-    # @option opts [Boolean] :include_x Also count X DMs (X bills per message read).
+    # @option opts [Boolean] :include_x Also count X DMs (each one billed once per UTC day).
     # @option opts [String] :timezone IANA zone for days and hours. Default: the account&#39;s.
     # @option opts [Integer] :limit Rows in &#x60;topAccounts&#x60; and per page of &#x60;conversations&#x60;.
     # @option opts [Integer] :page Page of &#x60;conversations&#x60;, from 1.

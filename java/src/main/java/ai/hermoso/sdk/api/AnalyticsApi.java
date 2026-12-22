@@ -1973,7 +1973,7 @@ public class AnalyticsApi {
 
   /**
    * Inbox stats
-   * Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, which X bills per message read): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
+   * Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, each message billed once per UTC day): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
    * @param apiRequest {@link APIGetInboxStatsRequest}
    * @return InboxStats
    * @throws ApiException if fails to make API call
@@ -1984,7 +1984,7 @@ public class AnalyticsApi {
 
   /**
    * Inbox stats
-   * Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, which X bills per message read): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
+   * Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, each message billed once per UTC day): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
    * @param apiRequest {@link APIGetInboxStatsRequest}
    * @param headers Optional headers to include in the request
    * @return InboxStats
@@ -2016,7 +2016,7 @@ public class AnalyticsApi {
 
   /**
    * Inbox stats
-   * Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, which X bills per message read): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
+   * Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, each message billed once per UTC day): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
    * @param apiRequest {@link APIGetInboxStatsRequest}
    * @return ApiResponse&lt;InboxStats&gt;
    * @throws ApiException if fails to make API call
@@ -2027,7 +2027,7 @@ public class AnalyticsApi {
 
   /**
    * Inbox stats
-   * Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, which X bills per message read): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
+   * Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, each message billed once per UTC day): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
    * @param apiRequest {@link APIGetInboxStatsRequest}
    * @param headers Optional headers to include in the request
    * @return ApiResponse&lt;InboxStats&gt;
@@ -2049,13 +2049,13 @@ public class AnalyticsApi {
 
   /**
    * Inbox stats
-   * Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, which X bills per message read): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
+   * Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, each message billed once per UTC day): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
    * @param days Last N days, 1-365. Default 30. (optional)
    * @param from YYYY-MM-DD. (optional)
    * @param to YYYY-MM-DD. (optional)
    * @param channel One channel: whatsapp, messenger, instagram, telegram, sms, line, slack, discord, email, x. (optional)
    * @param account One receiving account. (optional)
-   * @param includeX Also count X DMs (X bills per message read). (optional)
+   * @param includeX Also count X DMs (each one billed once per UTC day). (optional)
    * @param timezone IANA zone for days and hours. Default: the account&#39;s. (optional)
    * @param limit Rows in &#x60;topAccounts&#x60; and per page of &#x60;conversations&#x60;. (optional)
    * @param page Page of &#x60;conversations&#x60;, from 1. (optional)
@@ -2069,13 +2069,13 @@ public class AnalyticsApi {
 
   /**
    * Inbox stats
-   * Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, which X bills per message read): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
+   * Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, each message billed once per UTC day): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
    * @param days Last N days, 1-365. Default 30. (optional)
    * @param from YYYY-MM-DD. (optional)
    * @param to YYYY-MM-DD. (optional)
    * @param channel One channel: whatsapp, messenger, instagram, telegram, sms, line, slack, discord, email, x. (optional)
    * @param account One receiving account. (optional)
-   * @param includeX Also count X DMs (X bills per message read). (optional)
+   * @param includeX Also count X DMs (each one billed once per UTC day). (optional)
    * @param timezone IANA zone for days and hours. Default: the account&#39;s. (optional)
    * @param limit Rows in &#x60;topAccounts&#x60; and per page of &#x60;conversations&#x60;. (optional)
    * @param page Page of &#x60;conversations&#x60;, from 1. (optional)
@@ -2091,13 +2091,13 @@ public class AnalyticsApi {
 
   /**
    * Inbox stats
-   * Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, which X bills per message read): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
+   * Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, each message billed once per UTC day): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
    * @param days Last N days, 1-365. Default 30. (optional)
    * @param from YYYY-MM-DD. (optional)
    * @param to YYYY-MM-DD. (optional)
    * @param channel One channel: whatsapp, messenger, instagram, telegram, sms, line, slack, discord, email, x. (optional)
    * @param account One receiving account. (optional)
-   * @param includeX Also count X DMs (X bills per message read). (optional)
+   * @param includeX Also count X DMs (each one billed once per UTC day). (optional)
    * @param timezone IANA zone for days and hours. Default: the account&#39;s. (optional)
    * @param limit Rows in &#x60;topAccounts&#x60; and per page of &#x60;conversations&#x60;. (optional)
    * @param page Page of &#x60;conversations&#x60;, from 1. (optional)
@@ -2111,13 +2111,13 @@ public class AnalyticsApi {
 
   /**
    * Inbox stats
-   * Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, which X bills per message read): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
+   * Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with &#x60;include_x&#x3D;true&#x60;, each message billed once per UTC day): messages received and sent per day (&#x60;timeseries&#x60;) and per channel (&#x60;byPlatform&#x60;), a day × hour &#x60;heatmap&#x60; on &#x60;timezone&#x60; with the busiest hours (&#x60;dow&#x60; 1 &#x3D; Monday), &#x60;responseTime&#x60; (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person&#39;s message to the brand&#39;s next reply in the same conversation), reply rate, the receiving accounts by load (&#x60;topAccounts&#x60;), per-conversation rows (&#x60;conversations&#x60;) and who is &#x60;waiting&#x60; now. Hermoso keeps each message&#39;s time and direction, never its text, from when the inbox was first read; &#x60;coverage&#x60; says since when and which channels could not be read.
    * @param days Last N days, 1-365. Default 30. (optional)
    * @param from YYYY-MM-DD. (optional)
    * @param to YYYY-MM-DD. (optional)
    * @param channel One channel: whatsapp, messenger, instagram, telegram, sms, line, slack, discord, email, x. (optional)
    * @param account One receiving account. (optional)
-   * @param includeX Also count X DMs (X bills per message read). (optional)
+   * @param includeX Also count X DMs (each one billed once per UTC day). (optional)
    * @param timezone IANA zone for days and hours. Default: the account&#39;s. (optional)
    * @param limit Rows in &#x60;topAccounts&#x60; and per page of &#x60;conversations&#x60;. (optional)
    * @param page Page of &#x60;conversations&#x60;, from 1. (optional)
@@ -2243,7 +2243,7 @@ public class AnalyticsApi {
     @javax.annotation.Nullable
     private String account; // One receiving account. (optional)
     @javax.annotation.Nullable
-    private Boolean includeX; // Also count X DMs (X bills per message read). (optional)
+    private Boolean includeX; // Also count X DMs (each one billed once per UTC day). (optional)
     @javax.annotation.Nullable
     private String timezone; // IANA zone for days and hours. Default: the account&#39;s. (optional)
     @javax.annotation.Nullable

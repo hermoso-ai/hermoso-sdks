@@ -4939,7 +4939,7 @@ type GetInboxStatsParams struct {
 	// Account One receiving account.
 	Account *string `form:"account,omitempty" json:"account,omitempty"`
 
-	// IncludeX Also count X DMs (X bills per message read).
+	// IncludeX Also count X DMs (each one billed once per UTC day).
 	IncludeX *bool `form:"include_x,omitempty" json:"include_x,omitempty"`
 
 	// Timezone IANA zone for days and hours. Default: the account's.
@@ -14316,7 +14316,7 @@ type ClientInterface interface {
 
 	// GetInboxStats Inbox stats
 	//
-	// Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with `include_x=true`, which X bills per message read): messages received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person's message to the brand's next reply in the same conversation), reply rate, the receiving accounts by load (`topAccounts`), per-conversation rows (`conversations`) and who is `waiting` now. Hermoso keeps each message's time and direction, never its text, from when the inbox was first read; `coverage` says since when and which channels could not be read.
+	// Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with `include_x=true`, each message billed once per UTC day): messages received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person's message to the brand's next reply in the same conversation), reply rate, the receiving accounts by load (`topAccounts`), per-conversation rows (`conversations`) and who is `waiting` now. Hermoso keeps each message's time and direction, never its text, from when the inbox was first read; `coverage` says since when and which channels could not be read.
 	//
 	// Corresponds with GET /v1/analytics/inbox (the `GetInboxStats` operationId).
 	GetInboxStats(ctx context.Context, params *GetInboxStatsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -16169,7 +16169,7 @@ func (c *Client) GetFollowerHistory(ctx context.Context, params *GetFollowerHist
 
 // GetInboxStats Inbox stats
 //
-// Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with `include_x=true`, which X bills per message read): messages received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person's message to the brand's next reply in the same conversation), reply rate, the receiving accounts by load (`topAccounts`), per-conversation rows (`conversations`) and who is `waiting` now. Hermoso keeps each message's time and direction, never its text, from when the inbox was first read; `coverage` says since when and which channels could not be read.
+// Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with `include_x=true`, each message billed once per UTC day): messages received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person's message to the brand's next reply in the same conversation), reply rate, the receiving accounts by load (`topAccounts`), per-conversation rows (`conversations`) and who is `waiting` now. Hermoso keeps each message's time and direction, never its text, from when the inbox was first read; `coverage` says since when and which channels could not be read.
 //
 // Corresponds with GET /v1/analytics/inbox (the `GetInboxStats` operationId).
 func (c *Client) GetInboxStats(ctx context.Context, params *GetInboxStatsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -29832,7 +29832,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetInboxStatsWithResponse Inbox stats
 	//
-	// Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with `include_x=true`, which X bills per message read): messages received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person's message to the brand's next reply in the same conversation), reply rate, the receiving accounts by load (`topAccounts`), per-conversation rows (`conversations`) and who is `waiting` now. Hermoso keeps each message's time and direction, never its text, from when the inbox was first read; `coverage` says since when and which channels could not be read.
+	// Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with `include_x=true`, each message billed once per UTC day): messages received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person's message to the brand's next reply in the same conversation), reply rate, the receiving accounts by load (`topAccounts`), per-conversation rows (`conversations`) and who is `waiting` now. Hermoso keeps each message's time and direction, never its text, from when the inbox was first read; `coverage` says since when and which channels could not be read.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -41819,7 +41819,7 @@ func (c *ClientWithResponses) GetFollowerHistoryWithResponse(ctx context.Context
 
 // GetInboxStatsWithResponse Inbox stats
 //
-// Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with `include_x=true`, which X bills per message read): messages received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person's message to the brand's next reply in the same conversation), reply rate, the receiving accounts by load (`topAccounts`), per-conversation rows (`conversations`) and who is `waiting` now. Hermoso keeps each message's time and direction, never its text, from when the inbox was first read; `coverage` says since when and which channels could not be read.
+// Across every connected messaging channel (WhatsApp, Messenger, Instagram, Telegram, SMS, LINE, Slack, Discord, email; X only with `include_x=true`, each message billed once per UTC day): messages received and sent per day (`timeseries`) and per channel (`byPlatform`), a day × hour `heatmap` on `timezone` with the busiest hours (`dow` 1 = Monday), `responseTime` (median, p90, p99, mean, fastest, slowest and a histogram, measured from the other person's message to the brand's next reply in the same conversation), reply rate, the receiving accounts by load (`topAccounts`), per-conversation rows (`conversations`) and who is `waiting` now. Hermoso keeps each message's time and direction, never its text, from when the inbox was first read; `coverage` says since when and which channels could not be read.
 //
 // Returns a wrapper object for the known response body format(s).
 //
