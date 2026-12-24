@@ -1,6 +1,6 @@
 [project]
 name = "hermoso"
-version = "0.1.21"
+version = "0.1.22"
 description = "Python client for the Hermoso marketing API and MCP server: Google Ads, Meta Ads, Instagram, Facebook, TikTok, YouTube, LinkedIn, X, Reddit and Pinterest. Generate ads, publish and schedule posts, run campaigns and read analytics."
 readme = "README.md"
 license = "MIT"

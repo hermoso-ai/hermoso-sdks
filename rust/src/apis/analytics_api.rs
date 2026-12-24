@@ -72,7 +72,7 @@ pub trait AnalyticsApi: Send + Sync {
 
     /// POST /v1/analytics/tracking
     ///
-    /// Watch a post once a day for `tracking_days` (1-90, default 30), then a final reading and the `post.tracking_completed` event. `post_id`: a post the brand published, read through its own connection, free. `url`: any public TikTok, Instagram, YouTube, Facebook, X or Threads post, one data lookup per reading: without `confirm: true` nothing is opened and the answer is the quote (`needs_confirm`). A post already tracked returns its open window (`existing: true`).
+    /// Watch a post once a day for `tracking_days` (1-90, default 30), then a final reading and the `post.tracking_completed` event. `post_id`: a post the brand published, read through its own connection, free. `url`: any public TikTok, Instagram, Facebook, X or Threads post, one data lookup per reading: without `confirm: true` nothing is opened and the answer is the quote (`needs_confirm`). A post already tracked returns its open window (`existing: true`).
     async fn open_tracking_window(&self,  params: OpenTrackingWindowParams ) -> Result<models::TrackingWindow, Error<OpenTrackingWindowError>>;
 }
 
@@ -929,7 +929,7 @@ impl AnalyticsApi for AnalyticsApiClient {
         }
     }
 
-    /// Watch a post once a day for `tracking_days` (1-90, default 30), then a final reading and the `post.tracking_completed` event. `post_id`: a post the brand published, read through its own connection, free. `url`: any public TikTok, Instagram, YouTube, Facebook, X or Threads post, one data lookup per reading: without `confirm: true` nothing is opened and the answer is the quote (`needs_confirm`). A post already tracked returns its open window (`existing: true`).
+    /// Watch a post once a day for `tracking_days` (1-90, default 30), then a final reading and the `post.tracking_completed` event. `post_id`: a post the brand published, read through its own connection, free. `url`: any public TikTok, Instagram, Facebook, X or Threads post, one data lookup per reading: without `confirm: true` nothing is opened and the answer is the quote (`needs_confirm`). A post already tracked returns its open window (`existing: true`).
     async fn open_tracking_window(&self,  params: OpenTrackingWindowParams ) -> Result<models::TrackingWindow, Error<OpenTrackingWindowError>> {
         
         let OpenTrackingWindowParams {

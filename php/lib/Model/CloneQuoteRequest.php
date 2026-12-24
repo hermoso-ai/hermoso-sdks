@@ -342,7 +342,7 @@ class CloneQuoteRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets type
      *
-     * @param string $type image = a static ad image to clone; video = a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload a YouTube video as a file with POST /v1/media). This enum MAY GROW.
+     * @param string $type image = a static ad image to clone; video = a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload the original of your own video with POST /v1/media). This enum MAY GROW.
      *
      * @return self
      */

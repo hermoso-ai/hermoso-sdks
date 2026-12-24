@@ -39,7 +39,7 @@ import ai.hermoso.sdk.ApiClient;
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
 public class CloneQuoteRequest {
   /**
-   * image &#x3D; a static ad image to clone; video &#x3D; a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload a YouTube video as a file with POST /v1/media). This enum MAY GROW.
+   * image &#x3D; a static ad image to clone; video &#x3D; a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload the original of your own video with POST /v1/media). This enum MAY GROW.
    */
   public enum TypeEnum {
     IMAGE(String.valueOf("image")),
@@ -92,7 +92,7 @@ public class CloneQuoteRequest {
   }
 
   /**
-   * image &#x3D; a static ad image to clone; video &#x3D; a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload a YouTube video as a file with POST /v1/media). This enum MAY GROW.
+   * image &#x3D; a static ad image to clone; video &#x3D; a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload the original of your own video with POST /v1/media). This enum MAY GROW.
    * @return type
    */
   @javax.annotation.Nonnull

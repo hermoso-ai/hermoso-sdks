@@ -987,7 +987,7 @@ export type GenerationQuote = {
 
 export type CloneQuoteRequest = {
     /**
-     * image = a static ad image to clone; video = a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload a YouTube video as a file with POST /v1/media). This enum MAY GROW.
+     * image = a static ad image to clone; video = a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload the original of your own video with POST /v1/media). This enum MAY GROW.
      */
     type: 'image' | 'video';
     /**
@@ -1042,7 +1042,7 @@ export type CloneQuoteStep = {
 
 export type RecastCreate = {
     /**
-     * The video the person goes into: a public https link to a video file, a TikTok, Reel, Facebook or X post link (read once, through one lookup), or a Hermoso file URL (`POST /v1/media`, `GET /v1/library`, a job `url`). A YouTube link is refused (YouTube does not let us download its videos): upload the file with `POST /v1/media`.
+     * The video the person goes into: a public https link to a video file, a TikTok, Reel, Facebook or X post link (read once, through one lookup), or a Hermoso file URL (`POST /v1/media`, `GET /v1/library`, a job `url`). A YouTube link is refused (YouTube does not let us download its videos): upload the original of your own video with `POST /v1/media`.
      */
     video: string;
     person: RecastPerson;

@@ -1,6 +1,6 @@
 {
   "name": "@hermoso/sdk",
-  "version": "0.1.21",
+  "version": "0.1.22",
   "description": "TypeScript client for the Hermoso marketing API and MCP server: Google Ads, Meta Ads, Instagram, Facebook, TikTok, YouTube, LinkedIn, X, Reddit and Pinterest. Generate ads, publish and schedule posts, run campaigns and read analytics.",
   "type": "module",
   "main": "./dist/index.js",

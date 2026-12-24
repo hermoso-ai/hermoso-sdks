@@ -15,7 +15,7 @@ require 'time'
 
 module Hermoso
   class CloneQuoteRequest < ApiModelBase
-    # image = a static ad image to clone; video = a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload a YouTube video as a file with POST /v1/media). This enum MAY GROW.
+    # image = a static ad image to clone; video = a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload the original of your own video with POST /v1/media). This enum MAY GROW.
     attr_accessor :type
 
     # The https URL of the ad image (image) or of the post or video file (video).

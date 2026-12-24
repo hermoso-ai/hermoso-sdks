@@ -90,8 +90,8 @@ def sync_detailed(
 
      Watch a post once a day for `tracking_days` (1-90, default 30), then a final reading and the
     `post.tracking_completed` event. `post_id`: a post the brand published, read through its own
-    connection, free. `url`: any public TikTok, Instagram, YouTube, Facebook, X or Threads post, one
-    data lookup per reading: without `confirm: true` nothing is opened and the answer is the quote
+    connection, free. `url`: any public TikTok, Instagram, Facebook, X or Threads post, one data lookup
+    per reading: without `confirm: true` nothing is opened and the answer is the quote
     (`needs_confirm`). A post already tracked returns its open window (`existing: true`).
 
     Args:
@@ -128,8 +128,8 @@ def sync(
 
      Watch a post once a day for `tracking_days` (1-90, default 30), then a final reading and the
     `post.tracking_completed` event. `post_id`: a post the brand published, read through its own
-    connection, free. `url`: any public TikTok, Instagram, YouTube, Facebook, X or Threads post, one
-    data lookup per reading: without `confirm: true` nothing is opened and the answer is the quote
+    connection, free. `url`: any public TikTok, Instagram, Facebook, X or Threads post, one data lookup
+    per reading: without `confirm: true` nothing is opened and the answer is the quote
     (`needs_confirm`). A post already tracked returns its open window (`existing: true`).
 
     Args:
@@ -161,8 +161,8 @@ async def asyncio_detailed(
 
      Watch a post once a day for `tracking_days` (1-90, default 30), then a final reading and the
     `post.tracking_completed` event. `post_id`: a post the brand published, read through its own
-    connection, free. `url`: any public TikTok, Instagram, YouTube, Facebook, X or Threads post, one
-    data lookup per reading: without `confirm: true` nothing is opened and the answer is the quote
+    connection, free. `url`: any public TikTok, Instagram, Facebook, X or Threads post, one data lookup
+    per reading: without `confirm: true` nothing is opened and the answer is the quote
     (`needs_confirm`). A post already tracked returns its open window (`existing: true`).
 
     Args:
@@ -197,8 +197,8 @@ async def asyncio(
 
      Watch a post once a day for `tracking_days` (1-90, default 30), then a final reading and the
     `post.tracking_completed` event. `post_id`: a post the brand published, read through its own
-    connection, free. `url`: any public TikTok, Instagram, YouTube, Facebook, X or Threads post, one
-    data lookup per reading: without `confirm: true` nothing is opened and the answer is the quote
+    connection, free. `url`: any public TikTok, Instagram, Facebook, X or Threads post, one data lookup
+    per reading: without `confirm: true` nothing is opened and the answer is the quote
     (`needs_confirm`). A post already tracked returns its open window (`existing: true`).
 
     Args:

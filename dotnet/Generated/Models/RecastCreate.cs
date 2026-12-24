@@ -52,7 +52,7 @@ namespace Hermoso.Sdk.Generated.Models
 #endif
         /// <summary>Optional. Where the recast window starts, in seconds. Default 0.</summary>
         public double? Start { get; set; }
-        /// <summary>The video the person goes into: a public https link to a video file, a TikTok, Reel, Facebook or X post link (read once, through one lookup), or a Hermoso file URL (`POST /v1/media`, `GET /v1/library`, a job `url`). A YouTube link is refused (YouTube does not let us download its videos): upload the file with `POST /v1/media`.</summary>
+        /// <summary>The video the person goes into: a public https link to a video file, a TikTok, Reel, Facebook or X post link (read once, through one lookup), or a Hermoso file URL (`POST /v1/media`, `GET /v1/library`, a job `url`). A YouTube link is refused (YouTube does not let us download its videos): upload the original of your own video with `POST /v1/media`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Video { get; set; }

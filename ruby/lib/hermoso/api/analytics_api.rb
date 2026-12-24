@@ -755,7 +755,7 @@ module Hermoso
     end
 
     # Open a tracking window
-    # Watch a post once a day for `tracking_days` (1-90, default 30), then a final reading and the `post.tracking_completed` event. `post_id`: a post the brand published, read through its own connection, free. `url`: any public TikTok, Instagram, YouTube, Facebook, X or Threads post, one data lookup per reading: without `confirm: true` nothing is opened and the answer is the quote (`needs_confirm`). A post already tracked returns its open window (`existing: true`).
+    # Watch a post once a day for `tracking_days` (1-90, default 30), then a final reading and the `post.tracking_completed` event. `post_id`: a post the brand published, read through its own connection, free. `url`: any public TikTok, Instagram, Facebook, X or Threads post, one data lookup per reading: without `confirm: true` nothing is opened and the answer is the quote (`needs_confirm`). A post already tracked returns its open window (`existing: true`).
     # @param tracking_window_open [TrackingWindowOpen] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result.
@@ -766,7 +766,7 @@ module Hermoso
     end
 
     # Open a tracking window
-    # Watch a post once a day for &#x60;tracking_days&#x60; (1-90, default 30), then a final reading and the &#x60;post.tracking_completed&#x60; event. &#x60;post_id&#x60;: a post the brand published, read through its own connection, free. &#x60;url&#x60;: any public TikTok, Instagram, YouTube, Facebook, X or Threads post, one data lookup per reading: without &#x60;confirm: true&#x60; nothing is opened and the answer is the quote (&#x60;needs_confirm&#x60;). A post already tracked returns its open window (&#x60;existing: true&#x60;).
+    # Watch a post once a day for &#x60;tracking_days&#x60; (1-90, default 30), then a final reading and the &#x60;post.tracking_completed&#x60; event. &#x60;post_id&#x60;: a post the brand published, read through its own connection, free. &#x60;url&#x60;: any public TikTok, Instagram, Facebook, X or Threads post, one data lookup per reading: without &#x60;confirm: true&#x60; nothing is opened and the answer is the quote (&#x60;needs_confirm&#x60;). A post already tracked returns its open window (&#x60;existing: true&#x60;).
     # @param tracking_window_open [TrackingWindowOpen] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_hermoso_user Which profile to act on, when the account holds more than one: an &#x60;id&#x60; from &#x60;GET /v1/brands&#x60;. Defaults to the workspace the key is pinned to. Membership is re-authorised on every request, and an id this key cannot act on is a 404 &#x60;brand_not_found&#x60;, never an empty result.
