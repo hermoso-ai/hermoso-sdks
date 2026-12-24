@@ -8,5 +8,5 @@ const SpecSHA256 = "5a4324d137f145e0bba3827c967c73ef71d184cdb5d79623884db5b68988
 // ContractVersion is the dated /v1 contract version that document describes.
 const ContractVersion = "2026-08-26"
 
-// Version is this SDK's release (the Go module tag is go/v0.1.20).
-const Version = "0.1.20"
+// Version is this SDK's release (the Go module tag is go/v0.1.21).
+const Version = "0.1.21"

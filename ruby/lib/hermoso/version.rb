@@ -11,5 +11,5 @@ Generator version: 7.27.0
 =end
 
 module Hermoso
-  VERSION = '0.1.20'
+  VERSION = '0.1.21'
 end

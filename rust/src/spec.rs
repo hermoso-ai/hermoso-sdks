@@ -5,4 +5,4 @@ pub const SPEC_SHA256: &str = "5a4324d137f145e0bba3827c967c73ef71d184cdb5d796238
 /// The dated /v1 contract version that document describes.
 pub const CONTRACT_VERSION: &str = "2026-08-26";
 /// This SDK's release.
-pub const VERSION: &str = "0.1.20";
+pub const VERSION: &str = "0.1.21";

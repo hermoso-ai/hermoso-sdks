@@ -11,5 +11,5 @@ final class Spec
     /** The dated /v1 contract version that document describes. */
     public const CONTRACT_VERSION = '2026-08-26';
     /** This SDK's release. */
-    public const VERSION = '0.1.20';
+    public const VERSION = '0.1.21';
 }

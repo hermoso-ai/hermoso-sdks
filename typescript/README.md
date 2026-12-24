@@ -36,6 +36,32 @@ console.log(job.url); // the finished image, on your saved brand
 `clone_video`, competitor research and the ad platforms. `getTool({ path: { name } })` describes each tool's
 arguments. Rendering costs credits; polling a job is free.
 
+## What it reaches
+
+`runTool` runs the same tools an AI agent gets, on the accounts you connect in Hermoso:
+
+- **Google Ads:** Search and Performance Max campaigns, keywords and keyword ideas, budgets, conversions, reports.
+- **Meta Ads (Facebook and Instagram):** campaigns, ad sets, ads, audiences, previews and insights.
+- **Instagram and Facebook:** publish and schedule posts, read insights, answer comments and direct messages.
+- **TikTok:** publish and schedule videos, read results, and build TikTok Ads campaigns.
+- **YouTube:** upload videos and Shorts, set thumbnails, answer comments, read channel analytics.
+- **LinkedIn:** publish to a profile or a company page, and build LinkedIn Ads campaigns.
+- **Also:** X, Threads, Pinterest, Reddit Ads, Snapchat Ads, Microsoft Advertising, Google Analytics and Search Console.
+
+New campaigns are created paused. The [tool reference](https://hermoso.ai/docs/) lists every tool.
+
+## Use it as an MCP server
+
+This package is the typed client for your own code. The same tools are also a hosted MCP server, so Claude, ChatGPT,
+Cursor and other MCP clients can use it as a Google Ads, Meta Ads, Instagram, TikTok, YouTube or LinkedIn MCP server.
+Add this URL as a connector and sign in; there is nothing to install:
+
+```text
+https://app.hermoso.ai/mcp
+```
+
+Setup for each client: [hermoso.ai/mcp](https://hermoso.ai/mcp/).
+
 ## Schedule a post
 
 ```ts

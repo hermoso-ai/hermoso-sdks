@@ -9,5 +9,5 @@ public static class Spec
     /// <summary>The dated /v1 contract version that document describes.</summary>
     public const string CONTRACT_VERSION = "2026-08-26";
     /// <summary>This SDK's release.</summary>
-    public const string VERSION = "0.1.20";
+    public const string VERSION = "0.1.21";
 }
