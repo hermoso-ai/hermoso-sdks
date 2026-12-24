@@ -1806,7 +1806,7 @@
               "image",
               "video"
             ],
-            "description": "image = a static ad image to clone; video = a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload the original of your own video with POST /v1/media). This enum MAY GROW."
+            "description": "image = a static ad image to clone; video = a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload a YouTube video as a file with POST /v1/media). This enum MAY GROW."
           },
           "url": {
             "type": "string",
@@ -1885,7 +1885,7 @@
         "properties": {
           "video": {
             "type": "string",
-            "description": "The video the person goes into: a public https link to a video file, a TikTok, Reel, Facebook or X post link (read once, through one lookup), or a Hermoso file URL (`POST /v1/media`, `GET /v1/library`, a job `url`). A YouTube link is refused (YouTube does not let us download its videos): upload the original of your own video with `POST /v1/media`."
+            "description": "The video the person goes into: a public https link to a video file, a TikTok, Reel, Facebook or X post link (read once, through one lookup), or a Hermoso file URL (`POST /v1/media`, `GET /v1/library`, a job `url`). A YouTube link is refused (YouTube does not let us download its videos): upload the file with `POST /v1/media`."
           },
           "person": {
             "$ref": "#/components/schemas/RecastPerson"
@@ -17375,7 +17375,7 @@
       "post": {
         "operationId": "openTrackingWindow",
         "summary": "Open a tracking window",
-        "description": "Watch a post once a day for `tracking_days` (1-90, default 30), then a final reading and the `post.tracking_completed` event. `post_id`: a post the brand published, read through its own connection, free. `url`: any public TikTok, Instagram, Facebook, X or Threads post, one data lookup per reading: without `confirm: true` nothing is opened and the answer is the quote (`needs_confirm`). A post already tracked returns its open window (`existing: true`).",
+        "description": "Watch a post once a day for `tracking_days` (1-90, default 30), then a final reading and the `post.tracking_completed` event. `post_id`: a post the brand published, read through its own connection, free. `url`: any public TikTok, Instagram, YouTube, Facebook, X or Threads post, one data lookup per reading: without `confirm: true` nothing is opened and the answer is the quote (`needs_confirm`). A post already tracked returns its open window (`existing: true`).",
         "tags": [
           "analytics"
         ],

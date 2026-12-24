@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Hermoso.Sdk.Generated.Models
 {
-    /// <summary>image = a static ad image to clone; video = a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload the original of your own video with POST /v1/media). This enum MAY GROW.</summary>
+    /// <summary>image = a static ad image to clone; video = a TikTok, Reel, Facebook or X post link, or a direct video file (YouTube does not let us download its videos: upload a YouTube video as a file with POST /v1/media). This enum MAY GROW.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum CloneQuoteRequest_type
     {

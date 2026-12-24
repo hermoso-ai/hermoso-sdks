@@ -92,7 +92,7 @@ public class RecastCreate {
   }
 
   /**
-   * The video the person goes into: a public https link to a video file, a TikTok, Reel, Facebook or X post link (read once, through one lookup), or a Hermoso file URL (&#x60;POST /v1/media&#x60;, &#x60;GET /v1/library&#x60;, a job &#x60;url&#x60;). A YouTube link is refused (YouTube does not let us download its videos): upload the original of your own video with &#x60;POST /v1/media&#x60;.
+   * The video the person goes into: a public https link to a video file, a TikTok, Reel, Facebook or X post link (read once, through one lookup), or a Hermoso file URL (&#x60;POST /v1/media&#x60;, &#x60;GET /v1/library&#x60;, a job &#x60;url&#x60;). A YouTube link is refused (YouTube does not let us download its videos): upload the file with &#x60;POST /v1/media&#x60;.
    * @return video
    */
   @javax.annotation.Nonnull
